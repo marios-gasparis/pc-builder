@@ -63,7 +63,7 @@ _[Ζητούμενο R2.1]_
 
 _[Ζητούμενο R2.2]_
 
-Οι μη λειουργικές απαιτήσεις του λογισμικού είναι [εδώ](/docs/software_requirements/non_functional_requirements.md)
+Οι μη λειουργικές απαιτήσεις του λογισμικού είναι [εδώ](/docs/Software_requirements/non_functional_requirements.md)
 
 ## Μοντέλο Πεδίου
 
