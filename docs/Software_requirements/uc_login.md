@@ -32,4 +32,4 @@
 
 ### Διάγραμμα Ακολουθίας
 
-![Διάγραμμα Ακολουθίας](sequence_diag_login.png)
+![Διάγραμμα Ακολουθίας](img/sequence_diag_login.png)
