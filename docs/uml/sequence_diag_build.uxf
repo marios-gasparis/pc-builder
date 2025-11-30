@@ -4,7 +4,7 @@
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>384</x>
+      <x>408</x>
       <y>0</y>
       <w>80</w>
       <h>24</h>
@@ -15,40 +15,40 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>416</x>
+      <x>440</x>
       <y>16</y>
       <w>24</w>
-      <h>736</h>
+      <h>704</h>
     </coordinates>
     <panel_attributes>lt=.</panel_attributes>
-    <additional_attributes>10.0;900.0;10.0;10.0</additional_attributes>
+    <additional_attributes>10.0;860.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>496</x>
+      <x>520</x>
       <y>0</y>
       <w>104</w>
       <h>24</h>
     </coordinates>
-    <panel_attributes>BuildCompatibility</panel_attributes>
+    <panel_attributes>BuildController</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>536</x>
+      <x>560</x>
       <y>16</y>
       <w>24</w>
-      <h>736</h>
+      <h>704</h>
     </coordinates>
     <panel_attributes>lt=.</panel_attributes>
-    <additional_attributes>10.0;900.0;10.0;10.0</additional_attributes>
+    <additional_attributes>10.0;860.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>624</x>
+      <x>648</x>
       <y>64</y>
       <w>80</w>
       <h>24</h>
@@ -59,33 +59,33 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>656</x>
+      <x>680</x>
       <y>80</y>
       <w>24</w>
-      <h>672</h>
+      <h>648</h>
     </coordinates>
     <panel_attributes>lt=.</panel_attributes>
-    <additional_attributes>10.0;820.0;10.0;10.0</additional_attributes>
+    <additional_attributes>10.0;790.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>280</x>
-      <y>40</y>
-      <w>152</w>
+      <x>312</x>
+      <y>88</y>
+      <w>144</w>
       <h>32</h>
     </coordinates>
     <panel_attributes>lt=&lt;-
-Σύνθεση Η/Υ</panel_attributes>
-    <additional_attributes>170.0;20.0;10.0;20.0</additional_attributes>
+Build_new_PC()</panel_attributes>
+    <additional_attributes>160.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>416</x>
+      <x>440</x>
       <y>40</y>
       <w>16</w>
-      <h>680</h>
+      <h>640</h>
     </coordinates>
     <panel_attributes/>
     <additional_attributes/>
@@ -93,10 +93,10 @@
   <element>
     <id>UMLFrame</id>
     <coordinates>
-      <x>328</x>
-      <y>144</y>
-      <w>432</w>
-      <h>504</h>
+      <x>344</x>
+      <y>136</y>
+      <w>440</w>
+      <h>512</h>
     </coordinates>
     <panel_attributes>loop</panel_attributes>
     <additional_attributes/>
@@ -104,10 +104,10 @@
   <element>
     <id>UMLFrame</id>
     <coordinates>
-      <x>352</x>
-      <y>176</y>
-      <w>376</w>
-      <h>152</h>
+      <x>376</x>
+      <y>152</y>
+      <w>392</w>
+      <h>184</h>
     </coordinates>
     <panel_attributes>opt</panel_attributes>
     <additional_attributes/>
@@ -115,8 +115,8 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>424</x>
-      <y>184</y>
+      <x>568</x>
+      <y>168</y>
       <w>128</w>
       <h>40</h>
     </coordinates>
@@ -128,10 +128,10 @@ checkCompatibility
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>536</x>
-      <y>184</y>
+      <x>560</x>
+      <y>160</y>
       <w>16</w>
-      <h>120</h>
+      <h>160</h>
     </coordinates>
     <panel_attributes/>
     <additional_attributes/>
@@ -139,8 +139,8 @@ checkCompatibility
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>424</x>
-      <y>280</y>
+      <x>448</x>
+      <y>296</y>
       <w>128</w>
       <h>32</h>
     </coordinates>
@@ -151,8 +151,8 @@ updateCatalogue()</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>544</x>
-      <y>232</y>
+      <x>568</x>
+      <y>264</y>
       <w>128</w>
       <h>40</h>
     </coordinates>
@@ -164,30 +164,18 @@ addComponent
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>656</x>
-      <y>216</y>
+      <x>680</x>
+      <y>160</y>
       <w>16</w>
-      <h>80</h>
+      <h>136</h>
     </coordinates>
     <panel_attributes/>
     <additional_attributes/>
   </element>
   <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>544</x>
-      <y>264</y>
-      <w>128</w>
-      <h>32</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;.
-added</panel_attributes>
-    <additional_attributes>10.0;20.0;140.0;20.0</additional_attributes>
-  </element>
-  <element>
     <id>UMLFrame</id>
     <coordinates>
-      <x>352</x>
+      <x>376</x>
       <y>344</y>
       <w>376</w>
       <h>88</h>
@@ -198,20 +186,20 @@ added</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>424</x>
+      <x>560</x>
       <y>352</y>
-      <w>248</w>
+      <w>136</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=-&gt;&gt;&gt;
 removeComponent
 (compID)</panel_attributes>
-    <additional_attributes>10.0;20.0;290.0;20.0</additional_attributes>
+    <additional_attributes>10.0;20.0;150.0;20.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>656</x>
+      <x>680</x>
       <y>352</y>
       <w>16</w>
       <h>72</h>
@@ -222,19 +210,19 @@ removeComponent
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>424</x>
+      <x>448</x>
       <y>384</y>
-      <w>248</w>
+      <w>136</w>
       <h>32</h>
     </coordinates>
     <panel_attributes>lt=&lt;.
 [removed]</panel_attributes>
-    <additional_attributes>10.0;20.0;290.0;20.0</additional_attributes>
+    <additional_attributes>10.0;20.0;150.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>424</x>
+      <x>448</x>
       <y>216</y>
       <w>128</w>
       <h>32</h>
@@ -246,7 +234,7 @@ removeComponent
   <element>
     <id>UMLFrame</id>
     <coordinates>
-      <x>352</x>
+      <x>376</x>
       <y>448</y>
       <w>376</w>
       <h>184</h>
@@ -257,22 +245,22 @@ removeComponent
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>424</x>
-      <y>464</y>
+      <x>568</x>
+      <y>448</y>
       <w>128</w>
       <h>32</h>
     </coordinates>
     <panel_attributes>lt=-&gt;&gt;&gt;
-complete()</panel_attributes>
+check_completed()</panel_attributes>
     <additional_attributes>10.0;20.0;140.0;20.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>536</x>
-      <y>472</y>
+      <x>560</x>
+      <y>456</y>
       <w>16</w>
-      <h>136</h>
+      <h>152</h>
     </coordinates>
     <panel_attributes/>
     <additional_attributes/>
@@ -280,10 +268,10 @@ complete()</panel_attributes>
   <element>
     <id>UMLFrame</id>
     <coordinates>
-      <x>384</x>
-      <y>488</y>
+      <x>408</x>
+      <y>480</y>
       <w>320</w>
-      <h>144</h>
+      <h>136</h>
     </coordinates>
     <panel_attributes>alt</panel_attributes>
     <additional_attributes/>
@@ -291,7 +279,7 @@ complete()</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>376</x>
+      <x>400</x>
       <y>528</y>
       <w>344</w>
       <h>24</h>
@@ -302,7 +290,7 @@ complete()</panel_attributes>
   <element>
     <id>Text</id>
     <coordinates>
-      <x>560</x>
+      <x>584</x>
       <y>488</y>
       <w>96</w>
       <h>24</h>
@@ -314,19 +302,19 @@ style=wordwrap</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>424</x>
+      <x>448</x>
       <y>504</y>
       <w>128</w>
       <h>32</h>
     </coordinates>
     <panel_attributes>lt=&lt;.
-incomplete</panel_attributes>
+[incomplete]</panel_attributes>
     <additional_attributes>10.0;20.0;140.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Text</id>
     <coordinates>
-      <x>560</x>
+      <x>584</x>
       <y>536</y>
       <w>48</w>
       <h>24</h>
@@ -338,19 +326,19 @@ style=wordwrap</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>544</x>
+      <x>568</x>
       <y>560</y>
       <w>128</w>
       <h>32</h>
     </coordinates>
     <panel_attributes>lt=-&gt;&gt;&gt;
-completeBuild()</panel_attributes>
+add_completedBuild()</panel_attributes>
     <additional_attributes>10.0;20.0;140.0;20.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>656</x>
+      <x>680</x>
       <y>560</y>
       <w>16</w>
       <h>56</h>
@@ -359,38 +347,130 @@ completeBuild()</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
-    <id>Relation</id>
+    <id>UMLActor</id>
     <coordinates>
-      <x>424</x>
-      <y>592</y>
-      <w>248</w>
-      <h>112</h>
+      <x>296</x>
+      <y>8</y>
+      <w>48</w>
+      <h>88</h>
     </coordinates>
-    <panel_attributes>lt=&lt;.
-Build</panel_attributes>
-    <additional_attributes>10.0;120.0;190.0;120.0;190.0;10.0;290.0;10.0</additional_attributes>
+    <panel_attributes>User</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLFrame</id>
+    <coordinates>
+      <x>400</x>
+      <y>200</y>
+      <w>320</w>
+      <h>128</h>
+    </coordinates>
+    <panel_attributes>alt</panel_attributes>
+    <additional_attributes/>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>424</x>
-      <y>56</y>
-      <w>216</w>
+      <x>448</x>
+      <y>152</y>
+      <w>128</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;&gt;&gt;
+try_add_component()
+</panel_attributes>
+    <additional_attributes>10.0;20.0;140.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>312</x>
+      <y>80</y>
+      <w>24</w>
+      <h>640</h>
+    </coordinates>
+    <panel_attributes>lt=.</panel_attributes>
+    <additional_attributes>10.0;780.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>312</x>
+      <y>96</y>
+      <w>16</w>
       <h>32</h>
     </coordinates>
-    <panel_attributes>lt=&lt;&lt;&lt;-
-create New Build()</panel_attributes>
-    <additional_attributes>250.0;20.0;10.0;20.0</additional_attributes>
+    <panel_attributes/>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Text</id>
+    <coordinates>
+      <x>576</x>
+      <y>200</y>
+      <w>96</w>
+      <h>24</h>
+    </coordinates>
+    <panel_attributes>[if not compatible]
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Text</id>
+    <coordinates>
+      <x>592</x>
+      <y>240</y>
+      <w>48</w>
+      <h>24</h>
+    </coordinates>
+    <panel_attributes>[else]
+style=wordwrap</panel_attributes>
+    <additional_attributes/>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>424</x>
-      <y>104</y>
-      <w>256</w>
+      <x>392</x>
+      <y>232</y>
+      <w>344</w>
       <h>24</h>
     </coordinates>
-    <panel_attributes>lt=&lt;.</panel_attributes>
-    <additional_attributes>10.0;10.0;300.0;10.0</additional_attributes>
+    <panel_attributes>lt=.</panel_attributes>
+    <additional_attributes>10.0;10.0;410.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>448</x>
+      <y>272</y>
+      <w>128</w>
+      <h>32</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;.
+[added_successfully]</panel_attributes>
+    <additional_attributes>10.0;20.0;140.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>448</x>
+      <y>576</y>
+      <w>128</w>
+      <h>32</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;.
+[completed]</panel_attributes>
+    <additional_attributes>10.0;20.0;140.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>680</x>
+      <y>456</y>
+      <w>16</w>
+      <h>16</h>
+    </coordinates>
+    <panel_attributes/>
+    <additional_attributes/>
   </element>
 </diagram>
