@@ -7,7 +7,7 @@ LoggedinOK()
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>140</x>
+      <x>130</x>
       <y>10</y>
       <w>100</w>
       <h>30</h>
@@ -18,7 +18,7 @@ LoggedinOK()
   <element>
     <id>UMLActor</id>
     <coordinates>
-      <x>10</x>
+      <x>0</x>
       <y>0</y>
       <w>60</w>
       <h>110</h>
@@ -31,75 +31,75 @@ LoggedinOK()
     <coordinates>
       <x>20</x>
       <y>90</y>
-      <w>40</w>
-      <h>1190</h>
+      <w>30</w>
+      <h>990</h>
     </coordinates>
     <panel_attributes>lt=.</panel_attributes>
-    <additional_attributes>10.0;1170.0;20.0;10.0</additional_attributes>
+    <additional_attributes>10.0;970.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>180</x>
+      <x>170</x>
       <y>40</y>
       <w>30</w>
-      <h>1240</h>
+      <h>1040</h>
     </coordinates>
     <panel_attributes>lt=.</panel_attributes>
-    <additional_attributes>10.0;1220.0;10.0;10.0</additional_attributes>
+    <additional_attributes>10.0;1020.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>350</x>
+      <x>340</x>
       <y>40</y>
       <w>30</w>
-      <h>1240</h>
+      <h>1040</h>
     </coordinates>
     <panel_attributes>lt=.</panel_attributes>
-    <additional_attributes>10.0;1220.0;10.0;10.0</additional_attributes>
+    <additional_attributes>10.0;1020.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>480</x>
+      <x>470</x>
       <y>30</y>
       <w>40</w>
-      <h>1250</h>
+      <h>1040</h>
     </coordinates>
     <panel_attributes>lt=.</panel_attributes>
-    <additional_attributes>20.0;1230.0;10.0;10.0</additional_attributes>
+    <additional_attributes>20.0;1020.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>310</x>
+      <x>300</x>
       <y>10</y>
       <w>100</w>
       <h>30</h>
     </coordinates>
-    <panel_attributes>LoginValidation</panel_attributes>
+    <panel_attributes>LoginController</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>30</x>
+      <x>20</x>
       <y>110</y>
       <w>170</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-
-Σύνδεση Χρήστη</panel_attributes>
+Insert_Details()</panel_attributes>
     <additional_attributes>150.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>180</x>
+      <x>170</x>
       <y>110</y>
       <w>20</w>
-      <h>1130</h>
+      <h>830</h>
     </coordinates>
     <panel_attributes/>
     <additional_attributes/>
@@ -107,7 +107,7 @@ LoggedinOK()
   <element>
     <id>UMLFrame</id>
     <coordinates>
-      <x>100</x>
+      <x>90</x>
       <y>510</y>
       <w>540</w>
       <h>410</h>
@@ -118,9 +118,9 @@ LoggedinOK()
   <element>
     <id>UMLFrame</id>
     <coordinates>
-      <x>140</x>
+      <x>130</x>
       <y>300</y>
-      <w>470</w>
+      <w>330</w>
       <h>150</h>
     </coordinates>
     <panel_attributes>opt</panel_attributes>
@@ -129,34 +129,34 @@ LoggedinOK()
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>190</x>
+      <x>180</x>
       <y>140</y>
-      <w>310</w>
+      <w>180</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-
-login()</panel_attributes>
-    <additional_attributes>290.0;20.0;10.0;20.0</additional_attributes>
+try_login()</panel_attributes>
+    <additional_attributes>160.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>190</x>
-      <y>330</y>
-      <w>310</w>
+      <x>180</x>
+      <y>320</y>
+      <w>180</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-
 checkcancel()</panel_attributes>
-    <additional_attributes>290.0;20.0;10.0;20.0</additional_attributes>
+    <additional_attributes>160.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>480</x>
-      <y>340</y>
+      <x>340</x>
+      <y>320</y>
       <w>20</w>
-      <h>80</h>
+      <h>100</h>
     </coordinates>
     <panel_attributes/>
     <additional_attributes/>
@@ -164,20 +164,20 @@ checkcancel()</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>190</x>
+      <x>180</x>
       <y>380</y>
-      <w>310</w>
+      <w>180</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=&lt;.
 [cancelled]</panel_attributes>
-    <additional_attributes>10.0;20.0;290.0;20.0</additional_attributes>
+    <additional_attributes>10.0;20.0;160.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Text</id>
     <coordinates>
-      <x>230</x>
-      <y>310</y>
+      <x>190</x>
+      <y>350</y>
       <w>100</w>
       <h>30</h>
     </coordinates>
@@ -187,21 +187,21 @@ checkcancel()</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>450</x>
+      <x>440</x>
       <y>10</y>
       <w>100</w>
       <h>30</h>
     </coordinates>
-    <panel_attributes>Database</panel_attributes>
+    <panel_attributes>User_Account</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>350</x>
+      <x>340</x>
       <y>580</y>
       <w>20</w>
-      <h>70</h>
+      <h>100</h>
     </coordinates>
     <panel_attributes/>
     <additional_attributes/>
@@ -209,7 +209,7 @@ checkcancel()</panel_attributes>
   <element>
     <id>UMLFrame</id>
     <coordinates>
-      <x>140</x>
+      <x>130</x>
       <y>540</y>
       <w>470</w>
       <h>160</h>
@@ -220,8 +220,8 @@ checkcancel()</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>190</x>
-      <y>620</y>
+      <x>180</x>
+      <y>650</y>
       <w>180</w>
       <h>50</h>
     </coordinates>
@@ -233,7 +233,7 @@ showError
   <element>
     <id>UMLFrame</id>
     <coordinates>
-      <x>140</x>
+      <x>130</x>
       <y>740</y>
       <w>470</w>
       <h>150</h>
@@ -244,20 +244,20 @@ showError
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>190</x>
-      <y>770</y>
-      <w>180</w>
+      <x>350</x>
+      <y>780</y>
+      <w>150</w>
       <h>50</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-
 checkpassword
 (password)</panel_attributes>
-    <additional_attributes>160.0;20.0;10.0;20.0</additional_attributes>
+    <additional_attributes>130.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>350</x>
+      <x>340</x>
       <y>770</y>
       <w>20</w>
       <h>90</h>
@@ -268,21 +268,21 @@ checkpassword
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>190</x>
-      <y>580</y>
-      <w>180</w>
+      <x>350</x>
+      <y>590</y>
+      <w>150</w>
       <h>50</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-
 checkUsername
 (username)</panel_attributes>
-    <additional_attributes>160.0;20.0;10.0;20.0</additional_attributes>
+    <additional_attributes>130.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>190</x>
-      <y>820</y>
+      <x>180</x>
+      <y>830</y>
       <w>180</w>
       <h>50</h>
     </coordinates>
@@ -294,8 +294,8 @@ showError
   <element>
     <id>Text</id>
     <coordinates>
-      <x>210</x>
-      <y>550</y>
+      <x>200</x>
+      <y>620</y>
       <w>130</w>
       <h>30</h>
     </coordinates>
@@ -305,8 +305,8 @@ showError
   <element>
     <id>Text</id>
     <coordinates>
-      <x>220</x>
-      <y>750</y>
+      <x>190</x>
+      <y>800</y>
       <w>130</w>
       <h>20</h>
     </coordinates>
@@ -314,112 +314,10 @@ showError
     <additional_attributes/>
   </element>
   <element>
-    <id>UMLFrame</id>
-    <coordinates>
-      <x>130</x>
-      <y>950</y>
-      <w>470</w>
-      <h>240</h>
-    </coordinates>
-    <panel_attributes>opt</panel_attributes>
-    <additional_attributes/>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>190</x>
-      <y>960</y>
-      <w>180</w>
-      <h>40</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;-
-success()</panel_attributes>
-    <additional_attributes>160.0;20.0;10.0;20.0</additional_attributes>
-  </element>
-  <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>350</x>
-      <y>970</y>
-      <w>20</w>
-      <h>160</h>
-    </coordinates>
-    <panel_attributes/>
-    <additional_attributes/>
-  </element>
-  <element>
-    <id>UMLFrame</id>
-    <coordinates>
-      <x>150</x>
-      <y>990</y>
-      <w>440</w>
-      <h>180</h>
-    </coordinates>
-    <panel_attributes>alt</panel_attributes>
-    <additional_attributes/>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>190</x>
-      <y>1010</y>
-      <w>180</w>
-      <h>40</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;.
-[unsuccessfull_Login]</panel_attributes>
-    <additional_attributes>10.0;20.0;160.0;20.0</additional_attributes>
-  </element>
-  <element>
-    <id>Text</id>
-    <coordinates>
-      <x>380</x>
-      <y>1000</y>
-      <w>120</w>
-      <h>20</h>
-    </coordinates>
-    <panel_attributes>[if not successfull]</panel_attributes>
-    <additional_attributes/>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>130</x>
-      <y>1060</y>
-      <w>480</w>
-      <h>30</h>
-    </coordinates>
-    <panel_attributes>lt=.</panel_attributes>
-    <additional_attributes>10.0;10.0;460.0;10.0</additional_attributes>
-  </element>
-  <element>
-    <id>Text</id>
-    <coordinates>
-      <x>390</x>
-      <y>1070</y>
-      <w>100</w>
-      <h>20</h>
-    </coordinates>
-    <panel_attributes>[else]</panel_attributes>
-    <additional_attributes/>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>360</x>
-      <y>1090</y>
-      <w>150</w>
-      <h>40</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;-
-validLogin()</panel_attributes>
-    <additional_attributes>130.0;20.0;10.0;20.0</additional_attributes>
-  </element>
-  <element>
-    <id>UMLClass</id>
-    <coordinates>
-      <x>490</x>
-      <y>1090</y>
+      <x>480</x>
+      <y>570</y>
       <w>20</w>
       <h>70</h>
     </coordinates>
@@ -430,9 +328,9 @@ validLogin()</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>480</x>
-      <y>140</y>
+      <y>760</y>
       <w>20</w>
-      <h>80</h>
+      <h>70</h>
     </coordinates>
     <panel_attributes/>
     <additional_attributes/>
@@ -440,35 +338,68 @@ validLogin()</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>370</x>
-      <y>1140</y>
-      <w>140</w>
-      <h>30</h>
-    </coordinates>
-    <panel_attributes>lt=.</panel_attributes>
-    <additional_attributes>10.0;10.0;120.0;10.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>370</x>
-      <y>1140</y>
-      <w>30</w>
-      <h>110</h>
-    </coordinates>
-    <panel_attributes>lt=.</panel_attributes>
-    <additional_attributes>10.0;90.0;10.0;10.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>190</x>
-      <y>1210</y>
-      <w>210</w>
+      <x>340</x>
+      <y>990</y>
+      <w>160</w>
       <h>40</h>
     </coordinates>
-    <panel_attributes>lt=&lt;.
-LoginOk</panel_attributes>
-    <additional_attributes>10.0;20.0;190.0;20.0</additional_attributes>
+    <panel_attributes>lt=&lt;&lt;-
+login()</panel_attributes>
+    <additional_attributes>140.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>340</x>
+      <y>770</y>
+      <w>20</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes/>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>340</x>
+      <y>970</y>
+      <w>20</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes/>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>480</x>
+      <y>960</y>
+      <w>20</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes/>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>340</x>
+      <y>130</y>
+      <w>20</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes/>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>20</x>
+      <y>110</y>
+      <w>20</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes/>
+    <additional_attributes/>
   </element>
 </diagram>
