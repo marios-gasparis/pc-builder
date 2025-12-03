@@ -1,0 +1,36 @@
+package gr.softeng.team16.domain;
+
+public class Storage extends PeripheralComponent {
+
+    private int capacity; // TB
+    private String type; // SSD, 7200 RPM, 5 400 RPM (HDD)
+    private String formFactor; //  2.5", M.2, 3.5"
+
+    public Storage(int id, String name, String manufacturer, double price, String img, int capacity, String type, String formFactor) {
+        super(id, name, manufacturer, price, img);
+        this.capacity = capacity;
+        this.type = type;
+        this.formFactor = formFactor;
+    }
+
+    public int getCapacity() {
+        return capacity;
+    }
+    public String getType() {
+        return type;
+    }
+    public String getFormFactor() {
+        return formFactor;
+    }
+
+    public void setCapacity(int capacity) {
+        this.capacity = capacity;
+    }
+    public void setType(String type) {
+        this.type = type;
+    }
+    public void setFormFactor(String formFactor) {
+        this.formFactor = formFactor;
+    }
+
+}
