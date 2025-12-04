@@ -4,13 +4,13 @@ public class Storage extends PeripheralComponent {
 
     private int capacity; // TB
     private String type; // SSD, 7200 RPM, 5 400 RPM (HDD)
-    private String formFactor; //  2.5", M.2, 3.5"
+    private String driveFormFactor; //  2.5", M.2, 3.5"
 
-    public Storage(int id, String name, String manufacturer, double price, String img, int capacity, String type, String formFactor) {
+    public Storage(int id, String name, String manufacturer, double price, String img, int capacity, String type, String driveFormFactor) {
         super(id, name, manufacturer, price, img);
         this.capacity = capacity;
         this.type = type;
-        this.formFactor = formFactor;
+        this.driveFormFactor = driveFormFactor;
     }
 
     public int getCapacity() {
@@ -19,8 +19,8 @@ public class Storage extends PeripheralComponent {
     public String getType() {
         return type;
     }
-    public String getFormFactor() {
-        return formFactor;
+    public String getDriveFormFactor() {
+        return driveFormFactor;
     }
 
     public void setCapacity(int capacity) {
@@ -29,8 +29,8 @@ public class Storage extends PeripheralComponent {
     public void setType(String type) {
         this.type = type;
     }
-    public void setFormFactor(String formFactor) {
-        this.formFactor = formFactor;
+    public void setFormFactor(String driveFormFactor) {
+        this.driveFormFactor = driveFormFactor;
     }
 
 }
