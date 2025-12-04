@@ -1,5 +1,7 @@
 package gr.softeng.team16.domain;
 
+import java.util.Objects;
+
 public class Card {
 
     private String number;
@@ -13,6 +15,13 @@ public class Card {
         this.number = number;
         this.cvv = cvv;
         this.date = date;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Card card = (Card) o;
+        return Objects.equals(number, card.number);
     }
 
     public String getNumber() {

@@ -6,38 +6,43 @@ import  java.util.List;
 
 public class Order {
 
-    private boolean accepted;
-
+    private static int nextOrderId = 67;
     private int OrderId;
-
-    private int num_of_builds;
-
+    private int numOfProducts;
+    private double totalPrice;
     private String status;
-
     private List<OrderLine> lines = new ArrayList<>();
-
     private CustomerAccount customerAccount;
+    private Address address;
+    private final PaymentService paymentService;
 
 
+    public Order(List<OrderLine> lines,
+                 CustomerAccount customerAccount, Address address){
 
-    public Order(int OrderId,String status,boolean accepted,int num_of_builds,List<OrderLine> lines,
-                 CustomerAccount customerAccount){
-
-        this.OrderId = OrderId;
-        this.status = status;
-        this.accepted = accepted;
-        this.num_of_builds = num_of_builds;
+        this.OrderId = nextOrderId++;
+        this.status = "PENDING PAYMENT";
         this.lines = lines;
         this.customerAccount = customerAccount;
+        this.address = address;
 
+        this.totalPrice = 0.0;
+        this.numOfProducts = 0;
+        for (OrderLine line : lines) {
+            this.numOfProducts += line.getQuantity();
+            this.totalPrice += line.getProduct().getPrice() * line.getQuantity();
+        }
+
+        this.paymentService = new PaymentService(this);
     }
 
-    public boolean isAccepted() {
-        return accepted;
-    }
-
-    public void setAccepted(boolean accepted) {
-        this.accepted = accepted;
+    public void processPayment(Card card) {
+        boolean paymentSuccessful = this.paymentService.processPayment(card);
+        if (paymentSuccessful) {
+            this.status = "PENDING APPROVAL";
+        } else {
+            this.status = "PAYMENT FAILED";
+        }
     }
 
     public int getOrderId() {
@@ -46,14 +51,6 @@ public class Order {
 
     public void setOrderId(int orderId) {
         OrderId = orderId;
-    }
-
-    public int getNum_of_builds() {
-        return num_of_builds;
-    }
-
-    public void setNum_of_builds(int num_of_builds) {
-        this.num_of_builds = num_of_builds;
     }
 
     public String getStatus() {
@@ -72,11 +69,29 @@ public class Order {
         this.lines = lines;
     }
 
+    public int getNumOfProducts() { return numOfProducts; }
+
+    public double getTotalPrice() {
+        return totalPrice;
+    }
+
+    public void setTotalPrice(double totalPrice) {
+        this.totalPrice = totalPrice;
+    }
+
     public CustomerAccount getCustomerAccount() {
         return customerAccount;
     }
 
     public void setCustomerAccount(CustomerAccount customerAccount) {
         this.customerAccount = customerAccount;
+    }
+
+    public Address getAddress() {
+        return address;
+    }
+
+    public void setAddress(Address address) {
+        this.address = address;
     }
 }

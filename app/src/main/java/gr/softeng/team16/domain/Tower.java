@@ -1,6 +1,6 @@
 package gr.softeng.team16.domain;
 
-public class Case extends Component {
+public class Tower extends Component {
 
     private String[] formFactor; // List of supported motherboard form factors
     private int powerSupply; // Watt ( 0 if no power supply included )
@@ -9,7 +9,7 @@ public class Case extends Component {
     private int expansionSlots;
     private String dimensions; // HxWxD in mm
 
-    public Case(int id, String name, String manufacturer, double price, String img,
+    public Tower(int id, String name, String manufacturer, double price, String img,
                 String[] formFactor, int powerSupply, int maxGpuLength,
                 int[] driveBays, int expansionSlots, String dimensions) {
         super(id, name, manufacturer, price, img);
