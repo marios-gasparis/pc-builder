@@ -259,7 +259,7 @@ public class Build extends Product {
         }
 
         /** CPU socket check */
-        CPU cpu = (CPU) peripheralComponents.get("CPU").get(0);  //regain the only CPU from hasηmap and does type casting cpu
+        CPU cpu = (CPU) peripheralComponents.get("CPU").get(0);  //regain the only CPU from hashmap and does type casting cpu
         if(!cpu.getSocket().equals(motherboard.getSocket())){
             System.out.println("CPU socket is not compatible with motherboard.");
             return;
