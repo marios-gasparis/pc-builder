@@ -28,6 +28,14 @@ public class Build extends Product {
         );
     }
 
+    private void checkCompletion(){
+        if(this.tower != null && this.motherboard != null && !this.peripheralComponents.get("CPU").isEmpty()){
+            this.completed = true;
+        }else{
+            this.completed = false;
+        }
+    }
+
     /**
      * Helper method to update the watt demand of the build
      */
@@ -73,88 +81,24 @@ public class Build extends Product {
         return psuWattage >= this.wattDemand;
     }
 
-    /**
-     * Helper method to count total RAM modules in the build
-     * @return total number of RAM modules
-     */
-    private int getTotalRamModules(){
-        int count = 0;
-        for(PeripheralComponent component : peripheralComponents.get("Memory")){
-            count += ((Memory) component).getModules();
-        }
-        return count;
-    }
-
-    /**
-     * Helper method to count total M.2 drives in the build
-     * @return total number of M.2 drives
-     */
-    private int getTotalM2Slots(){
-        int count = 0;
-        for(PeripheralComponent component : peripheralComponents.get("Storage")){
-            if(component instanceof Storage){
-                Storage storage = (Storage) component;
-                if(storage.getDriveFormFactor().equals("M.2")){
-                    count++;
-                }
-            }
-        }
-        return count;
-    }
-
-    /**
-     * Helper method to count total PCIe slots used by GPUs in the build
-     * @return total number of PCIe slots used
-     */
-    private int getTotalPcieSlots() {
-        int count = 0;
-        for (PeripheralComponent component : peripheralComponents.get("GPU")) {
-            if (component instanceof GPU) {
-                GPU gpu = (GPU) component;
-                count += gpu.getExpansionSlots();
-            }
-        }
-        return count;
-
-    }
-
-    /**
-     * Helper method to count total SATA slots used by Storage drives in the build
-     * @return total number of SATA slots used
-     */
-    private int getTotalSataSlots(){
-        int count = 0;
-        for(PeripheralComponent component : peripheralComponents.get("Storage")){
-            if(component instanceof Storage){
-                Storage storage = (Storage) component;
-                if(storage.getDriveFormFactor().equals("2.5\"") || storage.getDriveFormFactor().equals("3.5\"")){
-                    count++;
-                }
-            }
-        }
-        return count;
-    }
-
     /** Method to add a tower to the build
      */
     public void addTower(Tower tower){
         if(this.tower != null){
-            System.out.println("Build already has a tower.");
             return;
         }
         /** Check compatibility with motherboard
          */
         if(this.motherboard!=null){
-            String mbFormFactor = this.motherboard.getFormFactor();
+           Port mbFormFactorPort = new Port(motherboard.getFormFactor(), Port.Type.FORM_FACTOR);
             boolean compatible = false;
-            for(String FormFactor:tower.getFormFactor()){
-                if(mbFormFactor.equals(FormFactor)){
+            for(Port towerFormFactorPort : Port.provide(tower)){
+                if(towerFormFactorPort.covers(mbFormFactorPort)){
                     compatible = true;
                     break;
                 }
             }
             if(!compatible){
-                System.out.println("Tower is not compatible with the motherboard.");
                 return;
             }
         }
@@ -163,132 +107,265 @@ public class Build extends Product {
         for(PeripheralComponent component : peripheralComponents.get("GPU")){
             GPU currentGPU = (GPU) component;
             if(currentGPU.getLength() > tower.getMaxGpuLength()){
-                System.out.println("GPU doesnt fit in the tower.");
                 return;
             }
         }
-
-        //tower-storage compatibility check
+        /** Storage drive form factor check */
+        for(PeripheralComponent comp:peripheralComponents.get("Storrage")){
+            HashSet<Port> diskneeds = Port.require(comp);
+            HashSet<Port> towerprovides = Port.provide(tower);
+            for(Port need:diskneeds){
+                boolean covered = false;
+                for(Port provide:towerprovides){
+                    if(provide.covers(need)){
+                        covered = true;
+                        break;
+                    }
+                }
+                if(!covered){
+                    return;
+                }
+            }
+        }
 
 
         this.tower = tower;
-        if(tower.getPowerSupply() == 0){
-            System.out.println("Warning: Tower has no built-in power supply.");
-        }else{
-            System.out.println("Tower has a built-in power supply of " + tower.getPowerSupply() + "W.");
-        }
         updateWattDemand();
+        checkCompletion();
 
-        if(!isPsuSufficient()){
-            System.out.println("Warning: PSU wattage may be insufficient for the build.");
-        }
 
     }
 
     /** Method to remove the tower from the build
      */
     public void removeTower(){
-        if(this.tower != null){
-            int towerPsu = this.tower.getPowerSupply(); //store tower PSU wattage before removal
+        if(this.tower != null) {
             this.tower = null;
-
-
             updateWattDemand();
+            checkCompletion();
 
-            if(towerPsu > 0 && !isPsuSufficient()){
-                System.out.println("Warning:Tower removal may cause insufficient PSU wattage for the build.");
-            }
-        } else {
-            System.out.println("Build has no tower to remove.");
         }
-
     }
 
     /** Method to add a motherboard to the build
      */
     public void addMotherboard(Motherboard motherboard){
         if(this.motherboard != null){
-            System.out.println("Build already has a motherboard.");
             return;
         }
         /** Check compatibility with tower
          */
         if(this.tower!=null){
-            String mbFormFactor = motherboard.getFormFactor();
+            Port mbRequriementPort = new Port(motherboard.getFormFactor(), Port.Type.FORM_FACTOR);
             boolean compatible = false;
-            for(String FormFactor:tower.getFormFactor()){
-                if(mbFormFactor.equals(FormFactor)){
+            for(Port towerProvide : Port.provide(tower)){
+                if(towerProvide.covers(mbRequriementPort)){
                     compatible = true;
                     break;
                 }
             }
             if(!compatible){
-                System.out.println("Motherboard is not compatible with the tower.");
-                return;
-            }
-        }
-        /** RAM modules check */
-        if(getTotalRamModules()>motherboard.getMemorySlots()){
-            System.out.println("Number of RAM modules exceeds motherboard slots.");
-            return;
-        }
-        /** M.2 slots check */
-        if(getTotalM2Slots()>motherboard.getM2Slots()){
-            System.out.println("Number of M.2 drives exceeds motherboard slots.");
-            return;
-        }
-        /** PCIe slots check */
-        if(getTotalPcieSlots()>motherboard.getPciSlots()){
-            System.out.println("Number of PCIe slots used exceeds motherboard slots.");
-            return;
-        }
-
-        /** SATA slots check */
-        if(getTotalSataSlots()>motherboard.getSataSlots()){
-            System.out.println("Number of SATA slots used exceeds motherboard slots.");
-            return;
-        }
-
-        /** Memory type check */
-        for(PeripheralComponent comp: peripheralComponents.get("Memory")){
-            Memory memory = (Memory) comp;
-            if(!memory.getType().equals(motherboard.getMemoryType())){
-                System.out.println("Memory type is not compatible with motherboard.");
                 return;
             }
         }
 
         /** CPU socket check */
-        CPU cpu = (CPU) peripheralComponents.get("CPU").get(0);  //regain the only CPU from hashmap and does type casting cpu
-        if(!cpu.getSocket().equals(motherboard.getSocket())){
-            System.out.println("CPU socket is not compatible with motherboard.");
-            return;
+        if(!peripheralComponents.get("CPU").isEmpty()){
+            CPU currentCPU = (CPU) peripheralComponents.get("CPU").get(0);
+
+            /** CPU needs */
+            Port cpuNeed = null;
+            HashSet<Port> cpuNeeds = Port.require(currentCPU);
+            for(Port need:cpuNeeds){
+                cpuNeed = need;
+                break;
+            }
+            /** Motherboard provides CPU socket */
+            Port mbProvide = new Port(motherboard.getSocket(), Port.Type.CPU_SOCKET);
+            if(!mbProvide.covers(cpuNeed) && cpuNeed != null){
+                return;
+            }
+        }
+
+
+        /** Memory type check */
+
+
+        if(!peripheralComponents.get("Memory").isEmpty()){
+            int modulesCount = 0;
+            String ramType = "";
+            for(PeripheralComponent comp : peripheralComponents.get("Memory")){
+                Memory ram = (Memory) comp;
+                modulesCount += ram.getModules();
+                ramType = ram.getType();
+            }
+
+            // Motherboard RAM needs vs provides check
+            Port mbRamNeed = new Port(ramType, Port.Type.RAM_SLOT, modulesCount);
+            Port mbRamProvide = new Port(motherboard.getMemoryType(), Port.Type.RAM_SLOT, motherboard.getMemorySlots());
+
+            if(!mbRamProvide.covers(mbRamNeed)){
+                return;
+            }
+
+
+        }
+
+        /** Storage drives check */
+        if(!peripheralComponents.get("Storage").isEmpty()){
+            int m2count = 0;
+            int sataCount = 0;
+
+            //Count drives by form factor
+            for(PeripheralComponent comp : peripheralComponents.get("Storage")){
+                Storage drive = (Storage) comp;
+                if(drive.getDriveFormFactor().equals("M.2")){
+                    m2count += 1;
+                } else {
+                    sataCount += 1;
+                }
+            }
+            //Μ2 slots check
+            Port mbM2Need = new Port("M.2", Port.Type.DRIVE_FORM_FACTOR, m2count);
+            Port mbM2Provide = new Port("M.2", Port.Type.DRIVE_FORM_FACTOR, motherboard.getM2Slots());
+            if(!mbM2Provide.covers(mbM2Need)){
+                return;
+            }
+
+            //SATA slots check
+            Port mbSataNeed = new Port("SATA", Port.Type.DRIVE_FORM_FACTOR, sataCount);
+            Port mbSataProvide = new Port("SATA", Port.Type.DRIVE_FORM_FACTOR, motherboard.getSataSlots());
+            if(!mbSataProvide.covers(mbSataNeed)) {
+                return;
+            }
+        }
+
+        /** GPU PCIe slots check */
+        if(!peripheralComponents.get("GPU").isEmpty()){
+            int pciCount = 0;
+            for(PeripheralComponent comp : peripheralComponents.get("GPU")){
+                pciCount += 1;
+            }
+            //PCIe slots check
+            Port mbPciNeed = new Port("PCIe_x16", Port.Type.PCIe_x16, pciCount);
+            Port mbPciProvide = new Port("PCIe_x16", Port.Type.PCIe_x16, motherboard.getPciSlots());
+
+            if(!mbPciProvide.covers(mbPciNeed)) {
+                return;
+            }
         }
 
 
         this.motherboard = motherboard;
         updateWattDemand();
-        if(!isPsuSufficient()){
-            System.out.println("Warning: PSU wattage may be insufficient for the build.");
-        }
+        checkCompletion();
+
     }
 
     /** Method to remove the motherboard from the build
      */
     public void removeMotherboard(){
-        if(this.motherboard != null){
+        if(this.motherboard != null) {
             this.motherboard = null;
             updateWattDemand();
-            if(!isPsuSufficient()){
-                System.out.println("Warning: PSU wattage may be insufficient for the build.");
-            }
-        } else {
-            System.out.println("Build has no motherboard to remove.");
+            checkCompletion();
         }
 
     }
-    public void addPeripheralComponent(PeripheralComponent component){}
-    public void removePeripheralComponent(PeripheralComponent component){}
+
+    /** Method to add a peripheral component to the build
+     */
+    public void addPeripheralComponent(PeripheralComponent comp){
+
+        HashSet<Port> needs = Port.require(comp);
+        HashSet<Port> provides = new HashSet<>();
+        if(this.motherboard != null) {
+            provides.addAll(Port.provide(this.motherboard));
+        }
+        if(this.tower != null) {
+            provides.addAll(Port.provide(this.tower));
+        }
+
+        // Check if all needs are covered
+        for(Port need:needs){
+            boolean covered = false;
+            for(Port provide:provides){
+                if(provide.covers(need)){
+                    covered = true;
+                    break;
+                }
+            }
+            if(!covered){
+                return;
+            }
+        }
+
+        // Add component to the appropriate category
+        String key ;
+        int category = comp.getId() / 10000;
+
+        switch(category){
+            case 3:
+                key = "CPU";
+                break;
+            case 4:
+                key = "GPU";
+                break;
+            case 5:
+                key = "Memory";
+                break;
+            case 6:
+                key = "Storage";
+                break;
+            case 7:
+                key = "PSU";
+                break;
+            default:
+                return;
+
+
+        }
+
+        // Add the component and update watt demand
+        this.peripheralComponents.get(key).add(comp);
+        updateWattDemand();
+        checkCompletion();
+
+    }
+
+    /** Method to remove a peripheral component from the build
+     */
+    public void removePeripheralComponent(PeripheralComponent component){
+        String key ;
+        int category = component.getId() / 10000;
+
+        // Determine the category key
+        switch(category) {
+            case 3:
+                key = "CPU";
+                break;
+            case 4:
+                key = "GPU";
+                break;
+            case 5:
+                key = "Memory";
+                break;
+            case 7:
+                key = "Storage";
+                break;
+            default:
+                return;
+        }
+
+        // Attempt to remove the component and update watt demand if successful
+        boolean removed = this.peripheralComponents.get(key).remove(component);
+
+        if(removed){
+            updateWattDemand();
+            checkCompletion();
+        }
+
+    }
 
 
     public int getWattDemand() {
