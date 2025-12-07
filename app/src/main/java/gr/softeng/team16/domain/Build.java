@@ -27,6 +27,7 @@ public class Build extends Product {
             )
         );
     }
+
     /**
      * Helper method to update the watt demand of the build
      */
@@ -59,7 +60,6 @@ public class Build extends Product {
      * Helper method to check if PSU wattage is sufficient for the build
      * @return true if PSU wattage is sufficient, false otherwise
      */
-
     private boolean isPsuSufficient(){
         int psuWattage = 0;
 
@@ -84,6 +84,7 @@ public class Build extends Product {
         }
         return count;
     }
+
     /**
      * Helper method to count total M.2 drives in the build
      * @return total number of M.2 drives
@@ -116,6 +117,7 @@ public class Build extends Product {
         return count;
 
     }
+
     /**
      * Helper method to count total SATA slots used by Storage drives in the build
      * @return total number of SATA slots used
@@ -226,7 +228,7 @@ public class Build extends Product {
             }
         }
         /** RAM modules check */
-        if(getTotalRamModules()>Motherboard.getMemorySlots()){
+        if(getTotalRamModules()>motherboard.getMemorySlots()){
             System.out.println("Number of RAM modules exceeds motherboard slots.");
             return;
         }

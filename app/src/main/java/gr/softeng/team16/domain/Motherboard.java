@@ -6,7 +6,7 @@ public class Motherboard extends Component {
     private String formFactor; // Form factor for case compatibility
     private int memoryMax; // GB
     private String memoryType;
-    private static int memorySlots;
+    private int memorySlots;
     private int m2Slots; // Number of M.2 slots
     private int pciSlots; // Number of PCIe x16 slots (GPU)
     private int sataSlots; // Number of SATA ports
@@ -37,7 +37,7 @@ public class Motherboard extends Component {
     public String getMemoryType() {
         return memoryType;
     }
-    public static int getMemorySlots() {
+    public int getMemorySlots() {
         return memorySlots;
     }
     public int getM2Slots() {
