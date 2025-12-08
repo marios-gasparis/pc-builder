@@ -19,6 +19,9 @@ public class Tower extends Component {
         this.driveBays = driveBays;
         this.expansionSlots = expansionSlots;
         this.dimensions = dimensions;
+
+        providedPorts = Port.provide(this);
+        requiredPorts = Port.require(this);
     }
 
     public String[] getFormFactor() {

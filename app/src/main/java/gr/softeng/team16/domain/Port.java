@@ -70,6 +70,7 @@ public class Port {
 
             // Motherboard
             case 2:
+                providedPorts.add(new Port(((Motherboard) component).getSocket(), Type.CPU_SOCKET));
                 providedPorts.add(new Port(((Motherboard) component).getMemoryType(), Type.RAM_SLOT, ((Motherboard) component).getMemorySlots()));
                 providedPorts.add(new Port("M2", Type.M_2, ((Motherboard) component).getM2Slots()));
                 providedPorts.add(new Port("SATA", Type.SATA, ((Motherboard) component).getSataSlots()));
@@ -80,6 +81,9 @@ public class Port {
             case 4:
                 providedPorts.add(new Port("HDMI", Type.HDMI, ((GPU) component).getHdmiOut()));
                 providedPorts.add(new Port("DISPLAY_PORT", Type.DISPLAY_PORT, ((GPU) component).getDpOut()));
+                break;
+
+            default:
                 break;
         }
 
@@ -99,7 +103,6 @@ public class Port {
 
             // Motherboard
             case 2:
-                requiredPorts.add(new Port(((Motherboard) component).getSocket(), Type.CPU_SOCKET));
                 requiredPorts.add(new Port(((Motherboard) component).getFormFactor(), Type.FORM_FACTOR));
                 break;
 
@@ -111,6 +114,7 @@ public class Port {
             // GPU
             case 4:
                 requiredPorts.add(new Port("Expansion", Type.EXPANSION, ((GPU) component).getExpansionSlots()));
+                requiredPorts.add(new Port("PCIe_x16", Type.PCIe_x16));
                 break;
 
             // Memory
@@ -122,7 +126,14 @@ public class Port {
 
             // Storage
             case 7:
-                requiredPorts.add(new Port(((Storage) component).getDriveFormFactor(), Type.DRIVE_FORM_FACTOR));
+                String form = ((Storage) component).getDriveFormFactor();
+                if (form.equals("M.2")) {
+                    requiredPorts.add(new Port("M2", Type.M_2));
+                }
+                else {
+                    requiredPorts.add(new Port(((Storage) component).getDriveFormFactor(), Type.DRIVE_FORM_FACTOR));
+                    requiredPorts.add(new Port("SATA", Type.SATA));
+                }
                 break;
         }
 

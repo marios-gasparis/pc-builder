@@ -4,7 +4,6 @@ public class Motherboard extends Component {
 
     private String socket; // CPU socket type
     private String formFactor; // Form factor for case compatibility
-    private int memoryMax; // GB
     private String memoryType;
     private int memorySlots;
     private int m2Slots; // Number of M.2 slots
@@ -12,17 +11,19 @@ public class Motherboard extends Component {
     private int sataSlots; // Number of SATA ports
 
     public Motherboard(int id, String name, String manufacturer, double price, String img,
-                       String socket, String formFactor, int memoryMax, String memoryType,
+                       String socket, String formFactor, String memoryType,
                        int memorySlots, int m2Slots, int pciSlots, int sataSlots) {
         super(id, name, manufacturer, price, img);
         this.socket = socket;
         this.formFactor = formFactor;
-        this.memoryMax = memoryMax;
         this.memoryType = memoryType;
         this.memorySlots = memorySlots;
         this.m2Slots = m2Slots;
         this.pciSlots = pciSlots;
         this.sataSlots = sataSlots;
+
+        providedPorts = Port.provide(this);
+        requiredPorts = Port.require(this);
     }
 
     public String getSocket() {
@@ -30,9 +31,6 @@ public class Motherboard extends Component {
     }
     public String getFormFactor() {
         return formFactor;
-    }
-    public int getMemoryMax() {
-        return memoryMax;
     }
     public String getMemoryType() {
         return memoryType;
@@ -55,9 +53,6 @@ public class Motherboard extends Component {
     }
     public void setFormFactor(String formFactor) {
         this.formFactor = formFactor;
-    }
-    public void setMemoryMax(int memoryMax) {
-        this.memoryMax = memoryMax;
     }
     public void setMemoryType(String memoryType) {
         this.memoryType = memoryType;

@@ -11,6 +11,9 @@ public class Memory extends PeripheralComponent {
         this.type = type;
         this.capacity = capacity;
         this.modules = modules;
+
+        providedPorts = Port.provide(this);
+        requiredPorts = Port.require(this);
     }
 
     public String getType() {

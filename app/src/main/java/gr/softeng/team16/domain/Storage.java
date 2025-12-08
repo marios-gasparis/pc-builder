@@ -11,6 +11,9 @@ public class Storage extends PeripheralComponent {
         this.capacity = capacity;
         this.type = type;
         this.driveFormFactor = driveFormFactor;
+
+        providedPorts = Port.provide(this);
+        requiredPorts = Port.require(this);
     }
 
     public int getCapacity() {

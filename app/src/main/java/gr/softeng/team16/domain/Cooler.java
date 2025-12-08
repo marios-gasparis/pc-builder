@@ -14,6 +14,9 @@ public class Cooler extends PeripheralComponent {
         this.noiseLevel = noiseLevel;
         this.socket = socket;
         this.waterCooled = waterCooled;
+
+        providedPorts = Port.provide(this);
+        requiredPorts = Port.require(this);
     }
 
     public int getRpm() {

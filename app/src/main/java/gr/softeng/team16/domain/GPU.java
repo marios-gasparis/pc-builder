@@ -23,6 +23,9 @@ public class GPU extends PeripheralComponent {
         this.expansionSlots = expansionSlots;
         this.hdmiOut = hdmiOut;
         this.dpOut = dpOut;
+
+        providedPorts = Port.provide(this);
+        requiredPorts = Port.require(this);
     }
 
     public int getMemory() {

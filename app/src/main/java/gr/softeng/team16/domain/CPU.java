@@ -22,6 +22,9 @@ public class CPU extends PeripheralComponent {
         this.cache = cache;
         this.memorySupport = memorySupport;
         this.coolerIn = coolerIn;
+
+        providedPorts = Port.provide(this);
+        requiredPorts = Port.require(this);
     }
 
     public String getSocket() {
