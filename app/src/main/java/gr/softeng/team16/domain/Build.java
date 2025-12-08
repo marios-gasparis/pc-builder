@@ -28,6 +28,8 @@ public class Build extends Product {
         );
     }
 
+
+
     private void checkCompletion(){
         if(this.tower != null && this.motherboard != null && !this.peripheralComponents.get("CPU").isEmpty()){
             this.completed = true;

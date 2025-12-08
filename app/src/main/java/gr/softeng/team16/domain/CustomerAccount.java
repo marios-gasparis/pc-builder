@@ -1,5 +1,6 @@
 package gr.softeng.team16.domain;
 import  java.util.ArrayList;
+import java.util.HashSet;
 import  java.util.List;
 
 public class CustomerAccount {
@@ -13,6 +14,11 @@ public class CustomerAccount {
     private List<Card> cardList;
     private List<Order> orders;
 
+    private HashSet<Admin_Build> Admin_Builds_saved;
+    private HashSet <Admin_Build> Admin_Builds_liked;
+
+    private HashSet <Customer_Build> Customer_Builds_saved;
+    private HashSet <Cutomer_Build> Customer_Builds_liked;
     public CustomerAccount(String name, String username, String email, Address address){
 
         this.name = name;
@@ -109,5 +115,36 @@ public class CustomerAccount {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public HashSet<Admin_Build> getAdmin_Builds_saved() {
+        return Admin_Builds_saved;
+    }
+
+    public void setAdmin_Builds_saved(HashSet<Admin_Build> admin_Builds_saved) {
+        Admin_Builds_saved = admin_Builds_saved;
+    }
+
+    public HashSet<Admin_Build> getAdmin_Builds_liked() {
+        return Admin_Builds_liked;
+    }
+
+    public void setAdmin_Builds_liked(HashSet<Admin_Build> admin_Builds_liked) {
+        Admin_Builds_liked = admin_Builds_liked;
+    }
+    public HashSet<Customer_Build> getCustomer_Builds_saved() {
+        return Customer_Builds_saved;
+    }
+
+    public void setCustomer_Builds_saved(HashSet<Customer_Build> customer_Builds_saved) {
+        Customer_Builds_saved = customer_Builds_saved;
+    }
+
+    public HashSet<Cutomer_Build> getCustomer_Builds_liked() {
+        return Customer_Builds_liked;
+    }
+
+    public void setCustomer_Builds_liked(HashSet<Cutomer_Build> customer_Builds_liked) {
+        Customer_Builds_liked = customer_Builds_liked;
     }
 }
