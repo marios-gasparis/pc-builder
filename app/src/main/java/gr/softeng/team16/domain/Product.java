@@ -27,7 +27,7 @@ public class Product {
     public void setId(int id) {
         this.id = id;
     }
-    public void setPrice(float price) {
+    public void setPrice(double price) {
         this.price = price;
     }
 }
