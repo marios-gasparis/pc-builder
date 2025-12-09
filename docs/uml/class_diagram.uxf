@@ -1,0 +1,233 @@
+<diagram program="umletino" version="15.1"><zoom_level>6</zoom_level><help_text>// Uncomment the following line to change the fontsize and font:
+fontsize=15
+// fontfamily=SansSerif //possible: SansSerif,Serif,Monospaced
+
+
+//////////////////////////////////////////////////////////////////////////////////////////////
+// Welcome to UMLet!
+//
+// Double-click on elements to add them to the diagram, or to copy them
+// Edit elements by modifying the text in this panel
+// Hold Ctrl to select multiple elements
+// Use Ctrl+mouse to select via lasso
+//
+// Use +/- or Ctrl+mouse wheel to zoom
+// Drag a whole relation at its central square icon
+//
+// Press Ctrl+C to copy the whole diagram to the system clipboard (then just paste it to, eg, Word)
+// Edit the files in the "palettes" directory to create your own element palettes
+//
+// Select "Custom Elements &gt; New..." to create new element types
+//////////////////////////////////////////////////////////////////////////////////////////////
+
+
+// This text will be stored with each diagram;  use it for notes.</help_text><element><id>UMLClass</id><coordinates><x>612</x><y>410</y><w>102</w><h>66</h></coordinates><panel_attributes>Component
+--
+- manufacturer: String
+- img: String</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>318</x><y>56</y><w>78</w><h>108</h></coordinates><panel_attributes>CPU
+--
+- socket: String
+- coreCount: int
+- clock: double
+- clockBoost: double
+- tdp: int
+- cache: int
+- memorySupport: int
+- coolerIn: boolean
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>534</x><y>56</y><w>72</w><h>108</h></coordinates><panel_attributes>GPU
+--
+- memory: int
+- clock: double
+- clockBoost: double
+- length: int
+- tdp: int
+- expansionSlots: int
+- hdmiOut: int
+- dpOut: int
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>624</x><y>56</y><w>72</w><h>108</h></coordinates><panel_attributes>Memory
+--
+- type: String
+- capacity: int
+- modules: int</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>396</x><y>278</y><w>276</w><h>144</h></coordinates><panel_attributes>lt=&lt;&lt;-
+fg=BLUE</panel_attributes><additional_attributes>440;220;440;130;10;130;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>456</x><y>158</y><w>18</w><h>60</h></coordinates><panel_attributes>fg=BLUE</panel_attributes><additional_attributes>10;80;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>354</x><y>158</y><w>222</w><h>60</h></coordinates><panel_attributes>fg=BLUE</panel_attributes><additional_attributes>10;80;350;80;350;10</additional_attributes></element><element><id>Relation</id><coordinates><x>510</x><y>158</y><w>162</w><h>60</h></coordinates><panel_attributes>fg=BLUE</panel_attributes><additional_attributes>10;80;250;80;250;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>306</x><y>560</y><w>192</w><h>156</h></coordinates><panel_attributes>Build
+--
+- wattDemand: int
+- totalMemory: int
+- totalStorage: int
+- completed: boolean
+
+-
+- checkCompletion(): void
+- updateWattDemand(): void
+- isPsuSufficient(): boolean
+- portsMatching(): boolean
++ addTower(Tower): boolean
++ removeTower(): boolean
++ addMotherboard(Motherboard): boolean
++ removeMotherboard(): boolean
++ addPeripheralComponent(Component): boolean
++ removePeripheralComponent(Component): boolean
+
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>156</x><y>158</y><w>222</w><h>60</h></coordinates><panel_attributes>fg=BLUE</panel_attributes><additional_attributes>350;80;10;80;10;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>906</x><y>578</y><w>108</w><h>90</h></coordinates><panel_attributes>Order
+--
+- nextOrderId: int
+- OrderId: int
+- numOfProducts: int
+- totalPrice: double
+- status: String
+
+-
++ processPayment(Card): void</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>696</x><y>572</y><w>222</w><h>30</h></coordinates><panel_attributes>lt=-&gt;&gt;&gt;&gt;&gt;
+m1=1..*
+m2=*
+</panel_attributes><additional_attributes>10;20;350;20</additional_attributes></element><element><id>UMLClass</id><coordinates><x>1254</x><y>524</y><w>72</w><h>66</h></coordinates><panel_attributes>Card
+--
+- number: String
+- cvv: int
+- date: String</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>762</x><y>662</y><w>126</w><h>96</h></coordinates><panel_attributes>Cart
+--
+- totalPrice: double
+- numOfProducts: int
+
+-
++ addToCart(Orderline): void
++ clearCart(): void
++ increaseQuantity(OrderLine): void
++ decreaseQuantity(OrderLine): void
++ removeFromCart(OrderLine): void 
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1098</x><y>668</y><w>96</w><h>66</h></coordinates><panel_attributes>CustomerAccount
+--
+- name: String
+- username: String
+- email: String
+-
++ addCard(Card): boolean
++ removeCard(Card): void</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>696</x><y>614</y><w>150</w><h>60</h></coordinates><panel_attributes>m1=*
+m2=*</panel_attributes><additional_attributes>10;10;220;10;220;80</additional_attributes></element><element><id>UMLClass</id><coordinates><x>1086</x><y>578</y><w>72</w><h>78</h></coordinates><panel_attributes>Address
+--
+- zipcode: String
+- street: String
+- number: int
+- city: String</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>1008</x><y>602</y><w>90</w><h>30</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-&gt;
+m1=*
+m2=1
+r2= -address</panel_attributes><additional_attributes>10;20;130;20</additional_attributes></element><element><id>Relation</id><coordinates><x>1008</x><y>524</y><w>96</w><h>84</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-&gt;
+m1=1
+m2=1
+r1= - order
+r2= - paymentservice</panel_attributes><additional_attributes>10;110;40;110;40;20;140;20</additional_attributes></element><element><id>Relation</id><coordinates><x>1008</x><y>620</y><w>102</w><h>72</h></coordinates><panel_attributes>lt=&lt;-&gt;
+m1=*
+m2=1
+r1= -orders
+r2= -customeraccount
+</panel_attributes><additional_attributes>10;20;50;20;50;90;150;90</additional_attributes></element><element><id>UMLClass</id><coordinates><x>228</x><y>764</y><w>102</w><h>54</h></coordinates><panel_attributes>Admin_Build
+--
+discountPrice</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>270</x><y>710</y><w>102</w><h>66</h></coordinates><panel_attributes>lt=&lt;&lt;-
+fg=BLUE</panel_attributes><additional_attributes>150;10;150;50;10;50;10;90</additional_attributes></element><element><id>Relation</id><coordinates><x>882</x><y>680</y><w>228</w><h>30</h></coordinates><panel_attributes>lt=&lt;-&gt;&gt;&gt;&gt;&gt;
+m1=1
+m2=1
+r1= -cart</panel_attributes><additional_attributes>10;20;360;20</additional_attributes></element><element><id>Relation</id><coordinates><x>456</x><y>728</y><w>690</w><h>60</h></coordinates><panel_attributes>lt=-
+m1=*
+m2=1
+</panel_attributes><additional_attributes>10;70;1120;70;1120;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>360</x><y>764</y><w>102</w><h>54</h></coordinates><panel_attributes>Customer_Build
+--
+published: Boolean</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>354</x><y>710</y><w>78</w><h>66</h></coordinates><panel_attributes>lt=&lt;&lt;-
+fg=BLUE</panel_attributes><additional_attributes>10;10;10;50;110;50;110;90</additional_attributes></element><element><id>UMLClass</id><coordinates><x>1092</x><y>524</y><w>102</w><h>36</h></coordinates><panel_attributes>PaymentService
+--
+amount: double
+-
++ processPayment(): boolean</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>1188</x><y>518</y><w>78</w><h>30</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-&gt;
+m1=*
+m2=1
+r2= -card</panel_attributes><additional_attributes>10;20;110;20</additional_attributes></element><element><id>UMLClass</id><coordinates><x>624</x><y>560</y><w>78</w><h>78</h></coordinates><panel_attributes>Product
+--
+- id: id
+- name: String
+- price: double</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>654</x><y>470</y><w>18</w><h>102</h></coordinates><panel_attributes>lt=&lt;&lt;-
+fg=BLUE</panel_attributes><additional_attributes>10;150;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>492</x><y>584</y><w>144</w><h>18</h></coordinates><panel_attributes>lt=&lt;&lt;-
+fg=BLUE</panel_attributes><additional_attributes>220;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>816</x><y>554</y><w>18</w><h>42</h></coordinates><panel_attributes>lt=.</panel_attributes><additional_attributes>10;10;10;50</additional_attributes></element><element><id>UMLClass</id><coordinates><x>780</x><y>518</y><w>84</w><h>42</h></coordinates><panel_attributes>OrderLine
+--
+- quantity: int
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>348</x><y>242</y><w>108</w><h>42</h></coordinates><panel_attributes>PeripheralComponent
+--</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>234</x><y>404</y><w>78</w><h>108</h></coordinates><panel_attributes>Motherboard
+--
+- socket: String
+- formFactor: String
+- memoryType: String
+- memorySlots: int
+- m2Slots: int
+- pciSlots: int
+- sataSlots: int</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>150</x><y>404</y><w>78</w><h>108</h></coordinates><panel_attributes>Tower
+--
+- formFactor: String[ ]
+- powerSupply: int
+- maxGpuLength: int
+- driveBays: int[ ]
+- expansionSlots: int
+- dimensions: String</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>420</x><y>56</y><w>90</w><h>108</h></coordinates><panel_attributes>Storage
+--
+- capacity: int
+- type: String
+- driveFormFactor :String</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>348</x><y>158</y><w>18</w><h>60</h></coordinates><panel_attributes>fg=BLUE</panel_attributes><additional_attributes>10;80;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>396</x><y>200</y><w>18</w><h>54</h></coordinates><panel_attributes>lt=&lt;&lt;-
+fg=BLUE</panel_attributes><additional_attributes>10;70;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>264</x><y>350</y><w>150</w><h>66</h></coordinates><panel_attributes>lt=-
+fg=BLUE</panel_attributes><additional_attributes>230;10;10;10;10;90</additional_attributes></element><element><id>Relation</id><coordinates><x>180</x><y>350</y><w>102</w><h>66</h></coordinates><panel_attributes>lt=-
+fg=BLUE</panel_attributes><additional_attributes>150;10;10;10;10;90</additional_attributes></element><element><id>Relation</id><coordinates><x>258</x><y>506</y><w>66</w><h>96</h></coordinates><panel_attributes>lt=&lt;-
+m1=1
+m2=*
+r1= - motherboard</panel_attributes><additional_attributes>10;10;10;130;80;130</additional_attributes></element><element><id>Relation</id><coordinates><x>180</x><y>506</y><w>138</w><h>126</h></coordinates><panel_attributes>lt=&lt;-
+m1=1
+m2=*
+r1= - tower</panel_attributes><additional_attributes>10;10;10;180;210;180</additional_attributes></element><element><id>Relation</id><coordinates><x>360</x><y>278</y><w>96</w><h>294</h></coordinates><panel_attributes>lt=-
+m1=1..*
+m2=*
+r1=PeripheralCompoennts</panel_attributes><additional_attributes>10;10;10;470</additional_attributes></element><element><id>UMLClass</id><coordinates><x>378</x><y>410</y><w>132</w><h>84</h></coordinates><panel_attributes>Port
+--
+- name: String
+- type: Type
+- count: int
+
+-
++ covers(Port): boolean
++ provide(component): HashSet&lt;Port&gt;
++ require(component): HashSet&lt;Port&gt;
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>504</x><y>422</y><w>120</w><h>30</h></coordinates><panel_attributes>lt=-&gt;
+m1=1..*
+m2=*
+requiredPorts</panel_attributes><additional_attributes>180;20;10;20</additional_attributes></element><element><id>Relation</id><coordinates><x>504</x><y>446</y><w>120</w><h>30</h></coordinates><panel_attributes>lt=-&gt;
+m1=1..*
+m2=*
+providedPorts</panel_attributes><additional_attributes>180;20;10;20</additional_attributes></element><element><id>Relation</id><coordinates><x>456</x><y>728</y><w>738</w><h>90</h></coordinates><panel_attributes>lt=-
+m1=*
+m2=*
+</panel_attributes><additional_attributes>10;120;1200;120;1200;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>126</x><y>56</y><w>84</w><h>108</h></coordinates><panel_attributes>Cooler
+--
+- rpm: int
+- noiselevel: double
+- socket: String[ ]
+- waterCooled: boolean	</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>774</x><y>344</y><w>78</w><h>120</h></coordinates><panel_attributes>&lt;&lt;enum&gt;&gt;
+TYPE
+--
+CPU_SOCKET
+FORM_FACTOR
+EXPANSION
+RAM_SLOT
+PCIe_x16
+M_2
+DRIVE_FORM_FACTOR
+SATA
+HDMI
+DISPLAY_PORT</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>798</x><y>554</y><w>18</w><h>78</h></coordinates><panel_attributes>lt=.</panel_attributes><additional_attributes>10;10;10;110</additional_attributes></element><element><id>Relation</id><coordinates><x>1152</x><y>626</y><w>96</w><h>90</h></coordinates><panel_attributes>lt=&lt;-
+m1=1
+m2=1
+r1= - address</panel_attributes><additional_attributes>10;20;140;20;140;120;70;120</additional_attributes></element><element><id>Relation</id><coordinates><x>1188</x><y>584</y><w>162</w><h>150</h></coordinates><panel_attributes>lt=&lt;-
+m1=*
+m2= 1
+r1= - cardList</panel_attributes><additional_attributes>200;10;200;220;10;220</additional_attributes></element><element><id>Relation</id><coordinates><x>402</x><y>488</y><w>72</w><h>84</h></coordinates><panel_attributes>lt=-&gt;
+m1=1..*
+m2=*
+requiredPorts
+providePorts
+unmatchedPorts</panel_attributes><additional_attributes>10;120;10;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>222</x><y>56</y><w>84</w><h>108</h></coordinates><panel_attributes>PSU
+--
+- wattage: int</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>258</x><y>158</y><w>18</w><h>60</h></coordinates><panel_attributes>fg=BLUE</panel_attributes><additional_attributes>10;80;10;10</additional_attributes></element></diagram>
