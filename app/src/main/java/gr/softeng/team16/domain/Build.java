@@ -10,9 +10,9 @@ public class Build extends Product {
     private boolean completed;
     private Tower tower;
     private Motherboard motherboard;
-    private HashMap<String, ArrayList<PeripheralComponent>> peripheralComponents;
-    private HashSet<Port> providedPorts;
-    private HashSet<Port> requiredPorts;
+    private final HashMap<String, ArrayList<PeripheralComponent>> peripheralComponents;
+    private final HashSet<Port> providedPorts;
+    private final HashSet<Port> requiredPorts;
     private HashSet<Port> unmatchedPorts;
 
     public Build(String name) {
@@ -34,6 +34,7 @@ public class Build extends Product {
 
         this.providedPorts = new HashSet<>();
         this.requiredPorts = new HashSet<>();
+        this.unmatchedPorts = new HashSet<>();
     }
 
     private void checkCompletion() {
@@ -126,14 +127,22 @@ public class Build extends Product {
      * @return true if all required ports are matched, false otherwise
      */
     private boolean portsMatching() {
-        unmatchedPorts.clear();
+        unmatchedPorts = new HashSet<>(requiredPorts);
         for (Port required : requiredPorts) {
             for (Port provided : providedPorts) {
                 if (provided.covers(required)) {
+                    unmatchedPorts.remove(required);
+                    break;
+                }
+                // Partial match: same port but insufficient count
+                else if (provided.equals(required) && provided.getCount() < required.getCount()) {
+                    int remainingCount = required.getCount() - provided.getCount();
+                    Port remainingPort = new Port(required.getName(), required.getType(), remainingCount);
+                    unmatchedPorts.remove(required);
+                    unmatchedPorts.add(remainingPort);
                     break;
                 }
             }
-            unmatchedPorts.add(required);
         }
 
         return (unmatchedPorts.isEmpty());
@@ -141,6 +150,8 @@ public class Build extends Product {
 
 
     /** Method to add a tower to the build
+     * @param tower The tower to be added
+     * @return true if the tower was added successfully, false otherwise
      */
     public boolean addTower(Tower tower){
         if(this.tower != null){
@@ -151,20 +162,13 @@ public class Build extends Product {
         providedPorts.addAll(Port.provide(tower));
         requiredPorts.addAll(Port.require(tower));
 
-        /*// GPU length check
-        for(PeripheralComponent component : peripheralComponents.get("GPU")){
-            GPU currentGPU = (GPU) component;
-            if(currentGPU.getLength() > tower.getMaxGpuLength()){
-                return;
-            }
-        }*/
-
         updateWattDemand();
         checkCompletion();
         return true;
     }
 
     /** Method to remove the tower from the build
+     * @return true if the tower was removed successfully, false otherwise
      */
     public boolean removeTower(){
         if(this.tower != null) {
@@ -180,6 +184,8 @@ public class Build extends Product {
     }
 
     /** Method to add a motherboard to the build
+     * @param motherboard The motherboard to be added
+     * @return true if the motherboard was added successfully, false otherwise
      */
     public boolean addMotherboard(Motherboard motherboard){
         if(this.motherboard != null) {
@@ -197,6 +203,7 @@ public class Build extends Product {
     }
 
     /** Method to remove the motherboard from the build
+     * @return true if the motherboard was removed successfully, false otherwise
      */
     public boolean removeMotherboard(){
         if(this.motherboard != null) {
@@ -212,6 +219,8 @@ public class Build extends Product {
     }
 
     /** Method to add a peripheral component to the build
+     * @param component The peripheral component to be added
+     * @return true if the component was added successfully, false otherwise
      */
     public boolean addPeripheralComponent(PeripheralComponent component){
 
@@ -239,10 +248,8 @@ public class Build extends Product {
                 if (!peripheralComponents.get(key).isEmpty()) {
                     return false; // Only one Cooler allowed
                 }
-                if (peripheralComponents.get("CPU").isEmpty()) {
-                    return false; // CPU must be present to add a cooler
-                }
-                else { // Check compatibility with CPU socket
+
+                if (!peripheralComponents.get("CPU").isEmpty()) { // Check compatibility with CPU socket
                     String cpuSocket = ((CPU) peripheralComponents.get("CPU").get(0)).getSocket();
                     String[] supportedSockets = ((Cooler) component).getSocket();
                     for (String socket : supportedSockets) {
@@ -250,8 +257,8 @@ public class Build extends Product {
                             break; // Compatible socket found
                         }
                     }
-                    return false; // No compatible socket found
                 }
+                return false; // CPU must be present to add a cooler
             case 7:
                 key = "Storage";
                 // Update total storage
@@ -270,8 +277,34 @@ public class Build extends Product {
         // Add the component and update watt demand
         this.peripheralComponents.get(key).add(component);
 
-        providedPorts.addAll(Port.provide(component));
-        requiredPorts.addAll(Port.require(component));
+        boolean multiplesAllowed = key.equals("Memory") || key.equals("Storage") || key.equals("GPU");
+
+        for (Port port : Port.provide(component)) {
+            if (!providedPorts.add(port)) {
+                // for memory and storage components we can have multiple of the same port
+                if (multiplesAllowed) {
+                    for (Port p: providedPorts) {
+                        if (p.equals(port)) {
+                            p.setCount(p.getCount() + port.getCount());
+                        }
+                    }
+                }
+            }
+
+        }
+
+        for (Port port : Port.require(component)) {
+            if (!requiredPorts.add(port)) {
+                // for memory and storage components we can have multiple of the same port
+                if (multiplesAllowed) {
+                    for (Port p: requiredPorts) {
+                        if (p.equals(port)) {
+                            p.setCount(p.getCount() + port.getCount());
+                        }
+                    }
+                }
+            }
+        }
 
         updateWattDemand();
         checkCompletion();
@@ -279,6 +312,8 @@ public class Build extends Product {
     }
 
     /** Method to remove a peripheral component from the build
+     * @param component The peripheral component to be removed
+     * @return true if the component was removed successfully, false otherwise
      */
     public boolean removePeripheralComponent(PeripheralComponent component){
         String key ;
@@ -318,8 +353,31 @@ public class Build extends Product {
         boolean removed = this.peripheralComponents.get(key).remove(component);
 
         if(removed){
-            providedPorts.removeAll(Port.provide(component));
-            requiredPorts.removeAll(Port.require(component));
+
+            for (Port port : Port.provide(component)) {
+                for (Port p: providedPorts) {
+                    if (p.equals(port)) {
+                        p.setCount(p.getCount() - port.getCount());
+                        if (p.getCount() <= 0) {
+                            providedPorts.remove(p);
+                        }
+                        break;
+                    }
+                }
+            }
+
+            for (Port port : Port.require(component)) {
+                for (Port p: requiredPorts) {
+                    if (p.equals(port)) {
+                        p.setCount(p.getCount() - port.getCount());
+                        if (p.getCount() <= 0) {
+                            requiredPorts.remove(p);
+                        }
+                        break;
+                    }
+                }
+            }
+
             updateWattDemand();
             checkCompletion();
 
@@ -328,6 +386,82 @@ public class Build extends Product {
         return false;
     }
 
+    public Motherboard getMotherboard() {
+        return motherboard;
+    }
+
+    public Tower getTower() {
+        return tower;
+    }
+
+    public CPU getCpu() {
+        if (peripheralComponents.get("CPU").isEmpty()) {
+            return null;
+        }
+        return (CPU) peripheralComponents.get("CPU").get(0);
+    }
+
+    public ArrayList<GPU> getGpu() {
+        ArrayList<GPU> gpus = new ArrayList<>();
+        for (PeripheralComponent component : peripheralComponents.get("GPU")) {
+            gpus.add((GPU) component);
+        }
+        return gpus;
+    }
+
+    public ArrayList<Memory> getMemory() {
+        ArrayList<Memory> memories = new ArrayList<>();
+        for (PeripheralComponent component : peripheralComponents.get("Memory")) {
+            memories.add((Memory) component);
+        }
+        return memories;
+    }
+
+    public ArrayList<Storage> getStorage() {
+        ArrayList<Storage> storages = new ArrayList<>();
+        for (PeripheralComponent component : peripheralComponents.get("Storage")) {
+            storages.add((Storage) component);
+        }
+        return storages;
+    }
+
+    public PSU getPsu() {
+        if (peripheralComponents.get("PSU").isEmpty()) {
+            return null;
+        }
+        return (PSU) peripheralComponents.get("PSU").get(0);
+    }
+
+    public Cooler getCooler() {
+        if (peripheralComponents.get("Cooler").isEmpty()) {
+            return null;
+        }
+        return (Cooler) peripheralComponents.get("Cooler").get(0);
+    }
+
+    public HashMap<String, ArrayList<PeripheralComponent>> getPeripheralComponents() {
+        return peripheralComponents;
+    }
+
+    public int getTotalStorage() {
+        return totalStorage;
+    }
+
+    public int getTotalMemory() {
+        return totalMemory;
+    }
+
+    public HashSet<Port> getUnmatchedPorts() {
+        return unmatchedPorts;
+    }
+
+    public HashSet<Port> getProvidedPorts() {
+        return providedPorts;
+    }
+
+    public HashSet<Port> getRequiredPorts() {
+        return requiredPorts;
+    }
 
     public int getWattDemand() {
         return wattDemand;
