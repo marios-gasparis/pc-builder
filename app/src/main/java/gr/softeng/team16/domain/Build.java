@@ -38,6 +38,7 @@ public class Build extends Product {
     }
 
     private void checkCompletion() {
+        updatePrice();
         this.completed = true;
         // components presence check
         if (this.tower == null || this.motherboard == null) {
@@ -57,7 +58,8 @@ public class Build extends Product {
             this.completed = false;
         }
 
-        int memorySupport = ((CPU) peripheralComponents.get("CPU").get(0)).getMemorySupport();
+        int memorySupport = 0;
+        if (!peripheralComponents.get("CPU").isEmpty()) memorySupport = ((CPU) peripheralComponents.get("CPU").get(0)).getMemorySupport();
         if (totalMemory > memorySupport) {
             this.completed = false;
         }
@@ -146,6 +148,26 @@ public class Build extends Product {
         }
 
         return (unmatchedPorts.isEmpty());
+    }
+
+    /** Helper method to update the total price of the build
+     */
+    private void updatePrice() {
+        double totalPrice = 0;
+
+        if (tower != null) {
+            totalPrice += tower.getPrice();
+        }
+        if (motherboard != null) {
+            totalPrice += motherboard.getPrice();
+        }
+        for (ArrayList<PeripheralComponent> components : peripheralComponents.values()) {
+            for (PeripheralComponent component : components) {
+                totalPrice += component.getPrice();
+            }
+        }
+
+        this.setPrice(totalPrice);
     }
 
 
@@ -250,7 +272,11 @@ public class Build extends Product {
                 }
 
                 if (!peripheralComponents.get("CPU").isEmpty()) { // Check compatibility with CPU socket
-                    String cpuSocket = ((CPU) peripheralComponents.get("CPU").get(0)).getSocket();
+                    CPU cpu = (CPU) peripheralComponents.get("CPU").get(0);
+
+                    if (cpu.getCoolerIn()) return false; // CPU has included cooler
+
+                    String cpuSocket = cpu.getSocket();
                     String[] supportedSockets = ((Cooler) component).getSocket();
                     for (String socket : supportedSockets) {
                         if (socket.equals(cpuSocket)) {
