@@ -11,8 +11,6 @@ public class Cart {
 
     private List<OrderLine> productList;
 
-    private boolean removed;
-
 
     public Cart() {
         this.totalPrice = 0.0;
@@ -96,11 +94,9 @@ public class Cart {
             totalPrice -= orderLine.getProduct().getPrice() * orderLine.getQuantity();
             numOfProducts -= orderLine.getQuantity();
             productList.remove(orderLine);
-            removed= true;
-            return removed;
+            return true;
         }
-        removed=false;
-        return removed;
+        return false;
     }
 
 
