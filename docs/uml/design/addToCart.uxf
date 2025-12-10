@@ -108,7 +108,7 @@ getProduct()</panel_attributes>
       <x>560</x>
       <y>110</y>
       <w>20</w>
-      <h>160</h>
+      <h>280</h>
     </coordinates>
     <panel_attributes/>
     <additional_attributes/>
@@ -189,9 +189,9 @@ product.equals(line.getProduct)</panel_attributes>
   <element>
     <id>UMLFrame</id>
     <coordinates>
-      <x>580</x>
+      <x>540</x>
       <y>290</y>
-      <w>520</w>
+      <w>560</w>
       <h>130</h>
     </coordinates>
     <panel_attributes>alt
@@ -203,38 +203,38 @@ product.equals(line.getProduct)</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>760</x>
+      <x>570</x>
       <y>290</y>
-      <w>300</w>
+      <w>490</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
 return true</panel_attributes>
-    <additional_attributes>10.0;20.0;280.0;20.0</additional_attributes>
+    <additional_attributes>10.0;20.0;470.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>750</x>
+      <x>570</x>
       <y>330</y>
       <w>170</w>
       <h>70</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
 setQuantity()</panel_attributes>
-    <additional_attributes>20.0;50.0;70.0;50.0;70.0;10.0;10.0;10.0</additional_attributes>
+    <additional_attributes>10.0;50.0;70.0;50.0;70.0;10.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>760</x>
+      <x>750</x>
       <y>440</y>
-      <w>180</w>
+      <w>190</w>
       <h>70</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
 add(orderline)</panel_attributes>
-    <additional_attributes>20.0;50.0;70.0;50.0;70.0;10.0;10.0;10.0</additional_attributes>
+    <additional_attributes>30.0;50.0;80.0;50.0;80.0;10.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLGeneric</id>
@@ -242,7 +242,7 @@ add(orderline)</panel_attributes>
       <x>750</x>
       <y>100</y>
       <w>20</w>
-      <h>520</h>
+      <h>180</h>
     </coordinates>
     <panel_attributes/>
     <additional_attributes/>
