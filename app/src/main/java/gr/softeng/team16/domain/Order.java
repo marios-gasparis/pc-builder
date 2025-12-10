@@ -15,8 +15,6 @@ public class Order {
     private CustomerAccount customerAccount;
     private Address address;
     private final PaymentService paymentService;
-
-
     public Order(List<OrderLine> lines,
                  CustomerAccount customerAccount, Address address){
 

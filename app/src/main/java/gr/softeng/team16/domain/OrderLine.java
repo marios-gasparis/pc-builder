@@ -5,6 +5,11 @@ public class OrderLine {
     private int quantity;
     private Product product;
 
+    public OrderLine(Product product){
+
+        this.quantity = 1;
+        this.product = product;
+    }
     public OrderLine(int quantity, Product product){
 
         this.quantity = quantity;
