@@ -16,13 +16,24 @@ public class BuildMother {
 
         Build build = new Build("Ready Build");
 
+        fillBuild(build);
+
+        return build;
+    }
+
+    /**
+     * Fills a Build object with sample components for testing purposes.
+     *
+     * @param build
+     */
+    public static void fillBuild(Build build) {
         build.addTower(new Tower(10000, "Corsair 1", "Corsair", 100.0, "img_url",
                 new String[]{"ATX", "EATX", "Micro ATX"}, 0, 360,
                 new int[]{2, 2}, 7, "450 x 200 x 460"));
 
         build.addMotherboard(new Motherboard(20000, "MSI 1", "MSI", 180.0, "img_url",
                 "AM5", "ATX", "DDR4", 4,
-               2, 2, 4));
+                2, 2, 4));
 
         build.addPeripheralComponent(new CPU(30000, "Ryzen 7", "AMD", 350.0,
                 "img_url", "AM5", 8, 3.8, 4.5, 120, 96,
@@ -43,7 +54,5 @@ public class BuildMother {
 
         build.addPeripheralComponent(new PSU(80000, "EVGA 600W", "EVGA", 80.0,
                 "img_url", 600));
-
-        return build;
     }
 }

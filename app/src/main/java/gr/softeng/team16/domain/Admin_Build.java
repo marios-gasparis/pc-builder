@@ -1,14 +1,29 @@
 package gr.softeng.team16.domain;
 
-public class Admin_Build extends Build{
+public class Admin_Build extends Build {
+    private double originalPrice;
     private double discountPrice;
-    private boolean isOnDiscount;
+    private boolean onDiscount;
 
     public Admin_Build(String name) {
         super(name);
-        discountPrice=0.0;
-        isOnDiscount=false;
+        this.originalPrice = getPrice();
+        this.discountPrice = originalPrice;
+        this.onDiscount = false;
     }
+
+    public void updateOriginalPrice() {
+        this.originalPrice = getPrice();
+    }
+
+    public double getFinalPrice() {
+        if (onDiscount){
+            return discountPrice;
+        } else {
+            return originalPrice;
+        }
+    }
+
     public double getDiscountPrice() {
         return discountPrice;
     }
@@ -17,13 +32,17 @@ public class Admin_Build extends Build{
         this.discountPrice = discountPrice;
     }
 
-    public void getOnDiscount(){
-        isOnDiscount=true;
+    public void setOnDiscount() {
+        onDiscount = true;
     }
-    public void isDiscounted(Admin_Build build){
-        if (isOnDiscount){
-            discountPrice= (build.getPrice() - build.getPrice()*30/100);
-            setPrice(discountPrice);
-        }
+
+    public void setOffDiscount() {
+        onDiscount = false;
     }
+
+    public boolean isOnDiscount() {
+        return onDiscount;
+    }
+
 }
+
