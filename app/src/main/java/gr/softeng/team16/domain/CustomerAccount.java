@@ -14,8 +14,6 @@ public class CustomerAccount {
     private List<Card> cardList;
     private List<Order> orders;
 
-    protected HashSet<Admin_Build> Admin_Builds_liked;
-    protected HashSet<Admin_Build> Admin_Builds_saved;
     protected HashSet<Customer_Build> Customer_Builds_liked;
     protected HashSet<Customer_Build> Customer_Builds_saved;
     public CustomerAccount(String name, String username, String email, Address address){
@@ -116,13 +114,6 @@ public class CustomerAccount {
         this.email = email;
     }
 
-    public void addAdmin_Build_liked(Admin_Build build){
-        Admin_Builds_liked.add(build);
-    }
-
-    public void addAdmin_Build_saved(Admin_Build build){
-        Admin_Builds_saved.add(build);
-    }
 
     public void addCustomer_Build_liked(Customer_Build build){
         if (build.isPublished()) {
@@ -136,17 +127,6 @@ public class CustomerAccount {
         }
     }
 
-    public void removeAdmin_Build_liked(Admin_Build build){
-        if (!Admin_Builds_liked.isEmpty()) {
-            Admin_Builds_liked.remove(build);
-        }
-    }
-
-    public void removeAdmin_Build_saved(Admin_Build build){
-        if (!Admin_Builds_saved.isEmpty()) {
-            Admin_Builds_saved.remove(build);
-        }
-    }
 
     public void removeCustomer_Build_liked(Customer_Build build){
         if (!Customer_Builds_liked.isEmpty()) {

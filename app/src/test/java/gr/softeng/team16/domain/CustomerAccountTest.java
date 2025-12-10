@@ -28,8 +28,6 @@ public class CustomerAccountTest {
         address = new Address("Athens", "Main St", 123, "12345");
         customerAccount = new CustomerAccount("John Doe", "johndoe", "johndoe@xample.com", address);
 
-        customerAccount.Admin_Builds_liked = new HashSet<>();
-        customerAccount.Admin_Builds_saved = new HashSet<>();
         customerAccount.Customer_Builds_liked = new HashSet<>();
         customerAccount.Customer_Builds_saved = new HashSet<>();
 
