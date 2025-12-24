@@ -1,5 +1,7 @@
 package gr.softeng.team16.domain;
 
+import androidx.annotation.NonNull;
+
 public class Storage extends PeripheralComponent {
 
     private int capacity; // TB
@@ -34,6 +36,17 @@ public class Storage extends PeripheralComponent {
     }
     public void setFormFactor(String driveFormFactor) {
         this.driveFormFactor = driveFormFactor;
+    }
+
+
+    @NonNull
+    @Override
+    public String toString() {
+        String t = type;
+        if (!type.equals("SSD")) {
+            t = "HDD";
+        }
+        return capacity + "TB " + t + " " + driveFormFactor;
     }
 
 }

@@ -1,5 +1,7 @@
 package gr.softeng.team16.domain;
 
+import androidx.annotation.NonNull;
+
 public class PSU extends PeripheralComponent {
 
     private int wattage; // Watt
@@ -18,6 +20,12 @@ public class PSU extends PeripheralComponent {
 
     public void setWattage(int wattage) {
         this.wattage = wattage;
+    }
+
+    @NonNull
+    @Override
+    public String toString() {
+        return wattage + "Watt";
     }
 
 }

@@ -1,5 +1,7 @@
 package gr.softeng.team16.domain;
 
+import androidx.annotation.NonNull;
+
 public class Tower extends Component {
 
     private String[] formFactor; // List of supported motherboard form factors
@@ -60,5 +62,17 @@ public class Tower extends Component {
     }
     public void setDimensions(String dimensions) {
         this.dimensions = dimensions;
+    }
+
+
+    @NonNull
+    @Override
+    public String toString() {
+        String s = "Form Factor: " + String.join(", ", formFactor) + "\n";
+        if (powerSupply > 0) {
+            s += "Power Supply Included: " + powerSupply + "Watt\n";
+        }
+
+        return s;
     }
 }

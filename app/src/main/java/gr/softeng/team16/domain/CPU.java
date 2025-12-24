@@ -1,5 +1,7 @@
 package gr.softeng.team16.domain;
 
+import androidx.annotation.NonNull;
+
 public class CPU extends PeripheralComponent {
     private String socket; // socket type
     private int coreCount;
@@ -75,5 +77,15 @@ public class CPU extends PeripheralComponent {
     }
     public void setCoolerIn(Boolean coolerIn) {
         this.coolerIn = coolerIn;
+    }
+
+
+    @NonNull
+    @Override
+    public String toString() {
+        String s = String.valueOf(coreCount) + "-core " + String.valueOf(clock) + "GHz\n";
+        s += "Socket: " + socket + "\n";
+
+        return s;
     }
 }

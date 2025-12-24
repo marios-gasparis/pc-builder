@@ -1,5 +1,7 @@
 package gr.softeng.team16.domain;
 
+import androidx.annotation.NonNull;
+
 public class GPU extends PeripheralComponent {
 
     private int memory; // GB
@@ -77,5 +79,21 @@ public class GPU extends PeripheralComponent {
     public void setDpOut(int dpOut) {
         this.dpOut = dpOut;
     }
+
+    @NonNull
+    @Override
+    public String toString() {
+        String s = memory + "GB, " + clock + "MHz\n";
+        s += "Output: ";
+        if (hdmiOut > 0) {
+            s += hdmiOut + "xHDMI ";
+        }
+        if (dpOut > 0) {
+            s += dpOut + "xDP ";
+        }
+
+        return s;
+    }
+
 
 }

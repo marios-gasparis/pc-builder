@@ -1,5 +1,7 @@
 package gr.softeng.team16.domain;
 
+import androidx.annotation.NonNull;
+
 public class Motherboard extends Component {
 
     private String socket; // CPU socket type
@@ -68,6 +70,16 @@ public class Motherboard extends Component {
     }
     public void setSataSlots(int sataSlots) {
         this.sataSlots = sataSlots;
+    }
+
+
+    @NonNull
+    @Override
+    public String toString() {
+        String s = "Socket: " + socket + " Form Factor: " + formFactor + "\n";
+        s += "Memory Type: " + memoryType + " Slots: " + memorySlots + "\n";
+
+        return s;
     }
 
 }

@@ -1,5 +1,7 @@
 package gr.softeng.team16.domain;
 
+import androidx.annotation.NonNull;
+
 public class Memory extends PeripheralComponent {
 
     private String type; // DDR4, DDR5
@@ -34,6 +36,12 @@ public class Memory extends PeripheralComponent {
     }
     public void setModules(int modules) {
         this.modules = modules;
+    }
+
+    @NonNull
+    @Override
+    public String toString() {
+        return type + " " + capacity + "GB " + modules + "-module";
     }
 
 }

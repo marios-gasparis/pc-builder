@@ -1,5 +1,7 @@
 package gr.softeng.team16.domain;
 
+import androidx.annotation.NonNull;
+
 public class Cooler extends PeripheralComponent {
 
     private int rpm; // RPM
@@ -43,6 +45,19 @@ public class Cooler extends PeripheralComponent {
     }
     public void setWaterCooled(Boolean waterCooled) {
         this.waterCooled = waterCooled;
+    }
+
+    @NonNull
+    @Override
+    public String toString() {
+        String s = "Sockets: " + String.join(", ", socket) + "\n";;
+        s += "RPM: " + rpm + "\n";
+        s += "Noise Level: " + noiseLevel + "\n";
+        if (waterCooled) {
+            s += "Water Cooled\n";
+        }
+
+        return s;
     }
 
 }
