@@ -12,9 +12,13 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Team16">
+
         <activity
-            android:name=".view.builder.componentList.ComponentListActivity"
-            android:exported="true" />
+            android:name=".view.Login.LoginActivity"
+            android:exported="false" />
+        <activity
+            android:name=".view.registration.RegistrationActivity"
+            android:exported="false" />
         <activity
             android:name=".MainActivity"
             android:exported="true">

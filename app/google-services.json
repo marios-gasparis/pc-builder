@@ -1,6 +1,7 @@
 {
   "project_info": {
     "project_number": "586944360012",
+    "firebase_url": "https://pc-builder-app-project-default-rtdb.firebaseio.com",
     "project_id": "pc-builder-app-project",
     "storage_bucket": "pc-builder-app-project.firebasestorage.app"
   },
