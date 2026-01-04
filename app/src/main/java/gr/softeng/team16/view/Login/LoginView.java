@@ -13,7 +13,7 @@ public interface LoginView {
 
     /**
      *Shows the user if the password they entered is right or wrong.
-     * @param correct orrect True if the password is valid, false otherwise.
+     * @param correct True if the password is valid, false otherwise.
      */
     void setPasswordValidity(boolean correct);
 
@@ -27,5 +27,15 @@ public interface LoginView {
      * Navigates the user away from the login screen, usually returning to the main menu.
      */
     void navigateToMain();
+
+    /**
+     * Confirms the Login and navigates to Home Screen
+     */
+    void confirmLogin();
+
+    /**
+     * Confirms the Admin Login and navigates to Admin Home Screen
+     */
+    void confirmAdminLogin();
 
 }

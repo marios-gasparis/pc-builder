@@ -1,0 +1,52 @@
+package gr.softeng.team16.view.adminHome;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.util.Log;
+import android.widget.ImageButton;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+import gr.softeng.team16.R;
+import gr.softeng.team16.domain.*;
+import gr.softeng.team16.data.PartsRepository;
+import gr.softeng.team16.view.build.BuildActivity;
+import gr.softeng.team16.view.componentList.ComponentListActivity;
+
+public class AdminHomeActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_admin_home);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+        ImageButton btnBuild = findViewById(R.id.btnAdminBuild);
+        btnBuild.setOnClickListener(v -> startBuildActivity());
+
+        ImageButton btnBrowse = findViewById(R.id.btnAdminBrowse);
+        btnBrowse.setOnClickListener(v -> startBrowseActivity());
+    }
+
+    private void startBuildActivity() {
+        Intent intent = new Intent(this, BuildActivity.class);
+        intent.putExtra("Admin", true);
+        startActivity(intent);
+    }
+
+    private void startBrowseActivity() {
+        Intent intent = new Intent(this, ComponentListActivity.class);
+        intent.putExtra("Admin", true);
+        startActivity(intent);
+    }
+
+}

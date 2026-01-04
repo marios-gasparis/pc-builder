@@ -1,5 +1,6 @@
 package gr.softeng.team16.view.Login;
 
+import android.content.Intent;
 import android.graphics.PorterDuff;
 import android.os.Bundle;
 import android.text.Editable;
@@ -20,6 +21,8 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
 import gr.softeng.team16.R;
+import gr.softeng.team16.view.adminHome.AdminHomeActivity;
+import gr.softeng.team16.view.home.HomeActivity;
 
 /**
  * Handles all user interactions on the login screen.
@@ -212,6 +215,20 @@ public class LoginActivity extends AppCompatActivity implements LoginView {
         btncancel.setOnClickListener(v -> {
             presenter.onCancelClick();
         });
+    }
+
+    @Override
+    public void confirmLogin() {
+        Intent intent = new Intent(this, HomeActivity.class);
+        startActivity(intent);
+        finish();
+    }
+
+    @Override
+    public void confirmAdminLogin() {
+        Intent intent = new Intent(this, AdminHomeActivity.class);
+        startActivity(intent);
+        finish();
     }
 
 }

@@ -25,6 +25,7 @@ public class LoginPresenter {
 
     private DatabaseReference database;
     private FirebaseAuth auth;
+    private final String[] admins = {"admin@build.com"};
 
     /**
      * Default Constructor.
@@ -137,7 +138,14 @@ public class LoginPresenter {
                 if(task.isSuccessful()){
                     // Notify view of successful login.
                     view.setPasswordValidity(true);
-                    view.showLoginSuccess("Login Success");
+                    if (isAdmin(email)) {
+                        view.showLoginSuccess("Admin Login Success");
+                        view.confirmAdminLogin();
+                    }
+                    else {
+                        view.showLoginSuccess("Login Success");
+                        view.confirmLogin();
+                    }
                 }else{
                     // Notify view of incorrect password
                     view.setPasswordValidity(false);
@@ -152,6 +160,15 @@ public class LoginPresenter {
      */
     public void onCancelClick(){
         view.navigateToMain();
+    }
+
+    private boolean isAdmin(String email) {
+        for (String adminEmail : admins) {
+            if (adminEmail.equals(email)) {
+                return true;
+            }
+        }
+        return false;
     }
 
 

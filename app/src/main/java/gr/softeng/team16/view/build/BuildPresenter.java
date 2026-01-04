@@ -1,0 +1,207 @@
+package gr.softeng.team16.view.build;
+
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
+
+import java.util.Arrays;
+
+import gr.softeng.team16.domain.*;
+
+public class BuildPresenter {
+
+    private static BuildPresenter instance;
+    private final MutableLiveData<Build> buildData = new MutableLiveData<>();;
+
+    private BuildPresenter() {
+        createNewBuild();
+    }
+
+    public static BuildPresenter getInstance() {
+        if (instance == null) {
+            instance = new BuildPresenter();
+        }
+        return instance;
+    }
+
+    /**
+     * Method to create a new build
+     */
+    public void createNewBuild() {
+        Build build = new Build("New Build");
+        buildData.setValue(build);
+
+    }
+
+    /**
+     * Method to add the build to the Customer's cart
+     * @return true if the build was added successfully, false otherwise
+     */
+    public boolean addToCart() {
+        if (!buildIsComplete()) return false;
+
+        // TODO: Add to cart
+
+        return true;
+    }
+
+    /**
+     * Method to save the build
+     * @return true if the build was saved successfully, false otherwise
+     */
+    public boolean saveBuild() {
+        if (!buildIsComplete()) return false;
+
+        // TODO: Save build
+
+        return true;
+    }
+
+    public void exitBuild() {
+    }
+
+    public boolean addComponentToBuild(Component component) {
+        Build build = buildData.getValue();
+        if (build == null) {
+            return false;
+        }
+        boolean added = false;
+
+        if (component instanceof Tower) {
+            added = build.addTower((Tower) component);
+        } else if (component instanceof Motherboard) {
+            added = build.addMotherboard((Motherboard) component);
+        } else {
+            added = build.addPeripheralComponent((PeripheralComponent) component);
+        }
+
+        buildData.setValue(build);
+        return added;
+    }
+
+    public LiveData<Build> getBuild() {
+        return buildData;
+    }
+
+    public void removeComponentFromBuild(Component component) {
+        Build build = buildData.getValue();
+        if (build == null) {
+            return;
+        }
+        if (component instanceof Tower) {
+            build.removeTower();
+        } else if (component instanceof Motherboard) {
+            build.removeMotherboard();
+        } else {
+            build.removePeripheralComponent((PeripheralComponent) component);
+        }
+        buildData.setValue(build);
+    }
+
+    public String[] getErrorMessages() {
+        Build build = buildData.getValue();
+        if (build == null || build.isCompleted()) {
+            return new String[8];
+        }
+
+        String[] errors = new String[8];
+        Arrays.fill(errors, "");
+
+        for (Port unmatched : build.getUnmatchedPorts()) {
+            if (unmatched.getType() == Port.Type.CPU_SOCKET) {
+                errors[2] += "! You need a Motherboard that supports socket of type " + unmatched.getName() + "\n";
+            }
+            else if (unmatched.getType() == Port.Type.FORM_FACTOR) {
+                errors[1] += "! You need a Tower with a form factor of " + unmatched.getName() + "\n";
+            }
+            else if (unmatched.getType() == Port.Type.EXPANSION) {
+                int slotsNeeded = unmatched.getCount();
+                errors[3] += "! You need " + slotsNeeded + " more expansion slots on your Tower\n";
+            }
+            else if (unmatched.getType() == Port.Type.RAM_SLOT) {
+                int slotsNeeded = unmatched.getCount();
+                String type = unmatched.getName();
+                errors[4] += "! You need " + slotsNeeded + " more " + type + " slots on your Motherboard\n";
+            }
+            else if (unmatched.getType() == Port.Type.PCIe_x16) {
+                int slotsNeeded = unmatched.getCount();
+                errors[3] += "! You need " + slotsNeeded + " more PCIe slots on your Motherboard\n";
+            }
+            else if (unmatched.getType() == Port.Type.M_2) {
+                int slotsNeeded = unmatched.getCount();
+                errors[6] += "! You need " + slotsNeeded + " more M.2 slots on your Motherboard\n";
+            }
+            else if (unmatched.getType() == Port.Type.DRIVE_FORM_FACTOR) {
+                int slotsNeeded = unmatched.getCount();
+                String type = unmatched.getName();
+                errors[6] += "! You need " + slotsNeeded + " more " + type + " drive bays on your Tower\n";
+            }
+            else if (unmatched.getType() == Port.Type.SATA) {
+                int slotsNeeded = unmatched.getCount();
+                errors[6] += "! You need " + slotsNeeded + " more SATA slots on your Motherboard\n";
+            }
+        }
+
+        if (buildHasPsu() && !build.isPsuSufficient()) {
+            int wattDeficit = build.getWattDemand() - build.getPsu().getWattage();
+            errors[7] += "! You need " + wattDeficit + " more wattage on your PSU";
+        }
+
+        if (build.getCpu() != null) {
+            int memorySupport = ((CPU) build.getCpu()).getMemorySupport();
+            if (build.getTotalMemory() > memorySupport) {
+                int memorySurplus = build.getTotalMemory() - memorySupport;
+                errors[5] += "! You have " + memorySurplus + " more GB of memory than the CPU supports";
+            }
+        }
+
+        if (build.getTower() != null) {
+            int maxGpuLength = ((Tower) build.getTower()).getMaxGpuLength();
+            for (GPU gpu : build.getGpu()) {
+                if (gpu.getLength() > maxGpuLength) {
+                    errors[3] += "! GPU " + gpu.getName() + " is too long for your Tower (max length " + maxGpuLength + " mm)\n";
+                }
+            }
+        }
+
+        return errors;
+    }
+
+    /**
+     * Method to check if the build is complete
+     * @return true if the build is complete, false otherwise
+     */
+    public boolean buildIsComplete() {
+        Build build = buildData.getValue();
+        if (build == null) {
+            return false;
+        }
+        return build.isCompleted();
+    }
+
+    /**
+     * Method to check if the build has a PSU
+     * @return true if the build has a PSU, false otherwise
+     */
+    public boolean buildHasPsu() {
+        Build build = buildData.getValue();
+        if (build == null) {
+            return false;
+        }
+        if (build.getTower() != null && ((Tower) build.getTower()).getPowerSupply() > 0) return true;
+
+        return (build.getPsu() != null);
+    }
+
+    /**
+     * Set the name of the build
+     * @param input The name of the build
+     */
+    public void setBuildName(String input) {
+        Build build = buildData.getValue();
+        if (build == null) {
+            return;
+        }
+        build.setName(input);
+        buildData.setValue(new Build(input));
+    }
+}
