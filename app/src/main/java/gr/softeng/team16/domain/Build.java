@@ -1,8 +1,11 @@
 package gr.softeng.team16.domain;
+import androidx.annotation.NonNull;
+
+import java.io.Serializable;
 import java.lang.reflect.Array;
 import java.util.*;
 
-public class Build extends Product {
+public class Build extends Product implements Serializable {
 
     private static int nextId = 90000;
     private int wattDemand;
@@ -130,7 +133,7 @@ public class Build extends Product {
                 if (cpu.getCoolerIn()) return false;
 
                 String cpuSocket = cpu.getSocket();
-                String[] supportedSockets = ((Cooler) component).getSocket();
+                List<String> supportedSockets = ((Cooler) component).getSocket();
                 boolean compatible = false;
                 for (String socket : supportedSockets) {
                     if (socket.equals(cpuSocket)) {
@@ -345,7 +348,7 @@ public class Build extends Product {
      * Helper method to check if PSU wattage is sufficient for the build
      * @return true if PSU wattage is sufficient, false otherwise
      */
-    private boolean isPsuSufficient(){
+    public boolean isPsuSufficient(){
         int psuWattage = 0;
 
         if(tower!=null && tower.getPowerSupply()>0){
@@ -482,5 +485,15 @@ public class Build extends Product {
 
     public boolean isCompleted() {
         return completed;
+    }
+
+    @NonNull
+    @Override
+    public String toString() {
+        String s = "Price: " + String.format(Locale.US, "%.2f", getPrice()) + "$\n";
+        s += "Memory: " + totalMemory + "GB — Storage: " + totalStorage + "TB\n";
+        s += "Energy Consumption: " + wattDemand + "Watt";
+
+        return s;
     }
 }

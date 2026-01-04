@@ -15,6 +15,8 @@ public class Component extends Product {
         this.img = img;
     }
 
+    public Component() {}
+
     public String getManufacturer() {
         return manufacturer;
     }

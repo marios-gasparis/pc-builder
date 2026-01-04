@@ -18,6 +18,8 @@ public class Storage extends PeripheralComponent {
         requiredPorts = Port.require(this);
     }
 
+    public Storage() {}
+
     public int getCapacity() {
         return capacity;
     }

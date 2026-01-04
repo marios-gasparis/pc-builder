@@ -28,6 +28,8 @@ public class Motherboard extends Component {
         requiredPorts = Port.require(this);
     }
 
+    public Motherboard() {}
+
     public String getSocket() {
         return socket;
     }

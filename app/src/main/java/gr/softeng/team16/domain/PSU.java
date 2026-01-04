@@ -14,6 +14,8 @@ public class PSU extends PeripheralComponent {
         requiredPorts = Port.require(this);
     }
 
+    public PSU() {}
+
     public int getWattage() {
         return wattage;
     }

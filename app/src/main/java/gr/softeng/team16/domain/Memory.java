@@ -18,6 +18,8 @@ public class Memory extends PeripheralComponent {
         requiredPorts = Port.require(this);
     }
 
+    public Memory() {}
+
     public String getType() {
         return type;
     }

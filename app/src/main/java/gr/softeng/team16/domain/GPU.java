@@ -30,6 +30,8 @@ public class GPU extends PeripheralComponent {
         requiredPorts = Port.require(this);
     }
 
+    public GPU() {}
+
     public int getMemory() {
         return memory;
     }

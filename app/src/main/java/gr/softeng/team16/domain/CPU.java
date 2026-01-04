@@ -29,6 +29,8 @@ public class CPU extends PeripheralComponent {
         requiredPorts = Port.require(this);
     }
 
+    public CPU() {}
+
     public String getSocket() {
         return socket;
     }

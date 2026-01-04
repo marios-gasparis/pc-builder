@@ -63,8 +63,8 @@ public class Port {
                 for (String form: ((Tower) component).getFormFactor()) {
                     providedPorts.add(new Port(form, Type.FORM_FACTOR));
                 }
-                providedPorts.add(new Port("2.5", Type.DRIVE_FORM_FACTOR, ((Tower) component).getDriveBays()[0]));
-                providedPorts.add(new Port("3.5", Type.DRIVE_FORM_FACTOR, ((Tower) component).getDriveBays()[1]));
+                providedPorts.add(new Port("2.5", Type.DRIVE_FORM_FACTOR, ((Tower) component).getDriveBays("2_5")));
+                providedPorts.add(new Port("3.5", Type.DRIVE_FORM_FACTOR, ((Tower) component).getDriveBays("3_5")));
                 providedPorts.add(new Port("Expansion", Type.EXPANSION, ((Tower) component).getExpansionSlots()));
                 break;
 
