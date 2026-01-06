@@ -11,6 +11,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import gr.softeng.team16.R;
+import gr.softeng.team16.view.SavedBuilds.SavedBuildsActivity;
 import gr.softeng.team16.view.build.BuildActivity;
 import gr.softeng.team16.view.componentList.ComponentListActivity;
 
@@ -37,6 +38,12 @@ public class HomeActivity extends AppCompatActivity {
         ImageButton btnOpenCart = findViewById(R.id.btnOpenCart);
 
         ImageButton btnPCs = findViewById(R.id.btnPCs);
+
+        ImageButton btnSavedBuilds = findViewById(R.id.btnPCs);
+        btnSavedBuilds.setOnClickListener(v->{
+            Intent intent = new Intent(this, SavedBuildsActivity.class);
+            startActivity(intent);
+        });
     }
 
 }

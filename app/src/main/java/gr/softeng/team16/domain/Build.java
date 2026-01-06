@@ -1,6 +1,8 @@
 package gr.softeng.team16.domain;
 import androidx.annotation.NonNull;
 
+import com.google.firebase.database.Exclude;
+
 import java.io.Serializable;
 import java.lang.reflect.Array;
 import java.util.*;
@@ -18,6 +20,26 @@ public class Build extends Product implements Serializable {
     private final HashSet<Port> providedPorts;
     private final HashSet<Port> requiredPorts;
     private HashSet<Port> unmatchedPorts;
+
+    private String firebaseKey;
+
+    public Build() {
+
+        this.peripheralComponents = new HashMap<>();
+
+
+        this.peripheralComponents.put("CPU", new ArrayList<>());
+        this.peripheralComponents.put("GPU", new ArrayList<>());
+        this.peripheralComponents.put("Memory", new ArrayList<>());
+        this.peripheralComponents.put("Storage", new ArrayList<>());
+        this.peripheralComponents.put("PSU", new ArrayList<>());
+        this.peripheralComponents.put("Cooler", new ArrayList<>());
+
+
+        this.providedPorts = new HashSet<>();
+        this.requiredPorts = new HashSet<>();
+        this.unmatchedPorts = new HashSet<>();
+    }
 
     public Build(String name) {
         super(nextId++, name, 0);
@@ -414,6 +436,11 @@ public class Build extends Product implements Serializable {
         return tower;
     }
 
+    public HashMap<String, ArrayList<PeripheralComponent>> getPeripheralComponents() {
+        return peripheralComponents;
+    }
+
+    @Exclude
     public CPU getCpu() {
         if (peripheralComponents.get("CPU").isEmpty()) {
             return null;
@@ -421,6 +448,7 @@ public class Build extends Product implements Serializable {
         return (CPU) peripheralComponents.get("CPU").get(0);
     }
 
+    @Exclude
     public ArrayList<GPU> getGpu() {
         ArrayList<GPU> gpus = new ArrayList<>();
         for (PeripheralComponent component : peripheralComponents.get("GPU")) {
@@ -429,6 +457,7 @@ public class Build extends Product implements Serializable {
         return gpus;
     }
 
+    @Exclude
     public ArrayList<Memory> getMemory() {
         ArrayList<Memory> memories = new ArrayList<>();
         for (PeripheralComponent component : peripheralComponents.get("Memory")) {
@@ -437,6 +466,7 @@ public class Build extends Product implements Serializable {
         return memories;
     }
 
+    @Exclude
     public ArrayList<Storage> getStorage() {
         ArrayList<Storage> storages = new ArrayList<>();
         for (PeripheralComponent component : peripheralComponents.get("Storage")) {
@@ -445,6 +475,7 @@ public class Build extends Product implements Serializable {
         return storages;
     }
 
+    @Exclude
     public PSU getPsu() {
         if (peripheralComponents.get("PSU").isEmpty()) {
             return null;
@@ -452,6 +483,7 @@ public class Build extends Product implements Serializable {
         return (PSU) peripheralComponents.get("PSU").get(0);
     }
 
+    @Exclude
     public Cooler getCooler() {
         if (peripheralComponents.get("Cooler").isEmpty()) {
             return null;
@@ -467,14 +499,17 @@ public class Build extends Product implements Serializable {
         return totalMemory;
     }
 
+    @Exclude
     public HashSet<Port> getUnmatchedPorts() {
         return unmatchedPorts;
     }
 
+    @Exclude
     public HashSet<Port> getProvidedPorts() {
         return providedPorts;
     }
 
+    @Exclude
     public HashSet<Port> getRequiredPorts() {
         return requiredPorts;
     }
@@ -485,6 +520,68 @@ public class Build extends Product implements Serializable {
 
     public boolean isCompleted() {
         return completed;
+    }
+
+    public String getFirebaseKey() {
+        return firebaseKey;
+    }
+
+    @Override
+    public String getName() {
+        return super.getName();
+    }
+
+    @Override
+    public double getPrice() {
+        return super.getPrice();
+    }
+
+    @Override
+    public int getId() {
+        return super.getId();
+    }
+
+
+    @Override
+    public void setName(String name) {
+        super.setName(name);
+    }
+
+    @Override
+    public void setPrice(double price) {
+        super.setPrice(price);
+    }
+
+    @Override
+    public void setId(int id) {
+        super.setId(id);
+    }
+    public void setTower(Tower tower) { this.tower = tower; }
+    public void setMotherboard(Motherboard motherboard) { this.motherboard = motherboard; }
+    public void setWattDemand(int wattDemand) { this.wattDemand = wattDemand; }
+    public void setTotalMemory(int totalMemory) { this.totalMemory = totalMemory; }
+    public void setTotalStorage(int totalStorage) { this.totalStorage = totalStorage; }
+    public void setCompleted(boolean completed) { this.completed = completed; }
+
+    @Exclude
+    public void setUnmatchedPorts(HashSet<Port> unmatchedPorts) {
+        this.unmatchedPorts = unmatchedPorts;
+    }
+
+    @Exclude
+    public void setProvidedPorts(HashSet<Port> providedPorts) {
+        this.providedPorts.clear();
+        this.providedPorts.addAll(providedPorts);
+    }
+
+    @Exclude
+    public void setRequiredPorts(HashSet<Port> requiredPorts) {
+        this.requiredPorts.clear();
+        this.requiredPorts.addAll(requiredPorts);
+    }
+
+    public void setFirebaseKey(String firebaseKey) {
+        this.firebaseKey = firebaseKey;
     }
 
     @NonNull

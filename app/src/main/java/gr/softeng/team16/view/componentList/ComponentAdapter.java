@@ -1,6 +1,5 @@
 package gr.softeng.team16.view.componentList;
 
-import android.annotation.SuppressLint;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -91,8 +90,8 @@ public class ComponentAdapter extends RecyclerView.Adapter<ComponentAdapter.VH> 
             description = itemView.findViewById(R.id.product_description);
             price = itemView.findViewById(R.id.priceView);
             idView = itemView.findViewById(R.id.product_id);
-            buildAddButton = itemView.findViewById(R.id.btnAddToCart);
-            cartAddButton = itemView.findViewById(R.id.btnAddCart);
+            buildAddButton = itemView.findViewById(R.id.btnSavedRemoved);
+            cartAddButton = itemView.findViewById(R.id.btnSavedAddtoCart);
         }
     }
 

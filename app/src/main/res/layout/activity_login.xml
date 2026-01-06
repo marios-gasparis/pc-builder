@@ -117,10 +117,10 @@
         android:layout_marginTop="-30dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintHorizontal_bias="0.029"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/textView8"
-        app:layout_constraintVertical_bias="0.057"
+        app:layout_constraintVertical_bias="0.083"
         app:srcCompat="@drawable/progress_bar" />
 
     <EditText

@@ -13,7 +13,6 @@ import androidx.core.view.WindowInsetsCompat;
 
 import gr.softeng.team16.R;
 import gr.softeng.team16.domain.*;
-import gr.softeng.team16.data.PartsRepository;
 import gr.softeng.team16.view.build.BuildActivity;
 import gr.softeng.team16.view.componentList.ComponentListActivity;
 

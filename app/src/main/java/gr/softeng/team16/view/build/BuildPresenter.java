@@ -3,6 +3,10 @@ package gr.softeng.team16.view.build;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+
 import java.util.Arrays;
 
 import gr.softeng.team16.domain.*;
@@ -49,11 +53,22 @@ public class BuildPresenter {
      * @return true if the build was saved successfully, false otherwise
      */
     public boolean saveBuild() {
-        if (!buildIsComplete()) return false;
+        //if (!buildIsComplete()) return false;
 
-        // TODO: Save build
+        String uid = FirebaseAuth.getInstance().getUid();
+        if (uid == null) return false;
 
-        return true;
+        Build currentBuild = buildData.getValue();
+
+        if(currentBuild != null){
+            DatabaseReference dbRef = FirebaseDatabase.getInstance().getReference("users").child(uid).child("saved_builds");
+
+
+            dbRef.push().setValue(currentBuild);
+            return true;
+        }
+
+        return false;
     }
 
     public void exitBuild() {

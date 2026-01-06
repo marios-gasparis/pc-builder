@@ -57,6 +57,7 @@ public class Tower extends Component {
         return dimensions;
     }
 
+
     public void setFormFactor(List<String> formFactor) {
         this.formFactor = formFactor;
     }

@@ -14,6 +14,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Team16">
         <activity
+            android:name=".view.SavedBuilds.SavedBuildsActivity"
+            android:exported="false" />
+        <activity
             android:name=".view.componentEditor.ComponentEditorActivity"
             android:exported="false" />
         <activity

@@ -1,7 +1,9 @@
 package gr.softeng.team16.view.componentList;
 
 import java.util.HashMap;
+import java.util.Map;
 
+import gr.softeng.team16.data.FirebaseComponentsRepository;
 import gr.softeng.team16.domain.*;
 import gr.softeng.team16.view.build.BuildPresenter;
 import gr.softeng.team16.view.componentEditor.ComponentEditorPresenter;
