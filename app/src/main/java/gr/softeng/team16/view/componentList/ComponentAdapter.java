@@ -27,6 +27,7 @@ public class ComponentAdapter extends RecyclerView.Adapter<ComponentAdapter.VH> 
     }
 
     private List<Component> components = new ArrayList<>();
+    private List<Component> componentsFull = new ArrayList<>();
     private final Listener listener;
     private boolean isAdmin;
 
@@ -75,6 +76,27 @@ public class ComponentAdapter extends RecyclerView.Adapter<ComponentAdapter.VH> 
 
     public void submitList(List<Component> list) {
         components = list;
+        this.componentsFull = new ArrayList<>(list);
+        notifyDataSetChanged();
+    }
+
+    public void filter(String text) {
+        List<Component> filteredList = new ArrayList<>();
+
+        if (text == null || text.isEmpty()) {
+            filteredList.addAll(componentsFull);
+        } else {
+            String filterPattern = text.toLowerCase().trim();
+            for (Component item : componentsFull) {
+
+                if (item.getName().toLowerCase().contains(filterPattern) ||
+                        item.toString().toLowerCase().contains(filterPattern)) {
+                    filteredList.add(item);
+                }
+            }
+        }
+
+        this.components = filteredList;
         notifyDataSetChanged();
     }
 
