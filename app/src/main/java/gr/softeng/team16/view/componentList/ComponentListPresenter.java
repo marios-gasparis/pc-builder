@@ -1,12 +1,10 @@
 package gr.softeng.team16.view.componentList;
 
 import java.util.HashMap;
-import java.util.Map;
 
-import gr.softeng.team16.data.FirebaseComponentsRepository;
-import gr.softeng.team16.data.PartsRepository;
 import gr.softeng.team16.domain.*;
 import gr.softeng.team16.view.build.BuildPresenter;
+import gr.softeng.team16.view.componentEditor.ComponentEditorPresenter;
 
 public class ComponentListPresenter {
 
@@ -52,5 +50,10 @@ public class ComponentListPresenter {
         if (view != null) {
             view.closeWithSuccess();
         }
+    }
+
+    public void sendToEditor(Component component) {
+        ComponentEditorPresenter editPresenter = ComponentEditorPresenter.getInstance();
+        editPresenter.setComponent(component);
     }
 }

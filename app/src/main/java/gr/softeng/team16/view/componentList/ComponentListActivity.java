@@ -1,5 +1,6 @@
 package gr.softeng.team16.view.componentList;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Toast;
 
@@ -22,6 +23,7 @@ import gr.softeng.team16.data.FirebaseComponentsRepository;
 import gr.softeng.team16.data.LoadCallback;
 import gr.softeng.team16.domain.Component;
 import gr.softeng.team16.domain.Motherboard;
+import gr.softeng.team16.view.componentEditor.ComponentEditorActivity;
 
 public class ComponentListActivity extends AppCompatActivity implements ComponentListView {
 
@@ -73,7 +75,9 @@ public class ComponentListActivity extends AppCompatActivity implements Componen
 
             @Override
             public void onEdit(Component component) {
-                // TODO: Implement admin edit functionality
+                presenter.sendToEditor(component);
+                Intent intent = new Intent(ComponentListActivity.this, ComponentEditorActivity.class);
+                startActivity(intent);
             }
         }, isAdmin);
 

@@ -29,20 +29,6 @@ public class FirebaseComponentsRepository {
         return instance;
     }
 
-    public void getTowers(final LoadCallback<List<Tower>> callback) {
-        componentsRef.child("tower")
-                .addListenerForSingleValueEvent(new ValueEventListener() {
-                    @Override
-                    public void onDataChange(@NonNull DataSnapshot snapshot) {
-                    }
-
-                    @Override
-                    public void onCancelled(@NonNull DatabaseError error) {
-
-                    }
-                });
-    }
-
     public void getComponents(String type, Class<? extends Component> clazz, final LoadCallback<List<? extends Component>> callback) {
         componentsRef.child(type.toLowerCase())
                 .addListenerForSingleValueEvent(new ValueEventListener() {
@@ -63,5 +49,15 @@ public class FirebaseComponentsRepository {
                         callback.onError(error);
                     }
                 });
+    }
+
+    public void editComponent(Component component) {
+        componentsRef.child(component.getClass().getSimpleName().toLowerCase())
+                .child(String.valueOf(component.getId())).setValue(component);
+    }
+
+    public void deleteComponent(Component component) {
+        componentsRef.child(component.getClass().getSimpleName().toLowerCase())
+                .child(String.valueOf(component.getId())).removeValue();
     }
 }
