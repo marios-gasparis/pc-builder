@@ -82,11 +82,12 @@ public class SavedBuildsActivity extends AppCompatActivity implements SavedBuild
     }
 
     @Override
-    public void onBuildDeleted() {
+    public void onBuildDeleted(Build build) {
         Toast.makeText(this, "Build deleted successfully", Toast.LENGTH_SHORT).show();
-
+        adapter.removeBuild(build);
 
     }
+
 
 
 

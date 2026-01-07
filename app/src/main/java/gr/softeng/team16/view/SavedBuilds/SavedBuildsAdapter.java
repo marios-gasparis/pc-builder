@@ -37,6 +37,14 @@ public class SavedBuildsAdapter extends RecyclerView.Adapter<SavedBuildsAdapter.
         notifyDataSetChanged();
     }
 
+    public void removeBuild(Build build) {
+        int position = builds.indexOf(build);
+        if (position != -1) {
+            builds.remove(position);
+            notifyItemRemoved(position);
+        }
+    }
+
     @NonNull
     @Override
     public BuildViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {

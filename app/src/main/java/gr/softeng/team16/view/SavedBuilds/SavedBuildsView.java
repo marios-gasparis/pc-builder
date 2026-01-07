@@ -9,6 +9,6 @@ public interface SavedBuildsView {
     void showError(String message);
     void showEmptyMessage();
 
-    void onBuildDeleted();
+    void onBuildDeleted(Build build);
 
 }

@@ -52,9 +52,12 @@ public class SavedBuildsPresenter {
     }
     public void deleteBuild(Build build){
         if(dbRef != null && build.getFirebaseKey() != null){
-            dbRef.child(build.getFirebaseKey()).removeValue();
-            view.onBuildDeleted();
+            dbRef.child(build.getFirebaseKey()).removeValue().addOnSuccessListener(aVoid -> {
+                if(view!=null){
+                    view.onBuildDeleted(build);
 
+                }
+            });
         }
     }
 
