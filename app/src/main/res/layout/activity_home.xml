@@ -7,6 +7,55 @@
     android:layout_height="match_parent"
     tools:context=".view.home.HomeActivity">
 
+    <LinearLayout
+        android:id="@+id/offerLayout"
+        android:layout_width="wrap_content"
+        android:layout_height="0dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        app:layout_constraintEnd_toEndOf="@+id/linearLayout7"
+        app:layout_constraintTop_toTopOf="@+id/logoutLayout">
+
+        <ImageButton
+            android:id="@+id/btnLogout"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:scaleType="fitCenter"
+            app:srcCompat="@drawable/ic_logout" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Log out" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/logoutLayout"
+        android:layout_width="wrap_content"
+        android:layout_height="147dp"
+        android:layout_marginTop="32dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        app:layout_constraintStart_toStartOf="@+id/linearLayout"
+        app:layout_constraintTop_toBottomOf="@+id/linearLayout3">
+
+        <ImageButton
+            android:id="@+id/btnOfferedBuilds"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:scaleType="fitCenter"
+            app:srcCompat="@drawable/ic_offer_pc" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Offered Builds" />
+    </LinearLayout>
+
     <RelativeLayout
         android:id="@+id/header"
         android:layout_width="match_parent"
@@ -100,6 +149,7 @@
     </LinearLayout>
 
     <LinearLayout
+        android:id="@+id/linearLayout7"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
@@ -138,7 +188,7 @@
             android:layout_height="120dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:scaleType="fitCenter"
-            app:srcCompat="@drawable/ic_pc" />
+            app:srcCompat="@drawable/ic_saved_builds" />
 
         <TextView
             android:layout_width="wrap_content"

@@ -9,6 +9,33 @@
     tools:context=".view.adminHome.AdminHomeActivity" >
 
     <LinearLayout
+        android:id="@+id/offerLayout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        app:layout_constraintEnd_toEndOf="@+id/linearLayout8"
+        app:layout_constraintStart_toStartOf="@+id/linearLayout6"
+        app:layout_constraintTop_toBottomOf="@+id/linearLayout6">
+
+        <ImageButton
+            android:id="@+id/btn"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:scaleType="fitCenter"
+            app:srcCompat="@drawable/ic_logout" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Log out" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/linearLayout8"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
@@ -17,18 +44,18 @@
         app:layout_constraintTop_toTopOf="@+id/linearLayout6">
 
         <ImageButton
-            android:id="@+id/btnAdminSaved"
+            android:id="@+id/btnOrders"
             android:layout_width="150dp"
             android:layout_height="150dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:scaleType="fitCenter"
-            app:srcCompat="@drawable/ic_pc" />
+            app:srcCompat="@drawable/ic_order_review" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="View Components" />
+            android:text="Ckeck Orders" />
     </LinearLayout>
 
     <LinearLayout
@@ -53,7 +80,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="View Builds" />
+            android:text="Offered Builds" />
     </LinearLayout>
 
     <LinearLayout
@@ -78,7 +105,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="View Components" />
+            android:text="Offered Components" />
     </LinearLayout>
 
     <RelativeLayout

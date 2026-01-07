@@ -25,7 +25,6 @@ import gr.softeng.team16.R;
 import gr.softeng.team16.data.FirebaseComponentsRepository;
 import gr.softeng.team16.data.LoadCallback;
 import gr.softeng.team16.domain.Component;
-import gr.softeng.team16.domain.Motherboard;
 import gr.softeng.team16.view.componentEditor.ComponentEditorActivity;
 
 public class ComponentListActivity extends AppCompatActivity implements ComponentListView {

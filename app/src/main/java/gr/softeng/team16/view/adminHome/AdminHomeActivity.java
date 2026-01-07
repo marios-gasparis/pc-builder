@@ -34,6 +34,21 @@ public class AdminHomeActivity extends AppCompatActivity {
 
         ImageButton btnBrowse = findViewById(R.id.btnAdminBrowse);
         btnBrowse.setOnClickListener(v -> startBrowseActivity());
+
+        ImageButton btnPCs = findViewById(R.id.btnAdminPCs);
+        btnPCs.setOnClickListener(v -> {
+            // TODO: Open offered builds activity
+        });
+
+        ImageButton btnOrders = findViewById(R.id.btnOrders);
+        btnOrders.setOnClickListener(v -> {
+            // TODO: Open orders activity
+        });
+
+        ImageButton btnLogout = findViewById(R.id.btn);
+        btnLogout.setOnClickListener(v -> {
+            finish();
+        });
     }
 
     private void startBuildActivity() {

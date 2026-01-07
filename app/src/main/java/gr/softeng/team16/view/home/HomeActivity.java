@@ -35,15 +35,28 @@ public class HomeActivity extends AppCompatActivity {
         ImageButton btnBrowse = findViewById(R.id.btnBrowse);
         btnBrowse.setOnClickListener(v -> startActivity(new Intent(this, ComponentListActivity.class)));
 
-        ImageButton btnOpenCart = findViewById(R.id.btnOpenCart);
-
-        ImageButton btnPCs = findViewById(R.id.btnPCs);
-
         ImageButton btnSavedBuilds = findViewById(R.id.btnPCs);
         btnSavedBuilds.setOnClickListener(v->{
             Intent intent = new Intent(this, SavedBuildsActivity.class);
             startActivity(intent);
         });
+
+        ImageButton btnOpenCart = findViewById(R.id.btnOpenCart);
+        btnOpenCart.setOnClickListener(v -> {
+            // TODO: Open cart activity
+        });
+
+        ImageButton btnOfferedBuilds = findViewById(R.id.btnOfferedBuilds);
+        btnOfferedBuilds.setOnClickListener(v -> {
+            // TODO: Open offered builds activity
+        });
+
+
+        ImageButton btnLogout = findViewById(R.id.btnLogout);
+        btnLogout.setOnClickListener(v -> {
+            finish();
+        });
+
     }
 
 }
