@@ -9,12 +9,21 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
+/**
+ * ViewModel for the Saved Builds screen.
+ * Manages the data for saved builds using Firebase.
+ */
 public class SavedBuildsViewModel extends AndroidViewModel {
 
     private DatabaseReference buildsRef;
 
     private SavedBuildsPresenter presenter;
 
+    /**
+     * Constructor initializing the ViewModel with application context.
+     * Sets up the Firebase DatabaseReference for the user's saved builds.
+     * @param application Application context.
+     */
     public SavedBuildsViewModel(@NonNull Application application) {
         super(application);
 

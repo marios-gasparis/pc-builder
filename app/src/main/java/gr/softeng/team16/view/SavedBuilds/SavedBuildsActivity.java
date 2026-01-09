@@ -17,11 +17,19 @@ import java.util.List;
 import gr.softeng.team16.R;
 import gr.softeng.team16.domain.Build;
 
+/**
+ * Activity to display saved builds
+ */
+
 public class SavedBuildsActivity extends AppCompatActivity implements SavedBuildsView{
 
     private SavedBuildsPresenter presenter;
     private SavedBuildsAdapter adapter;
     private SavedBuildsViewModel viewModel;
+
+    /**
+     * Initializes the activity, sets up edge-to-edge display, RecyclerView, and presenter.
+     */
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -61,13 +69,19 @@ public class SavedBuildsActivity extends AppCompatActivity implements SavedBuild
     }
 
 
-
+    /**
+     * Displays the list of saved builds in the RecyclerView.
+     * @param builds List of saved builds to display.
+     */
     @Override
     public void displaySavedBuilds(List<Build> builds) {
         adapter.setBuilds(builds);
 
     }
-
+    /**
+     * Shows an error message as a Toast.
+     * @param message The error message to display.
+     */
     @Override
     public void showError(String message) {
         Toast.makeText(this, "Error: " + message, Toast.LENGTH_SHORT).show();
@@ -75,12 +89,19 @@ public class SavedBuildsActivity extends AppCompatActivity implements SavedBuild
 
     }
 
+    /**
+     * Shows a message indicating that there are no saved builds.
+     */
     @Override
     public void showEmptyMessage() {
         Toast.makeText(this, "No saved builds found", Toast.LENGTH_SHORT).show();
 
     }
 
+    /**
+     * Handles the event when a build is deleted.
+     * @param build The build that was deleted.
+     */
     @Override
     public void onBuildDeleted(Build build) {
         Toast.makeText(this, "Build deleted successfully", Toast.LENGTH_SHORT).show();

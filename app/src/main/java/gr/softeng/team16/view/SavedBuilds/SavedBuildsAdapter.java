@@ -19,8 +19,14 @@ import java.util.Locale;
 import gr.softeng.team16.R;
 import gr.softeng.team16.domain.Build;
 
+/**
+ * Adapter for displaying saved builds in a RecyclerView.
+ */
 public class SavedBuildsAdapter extends RecyclerView.Adapter<SavedBuildsAdapter.BuildViewHolder>{
 
+    /**
+     * Listener interface for handling build deletion events.
+     */
     public interface OnBuildDeleteListener{
         void onBuildDelete(Build build);
     }
@@ -28,15 +34,27 @@ public class SavedBuildsAdapter extends RecyclerView.Adapter<SavedBuildsAdapter.
     private List<Build> builds = new ArrayList<>();
     private final OnBuildDeleteListener deleteListener;
 
+    /**
+     * Constructor initializing the adapter with a delete listener.
+     * @param deleteListener Listener for handling build deletion events.
+     */
     public SavedBuildsAdapter(OnBuildDeleteListener deleteListener) {
         this.deleteListener = deleteListener;
     }
 
+    /**
+     * Sets the list of builds to be displayed and notifies the adapter of data changes.
+     * @param builds List of builds to display.
+     */
     public void setBuilds(List<Build> builds){
         this.builds = builds;
         notifyDataSetChanged();
     }
 
+    /**
+     * Removes a build from the list and notifies the adapter of item removal.
+     * @param build Build to be removed.
+     */
     public void removeBuild(Build build) {
         int position = builds.indexOf(build);
         if (position != -1) {
@@ -56,6 +74,7 @@ public class SavedBuildsAdapter extends RecyclerView.Adapter<SavedBuildsAdapter.
     public void onBindViewHolder(@NonNull BuildViewHolder holder, int position) {
         Build build = builds.get(position);
 
+        // Set build name
         if (holder.name != null) {
 
             if (build.getTower() != null && build.getTower().getName() != null) {
@@ -64,7 +83,7 @@ public class SavedBuildsAdapter extends RecyclerView.Adapter<SavedBuildsAdapter.
                 holder.name.setText(build.getName());
             }
         }
-
+        // Load build image
         if (holder.productImage != null) {
             if (build.getTower() != null && build.getTower().getImg() != null) {
                 Glide.with(holder.itemView.getContext())
@@ -76,15 +95,17 @@ public class SavedBuildsAdapter extends RecyclerView.Adapter<SavedBuildsAdapter.
             }
         }
 
-
+        // Set build price
         if (holder.price != null) {
             holder.price.setText(String.format(Locale.US, "%.2f€", build.getPrice()));
         }
 
+        // Set build description
         if (holder.description != null) {
             holder.description.setText(build.toString());
         }
 
+        // Set build ID
         if (holder.productId != null) {
             holder.productId.setText("Build ID: " + build.getId());
         }
@@ -104,6 +125,10 @@ public class SavedBuildsAdapter extends RecyclerView.Adapter<SavedBuildsAdapter.
     public int getItemCount() {
         return builds.size();
     }
+
+    /**
+     * ViewHolder class for holding build item views.
+     */
     public static class BuildViewHolder extends RecyclerView.ViewHolder {
         public TextView name;
 
