@@ -4,6 +4,8 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.View;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
@@ -22,7 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import gr.softeng.team16.R;
-import gr.softeng.team16.data.FirebaseComponentsRepository;
+import gr.softeng.team16.data.FirebaseRepository;
 import gr.softeng.team16.data.LoadCallback;
 import gr.softeng.team16.domain.Component;
 import gr.softeng.team16.view.componentEditor.ComponentEditorActivity;
@@ -31,7 +33,7 @@ public class ComponentListActivity extends AppCompatActivity implements Componen
 
     private ComponentListViewModel viewModel;
     private ComponentListPresenter presenter;
-    private FirebaseComponentsRepository repo;
+    private FirebaseRepository repo;
     private boolean isAdmin;
 
     private ComponentAdapter adapter;;
@@ -47,7 +49,7 @@ public class ComponentListActivity extends AppCompatActivity implements Componen
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_component_list);
 
-        repo = FirebaseComponentsRepository.getInstance();
+        repo = FirebaseRepository.getInstance();
 
         isAdmin = getIntent().getBooleanExtra("Admin", false);
 
@@ -103,6 +105,15 @@ public class ComponentListActivity extends AppCompatActivity implements Componen
         }
 
         setUpCategoryButtons();
+
+        Button btnNewComponent = findViewById(R.id.btnNewComponent);
+        if (btnNewComponent != null) {
+            btnNewComponent.setVisibility(isAdmin ? View.VISIBLE : View.GONE);
+            btnNewComponent.setOnClickListener(v -> {
+                // TODO: Implement new component logic
+                Toast.makeText(this, "Not yet implemented :(", Toast.LENGTH_SHORT).show();
+            });
+        }
 
         presenter.loadComponents("Tower");
     }

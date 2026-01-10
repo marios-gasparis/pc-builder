@@ -5,7 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import gr.softeng.team16.data.FirebaseComponentsRepository;
+import gr.softeng.team16.data.FirebaseRepository;
 import gr.softeng.team16.domain.*;
 
 public class ComponentEditorPresenter {
@@ -428,13 +428,13 @@ public class ComponentEditorPresenter {
     }
 
     public void saveComponent() {
-        FirebaseComponentsRepository repo = FirebaseComponentsRepository.getInstance();
+        FirebaseRepository repo = FirebaseRepository.getInstance();
         repo.editComponent(component);
         view.closeWithSuccess();
     }
 
     public void deleteComponent() {
-        FirebaseComponentsRepository repo = FirebaseComponentsRepository.getInstance();
+        FirebaseRepository repo = FirebaseRepository.getInstance();
         repo.deleteComponent(component);
         view.closeWithDeletion();
     }

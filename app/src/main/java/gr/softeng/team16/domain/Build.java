@@ -1,4 +1,6 @@
 package gr.softeng.team16.domain;
+import android.util.Log;
+
 import androidx.annotation.NonNull;
 
 import com.google.firebase.database.Exclude;
@@ -10,13 +12,15 @@ import java.util.*;
 public class Build extends Product implements Serializable {
 
     private static int nextId = 90000;
+
+    private double discountedPrice;
     private int wattDemand;
     private int totalMemory;
     private int totalStorage;
     private boolean completed;
     private Tower tower;
     private Motherboard motherboard;
-    private final HashMap<String, ArrayList<PeripheralComponent>> peripheralComponents;
+    private HashMap<String, ArrayList<PeripheralComponent>> peripheralComponents;
     private final HashSet<Port> providedPorts;
     private final HashSet<Port> requiredPorts;
     private HashSet<Port> unmatchedPorts;
@@ -44,6 +48,7 @@ public class Build extends Product implements Serializable {
     public Build(String name) {
         super(nextId++, name, 0);
 
+        this.discountedPrice = 0;
         this.wattDemand = 0;
         this.completed = false;
 
@@ -243,10 +248,12 @@ public class Build extends Product implements Serializable {
             this.completed = false;
             return;
         }
-        for (ArrayList<PeripheralComponent> component : peripheralComponents.values()) {
-            if (component.isEmpty()) {
+        for (String key: peripheralComponents.keySet()) {
+            if (key.equals("Cooler") && getCpu() != null && getCpu().getCoolerIn()) continue;
+            if (key.equals("PSU") && tower.getPowerSupply() > 0) continue;
+            if (peripheralComponents.get(key).isEmpty()) {
                 this.completed = false;
-                return;
+                break;
             }
         }
         //Ports matching check
@@ -422,11 +429,16 @@ public class Build extends Product implements Serializable {
                 totalPrice += component.getPrice();
             }
         }
-
         this.setPrice(totalPrice);
     }
 
-
+    public double getFinalPrice() {
+        if (this.discountedPrice > 0) {
+            return this.discountedPrice;
+        } else {
+            return this.getPrice();
+        }
+    }
 
     public Motherboard getMotherboard() {
         return motherboard;
@@ -442,6 +454,7 @@ public class Build extends Product implements Serializable {
 
     @Exclude
     public CPU getCpu() {
+        Log.d("CPU", peripheralComponents.get("CPU").toString());
         if (peripheralComponents.get("CPU").isEmpty()) {
             return null;
         }
@@ -541,6 +554,13 @@ public class Build extends Product implements Serializable {
         return super.getId();
     }
 
+    public double getDiscountedPrice() {
+        return discountedPrice;
+    }
+
+    public void setDiscountedPrice(double discountedPrice) {
+        this.discountedPrice = discountedPrice;
+    }
 
     @Override
     public void setName(String name) {
@@ -558,6 +578,9 @@ public class Build extends Product implements Serializable {
     }
     public void setTower(Tower tower) { this.tower = tower; }
     public void setMotherboard(Motherboard motherboard) { this.motherboard = motherboard; }
+    public void setPeripheralComponents(HashMap<String, ArrayList<PeripheralComponent>> peripheralComponents) {
+        this.peripheralComponents = peripheralComponents;
+    }
     public void setWattDemand(int wattDemand) { this.wattDemand = wattDemand; }
     public void setTotalMemory(int totalMemory) { this.totalMemory = totalMemory; }
     public void setTotalStorage(int totalStorage) { this.totalStorage = totalStorage; }
@@ -587,7 +610,7 @@ public class Build extends Product implements Serializable {
     @NonNull
     @Override
     public String toString() {
-        String s = "Price: " + String.format(Locale.US, "%.2f", getPrice()) + "$\n";
+        String s = "Original Price: " + String.format(Locale.US, "%.2f", getPrice()) + "$\n";
         s += "Memory: " + totalMemory + "GB — Storage: " + totalStorage + "TB\n";
         s += "Energy Consumption: " + wattDemand + "Watt";
 

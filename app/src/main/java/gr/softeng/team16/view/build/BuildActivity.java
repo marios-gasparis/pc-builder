@@ -2,9 +2,11 @@ package gr.softeng.team16.view.build;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.InputType;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -12,6 +14,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -53,12 +56,21 @@ public class BuildActivity extends AppCompatActivity implements BuildView {
 
         viewModel = new ViewModelProvider(this).get(BuildViewModel.class);
         presenter = viewModel.getPresenter();
+        presenter.setView(this);
+
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        TextInputEditText buildName = findViewById(R.id.build_name);
+        if (presenter.getBuild().getValue() != null) buildName.setText(presenter.getBuild().getValue().getName());
+
+        Button btnRename = findViewById(R.id.btnRename);
+        btnRename.setOnClickListener(v -> presenter.renameBuild(((TextInputEditText) findViewById(R.id.build_name)).getText().toString()));
+
 
         ImageButton btnAdd = findViewById(R.id.btnAddComponent);
         btnAdd.setOnClickListener(v -> addComponent());
@@ -99,6 +111,18 @@ public class BuildActivity extends AppCompatActivity implements BuildView {
     }
 
     @Override
+    public String getBuildName() {
+        TextInputEditText buildName = findViewById(R.id.build_name);
+        return buildName.getText().toString();
+    }
+
+    @Override
+    public void setBuildName(String name) {
+        TextInputEditText buildName = findViewById(R.id.build_name);
+        buildName.setText(name);
+    }
+
+    @Override
     public void removeComponent(Component component) {
         presenter.removeComponentFromBuild(component);
     }
@@ -121,7 +145,7 @@ public class BuildActivity extends AppCompatActivity implements BuildView {
     }
 
     private void uploadBuild() {
-        // TODO
+        presenter.uploadBuild();
     }
 
 
@@ -149,17 +173,32 @@ public class BuildActivity extends AppCompatActivity implements BuildView {
     }
 
     @Override
+    public void showMessage(String message) {
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+    }
+
+    @Override
+    public void askDiscountedPrice(double originalPrice) {
+        final EditText input = new EditText(this);
+        input.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        input.setHint(String.format(Locale.US, "Original: %.2f€", originalPrice));
+
+        new AlertDialog.Builder(this)
+                .setTitle("Set Discounted Price")
+                .setMessage("Enter a new price for this build or leave empty to keep the original price.")
+                .setView(input)
+                .setPositiveButton("Set Price", (dialog, which) -> {
+                    String value = input.getText().toString();
+                    double newPrice = value.isEmpty() ? originalPrice : Double.parseDouble(value);
+                    presenter.onDiscountedPriceEntered(newPrice);
+                })
+                .setNegativeButton("Keep Original", (dialog, which) -> presenter.onDiscountedPriceEntered(originalPrice))
+                .show();
+    }
+
+    @Override
     public void showBuild(Build build) {
         if (build == null) return;
-
-        TextInputEditText buildName = findViewById(R.id.build_name);
-        if (build.getName() != null){
-            buildName.setText(build.getName());
-        }
-        else {
-            String input = buildName.getText().toString();
-            if (!input.isEmpty()) presenter.setBuildName(input);
-        }
 
         TextView buildSpecs = findViewById(R.id.buildSpecs);
         buildSpecs.setText(build.toString());

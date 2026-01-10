@@ -87,6 +87,7 @@ public class CPU extends PeripheralComponent {
     public String toString() {
         String s = String.valueOf(coreCount) + "-core " + String.valueOf(clock) + "GHz\n";
         s += "Socket: " + socket + "\n";
+        if (coolerIn) s += "! Cooler included\n";
 
         return s;
     }

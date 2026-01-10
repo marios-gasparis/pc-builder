@@ -9,12 +9,16 @@ import com.google.firebase.database.FirebaseDatabase;
 
 import java.util.Arrays;
 
+import gr.softeng.team16.data.FirebaseRepository;
 import gr.softeng.team16.domain.*;
 
 public class BuildPresenter {
 
     private static BuildPresenter instance;
-    private final MutableLiveData<Build> buildData = new MutableLiveData<>();;
+    private final MutableLiveData<Build> buildData = new MutableLiveData<>();
+    ;
+    private BuildView view;
+
 
     private BuildPresenter() {
         createNewBuild();
@@ -25,6 +29,10 @@ public class BuildPresenter {
             instance = new BuildPresenter();
         }
         return instance;
+    }
+
+    public void setView(BuildView view) {
+        this.view = view;
     }
 
     /**
@@ -38,6 +46,7 @@ public class BuildPresenter {
 
     /**
      * Method to add the build to the Customer's cart
+     *
      * @return true if the build was added successfully, false otherwise
      */
     public boolean addToCart() {
@@ -50,6 +59,7 @@ public class BuildPresenter {
 
     /**
      * Method to save the build
+     *
      * @return true if the build was saved successfully, false otherwise
      */
     public boolean saveBuild() {
@@ -60,7 +70,7 @@ public class BuildPresenter {
 
         Build currentBuild = buildData.getValue();
 
-        if(currentBuild != null){
+        if (currentBuild != null) {
             DatabaseReference dbRef = FirebaseDatabase.getInstance().getReference("users").child(uid).child("saved_builds");
 
 
@@ -69,6 +79,32 @@ public class BuildPresenter {
         }
 
         return false;
+    }
+
+    public void uploadBuild() {
+        Build build = buildData.getValue();
+        if (build == null) {
+            view.showMessage("Unable to Upload Build");
+            return;
+        }
+        view.askDiscountedPrice(build.getPrice());
+    }
+
+    /**
+     * Set the discounted price of the build
+     * @param newPrice The new discounted price
+     */
+    public void onDiscountedPriceEntered(double newPrice) {
+        Build build = buildData.getValue();
+        if (build == null) {
+            return;
+        }
+        FirebaseRepository.getInstance().addOfferedBuild(build);
+        build.setDiscountedPrice(newPrice);
+        build.setName(view.getBuildName());
+        buildData.setValue(build);
+
+        view.showMessage("Build Uploaded");
     }
 
     public void exitBuild() {
@@ -97,6 +133,11 @@ public class BuildPresenter {
         return buildData;
     }
 
+    public void setBuild(Build build) {
+        buildData.setValue(build);
+    }
+
+
     public void removeComponentFromBuild(Component component) {
         Build build = buildData.getValue();
         if (build == null) {
@@ -124,33 +165,26 @@ public class BuildPresenter {
         for (Port unmatched : build.getUnmatchedPorts()) {
             if (unmatched.getType() == Port.Type.CPU_SOCKET) {
                 errors[2] += "! You need a Motherboard that supports socket of type " + unmatched.getName() + "\n";
-            }
-            else if (unmatched.getType() == Port.Type.FORM_FACTOR) {
+            } else if (unmatched.getType() == Port.Type.FORM_FACTOR) {
                 errors[1] += "! You need a Tower with a form factor of " + unmatched.getName() + "\n";
-            }
-            else if (unmatched.getType() == Port.Type.EXPANSION) {
+            } else if (unmatched.getType() == Port.Type.EXPANSION) {
                 int slotsNeeded = unmatched.getCount();
                 errors[3] += "! You need " + slotsNeeded + " more expansion slots on your Tower\n";
-            }
-            else if (unmatched.getType() == Port.Type.RAM_SLOT) {
+            } else if (unmatched.getType() == Port.Type.RAM_SLOT) {
                 int slotsNeeded = unmatched.getCount();
                 String type = unmatched.getName();
                 errors[4] += "! You need " + slotsNeeded + " more " + type + " slots on your Motherboard\n";
-            }
-            else if (unmatched.getType() == Port.Type.PCIe_x16) {
+            } else if (unmatched.getType() == Port.Type.PCIe_x16) {
                 int slotsNeeded = unmatched.getCount();
                 errors[3] += "! You need " + slotsNeeded + " more PCIe slots on your Motherboard\n";
-            }
-            else if (unmatched.getType() == Port.Type.M_2) {
+            } else if (unmatched.getType() == Port.Type.M_2) {
                 int slotsNeeded = unmatched.getCount();
                 errors[6] += "! You need " + slotsNeeded + " more M.2 slots on your Motherboard\n";
-            }
-            else if (unmatched.getType() == Port.Type.DRIVE_FORM_FACTOR) {
+            } else if (unmatched.getType() == Port.Type.DRIVE_FORM_FACTOR) {
                 int slotsNeeded = unmatched.getCount();
                 String type = unmatched.getName();
                 errors[6] += "! You need " + slotsNeeded + " more " + type + " drive bays on your Tower\n";
-            }
-            else if (unmatched.getType() == Port.Type.SATA) {
+            } else if (unmatched.getType() == Port.Type.SATA) {
                 int slotsNeeded = unmatched.getCount();
                 errors[6] += "! You need " + slotsNeeded + " more SATA slots on your Motherboard\n";
             }
@@ -165,7 +199,10 @@ public class BuildPresenter {
             int memorySupport = ((CPU) build.getCpu()).getMemorySupport();
             if (build.getTotalMemory() > memorySupport) {
                 int memorySurplus = build.getTotalMemory() - memorySupport;
-                errors[5] += "! You have " + memorySurplus + " more GB of memory than the CPU supports";
+                errors[4] += "! You have " + memorySurplus + " more GB of memory than the CPU supports";
+            }
+            if(build.getCpu().getCoolerIn()){
+                errors[5] += "! CPU comes with Cooler included";
             }
         }
 
@@ -176,6 +213,9 @@ public class BuildPresenter {
                     errors[3] += "! GPU " + gpu.getName() + " is too long for your Tower (max length " + maxGpuLength + " mm)\n";
                 }
             }
+            if (build.getTower().getPowerSupply() > 0) {
+                errors[7] = "Tower comes with a Power Supply included. New PSU is optional!" + errors[7];
+            }
         }
 
         return errors;
@@ -183,6 +223,7 @@ public class BuildPresenter {
 
     /**
      * Method to check if the build is complete
+     *
      * @return true if the build is complete, false otherwise
      */
     public boolean buildIsComplete() {
@@ -195,6 +236,7 @@ public class BuildPresenter {
 
     /**
      * Method to check if the build has a PSU
+     *
      * @return true if the build has a PSU, false otherwise
      */
     public boolean buildHasPsu() {
@@ -202,21 +244,24 @@ public class BuildPresenter {
         if (build == null) {
             return false;
         }
-        if (build.getTower() != null && ((Tower) build.getTower()).getPowerSupply() > 0) return true;
+        if (build.getTower() != null && ((Tower) build.getTower()).getPowerSupply() > 0)
+            return true;
 
         return (build.getPsu() != null);
     }
 
     /**
-     * Set the name of the build
-     * @param input The name of the build
+     * Method to rename the build
+     * @param string The new name of the build
      */
-    public void setBuildName(String input) {
+    public void renameBuild(String string) {
         Build build = buildData.getValue();
         if (build == null) {
             return;
         }
-        build.setName(input);
-        buildData.setValue(new Build(input));
+        build.setName(string);
+        buildData.setValue(build);
+
+        view.showMessage("Build Renamed to" + string);
     }
 }

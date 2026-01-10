@@ -15,6 +15,7 @@ import gr.softeng.team16.R;
 import gr.softeng.team16.domain.*;
 import gr.softeng.team16.view.build.BuildActivity;
 import gr.softeng.team16.view.componentList.ComponentListActivity;
+import gr.softeng.team16.view.offeredBuilds.OfferedBuildsActivity;
 
 public class AdminHomeActivity extends AppCompatActivity {
 
@@ -37,7 +38,7 @@ public class AdminHomeActivity extends AppCompatActivity {
 
         ImageButton btnPCs = findViewById(R.id.btnAdminPCs);
         btnPCs.setOnClickListener(v -> {
-            // TODO: Open offered builds activity
+            startOfferedBuildsActivity();
         });
 
         ImageButton btnOrders = findViewById(R.id.btnOrders);
@@ -49,6 +50,12 @@ public class AdminHomeActivity extends AppCompatActivity {
         btnLogout.setOnClickListener(v -> {
             finish();
         });
+    }
+
+    private void startOfferedBuildsActivity() {
+        Intent intent = new Intent(this, OfferedBuildsActivity.class);
+        intent.putExtra("Admin", true);
+        startActivity(intent);
     }
 
     private void startBuildActivity() {

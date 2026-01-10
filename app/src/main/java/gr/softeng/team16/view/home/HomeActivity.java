@@ -14,6 +14,7 @@ import gr.softeng.team16.R;
 import gr.softeng.team16.view.SavedBuilds.SavedBuildsActivity;
 import gr.softeng.team16.view.build.BuildActivity;
 import gr.softeng.team16.view.componentList.ComponentListActivity;
+import gr.softeng.team16.view.offeredBuilds.OfferedBuildsActivity;
 
 public class HomeActivity extends AppCompatActivity {
 
@@ -37,8 +38,7 @@ public class HomeActivity extends AppCompatActivity {
 
         ImageButton btnSavedBuilds = findViewById(R.id.btnPCs);
         btnSavedBuilds.setOnClickListener(v->{
-            Intent intent = new Intent(this, SavedBuildsActivity.class);
-            startActivity(intent);
+            startSavedBuildsActivity();
         });
 
         ImageButton btnOpenCart = findViewById(R.id.btnOpenCart);
@@ -48,7 +48,7 @@ public class HomeActivity extends AppCompatActivity {
 
         ImageButton btnOfferedBuilds = findViewById(R.id.btnOfferedBuilds);
         btnOfferedBuilds.setOnClickListener(v -> {
-            // TODO: Open offered builds activity
+            startOfferedBuildsActivity();
         });
 
 
@@ -57,6 +57,17 @@ public class HomeActivity extends AppCompatActivity {
             finish();
         });
 
+    }
+
+    private void startOfferedBuildsActivity() {
+        Intent intent = new Intent(this, OfferedBuildsActivity.class);
+        intent.putExtra("Admin", true);
+        startActivity(intent);
+    }
+
+    private void startSavedBuildsActivity() {
+        Intent intent = new Intent(this, SavedBuildsActivity.class);
+        startActivity(intent);
     }
 
 }
