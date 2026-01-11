@@ -16,6 +16,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.List;
 
 import gr.softeng.team16.R;
+import gr.softeng.team16.data.FirebaseRepository;
 import gr.softeng.team16.domain.Build;
 
 public class OfferedBuildsActivity extends AppCompatActivity implements OfferedBuildsView {
@@ -38,6 +39,7 @@ public class OfferedBuildsActivity extends AppCompatActivity implements OfferedB
         
         presenter = viewModel.getPresenter();
         presenter.setView(this);
+        presenter.setRepo(FirebaseRepository.getInstance());
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());

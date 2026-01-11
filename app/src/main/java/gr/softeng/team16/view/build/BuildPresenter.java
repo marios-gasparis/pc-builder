@@ -187,25 +187,58 @@ public class BuildPresenter {
         Arrays.fill(errors, "");
         for (Port unmatched : build.getUnmatchedPorts()) {
             if (unmatched.getType() == Port.Type.CPU_SOCKET) {
-                errors[2] += "! Socket mismatch: " + unmatched.getName() + "\n";
+                errors[2] += "! You need a Motherboard that supports socket of type " + unmatched.getName() + "\n";
             } else if (unmatched.getType() == Port.Type.FORM_FACTOR) {
-                errors[1] += "! Form Factor mismatch: " + unmatched.getName() + "\n";
+                errors[1] += "! You need a Tower with a form factor of " + unmatched.getName() + "\n";
             } else if (unmatched.getType() == Port.Type.EXPANSION) {
-                errors[3] += "! Need " + unmatched.getCount() + " expansion slots\n";
+                int slotsNeeded = unmatched.getCount();
+                errors[3] += "! You need " + slotsNeeded + " more expansion slots on your Tower\n";
             } else if (unmatched.getType() == Port.Type.RAM_SLOT) {
-                errors[4] += "! Need " + unmatched.getCount() + " " + unmatched.getName() + " slots\n";
+                int slotsNeeded = unmatched.getCount();
+                String type = unmatched.getName();
+                errors[4] += "! You need " + slotsNeeded + " more " + type + " slots on your Motherboard\n";
             } else if (unmatched.getType() == Port.Type.PCIe_x16) {
-                errors[3] += "! Need " + unmatched.getCount() + " PCIe slots\n";
+                int slotsNeeded = unmatched.getCount();
+                errors[3] += "! You need " + slotsNeeded + " more PCIe slots on your Motherboard\n";
             } else if (unmatched.getType() == Port.Type.M_2) {
-                errors[6] += "! Need " + unmatched.getCount() + " M.2 slots\n";
+                int slotsNeeded = unmatched.getCount();
+                errors[6] += "! You need " + slotsNeeded + " more M.2 slots on your Motherboard\n";
             } else if (unmatched.getType() == Port.Type.DRIVE_FORM_FACTOR) {
-                errors[6] += "! Need " + unmatched.getCount() + " " + unmatched.getName() + " drive bays\n";
+                int slotsNeeded = unmatched.getCount();
+                String type = unmatched.getName();
+                errors[6] += "! You need " + slotsNeeded + " more " + type + " drive bays on your Tower\n";
             } else if (unmatched.getType() == Port.Type.SATA) {
-                errors[6] += "! Need " + unmatched.getCount() + " SATA slots\n";
+                int slotsNeeded = unmatched.getCount();
+                errors[6] += "! You need " + slotsNeeded + " more SATA slots on your Motherboard\n";
             }
         }
+
         if (buildHasPsu() && !build.isPsuSufficient()) {
-            errors[7] += "! PSU wattage insufficient";
+            int wattDeficit = build.getWattDemand() - build.getPsu().getWattage();
+            errors[7] += "! You need " + wattDeficit + " more wattage on your PSU";
+        }
+
+        if (build.getCpu() != null) {
+            int memorySupport = ((CPU) build.getCpu()).getMemorySupport();
+            if (build.getTotalMemory() > memorySupport) {
+                int memorySurplus = build.getTotalMemory() - memorySupport;
+                errors[4] += "! You have " + memorySurplus + " more GB of memory than the CPU supports";
+            }
+            if(build.getCpu().getCoolerIn()){
+                errors[5] += "! CPU comes with Cooler included";
+            }
+        }
+
+        if (build.getTower() != null) {
+            int maxGpuLength = ((Tower) build.getTower()).getMaxGpuLength();
+            for (GPU gpu : build.getGpu()) {
+                if (gpu.getLength() > maxGpuLength) {
+                    errors[3] += "! GPU " + gpu.getName() + " is too long for your Tower (max length " + maxGpuLength + " mm)\n";
+                }
+            }
+            if (build.getTower().getPowerSupply() > 0) {
+                errors[7] = "Tower comes with a Power Supply included. New PSU is optional!" + errors[7];
+            }
         }
         return errors;
     }

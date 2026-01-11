@@ -22,7 +22,7 @@ import gr.softeng.team16.view.build.BuildPresenter;
 import gr.softeng.team16.view.cart.personalDetails.fillPersonalDetailsActivity;
 import gr.softeng.team16.view.home.HomeActivity;
 
-public class cartViewActivity extends AppCompatActivity {
+public class CartActivity extends AppCompatActivity {
 
     private Cart cart;
     private CartAdapter adapter;
@@ -32,7 +32,7 @@ public class cartViewActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_cart_view);
+        setContentView(R.layout.activity_cart);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);

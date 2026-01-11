@@ -4,7 +4,7 @@ import com.google.firebase.database.DatabaseError;
 
 import java.util.List;
 
-import gr.softeng.team16.data.FirebaseRepository;
+import gr.softeng.team16.data.DataRepository;
 import gr.softeng.team16.data.LoadCallback;
 import gr.softeng.team16.domain.Build;
 import gr.softeng.team16.view.build.BuildPresenter;
@@ -13,11 +13,9 @@ public class OfferedBuildsPresenter {
 
     private static OfferedBuildsPresenter instance;
     private OfferedBuildsView view;
-    private final FirebaseRepository repo;
+    private DataRepository repo;
 
-    private OfferedBuildsPresenter() {
-        repo = FirebaseRepository.getInstance();
-    }
+    private OfferedBuildsPresenter() {}
 
     public static OfferedBuildsPresenter getInstance() {
         if (instance == null) {
@@ -30,6 +28,9 @@ public class OfferedBuildsPresenter {
         this.view = view;
     }
 
+    public void setRepo(DataRepository repo) {
+        this.repo = repo;
+    }
 
     public void openInBuilder(Build build) {
         BuildPresenter.getInstance().setBuild(build);

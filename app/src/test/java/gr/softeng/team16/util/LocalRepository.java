@@ -1,0 +1,126 @@
+package gr.softeng.team16.util;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import gr.softeng.team16.data.DataRepository;
+import gr.softeng.team16.data.LoadCallback;
+import gr.softeng.team16.domain.Build;
+import gr.softeng.team16.domain.CPU;
+import gr.softeng.team16.domain.Component;
+import gr.softeng.team16.domain.Cooler;
+import gr.softeng.team16.domain.GPU;
+import gr.softeng.team16.domain.Memory;
+import gr.softeng.team16.domain.Motherboard;
+import gr.softeng.team16.domain.PSU;
+import gr.softeng.team16.domain.Storage;
+import gr.softeng.team16.domain.Tower;
+
+public class LocalRepository implements DataRepository {
+
+    private List<Tower> towerList;
+    private List<Motherboard> motherboardList;
+    private List<CPU> cpuList;
+    private List<GPU> gpuList;
+    private List<Memory> memoryList;
+    private List<Cooler> coolerList;
+    private List<Storage> storageList;
+    private List<PSU> psuList;
+    private List<Build> buildList;
+    
+    public LocalRepository() {
+        this.towerList = new ArrayList<>(BuildMother.generateTowerList());
+        this.motherboardList = new ArrayList<>(BuildMother.generateMotherboardList());
+        this.cpuList = new ArrayList<>(BuildMother.generateCPUList());
+        this.gpuList = new ArrayList<>(BuildMother.generateGPUList());
+        this.memoryList = new ArrayList<>(BuildMother.generateMemoryList());
+        this.coolerList = new ArrayList<>(BuildMother.generateCoolerList());
+        this.storageList = new ArrayList<>(BuildMother.generateStorageList());
+        this.psuList = new ArrayList<>(BuildMother.generatePSUList());
+        
+        this.buildList = new ArrayList<>(BuildMother.generateBuildList());
+    }
+
+    @Override
+    public void getComponents(String type, Class<? extends Component> clazz, LoadCallback<List<? extends Component>> callback) {
+        switch (type) {
+            case "Tower":
+                callback.onLoaded(towerList);
+                break;
+            case "Motherboard":
+                callback.onLoaded(motherboardList);
+                break;
+            case "CPU":
+                callback.onLoaded(cpuList);
+                break;
+            case "GPU":
+                callback.onLoaded(gpuList);
+                break;
+            case "Memory":
+                callback.onLoaded(memoryList);
+                break;
+            case "Cooler":
+                callback.onLoaded(coolerList);
+                break;
+            case "Storage":
+                callback.onLoaded(storageList);
+                break;
+            case "PSU":
+                callback.onLoaded(psuList);
+                break;
+            default:
+                callback.onLoaded(null);
+                break;
+        }
+    }
+
+    @Override
+    public void editComponent(Component component) {
+        List<? extends Component> listToSearch = null;
+        if (component instanceof Tower) listToSearch = towerList;
+        else if (component instanceof Motherboard) listToSearch = motherboardList;
+        else if (component instanceof CPU) listToSearch = cpuList;
+        else if (component instanceof GPU) listToSearch = gpuList;
+        else if (component instanceof Memory) listToSearch = memoryList;
+        else if (component instanceof Cooler) listToSearch = coolerList;
+        else if (component instanceof Storage) listToSearch = storageList;
+        else if (component instanceof PSU) listToSearch = psuList;
+
+        if (listToSearch != null) {
+            for (int i = 0; i < listToSearch.size(); i++) {
+                if (listToSearch.get(i).getId() == component.getId()) {
+                    ((List<Component>) listToSearch).set(i, component);
+                    return;
+                }
+            }
+            ((List<Component>) listToSearch).add(component);
+        }
+    }
+
+    @Override
+    public void deleteComponent(Component component) {
+        if (component instanceof Tower) towerList.removeIf(c -> c.getId() == component.getId());
+        else if (component instanceof Motherboard) motherboardList.removeIf(c -> c.getId() == component.getId());
+        else if (component instanceof CPU) cpuList.removeIf(c -> c.getId() == component.getId());
+        else if (component instanceof GPU) gpuList.removeIf(c -> c.getId() == component.getId());
+        else if (component instanceof Memory) memoryList.removeIf(c -> c.getId() == component.getId());
+        else if (component instanceof Cooler) coolerList.removeIf(c -> c.getId() == component.getId());
+        else if (component instanceof Storage) storageList.removeIf(c -> c.getId() == component.getId());
+        else if (component instanceof PSU) psuList.removeIf(c -> c.getId() == component.getId());
+    }
+
+    @Override
+    public void getOfferedBuilds(LoadCallback<List<Build>> callback) {
+        callback.onLoaded(buildList);
+    }
+
+    @Override
+    public void addOfferedBuild(Build build) {
+        buildList.add(build);
+    }
+
+    @Override
+    public void deleteOfferedBuild(Build build) {
+        buildList.removeIf(b -> b.getId() == build.getId());
+    }
+}

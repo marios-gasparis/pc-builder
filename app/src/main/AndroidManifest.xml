@@ -41,7 +41,7 @@
             android:name=".view.SavedBuilds.SavedBuildsActivity"
             android:exported="false" />
         <activity
-            android:name=".view.cart.cartView.cartViewActivity"
+            android:name=".view.cart.cartView.CartActivity"
             android:exported="false" />
         <activity
             android:name=".view.cart.payByCard.paymentByCardActivity"

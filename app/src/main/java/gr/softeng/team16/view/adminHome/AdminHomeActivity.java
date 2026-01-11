@@ -1,6 +1,7 @@
 package gr.softeng.team16.view.adminHome;
 
 import android.content.Intent;
+import android.media.Image;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.ImageButton;
@@ -16,6 +17,7 @@ import gr.softeng.team16.domain.*;
 import gr.softeng.team16.data.FirebaseRepository;
 import gr.softeng.team16.view.build.BuildActivity;
 import gr.softeng.team16.view.componentList.ComponentListActivity;
+import gr.softeng.team16.view.offeredBuilds.OfferedBuildsActivity;
 
 public class AdminHomeActivity extends AppCompatActivity {
 
@@ -35,6 +37,24 @@ public class AdminHomeActivity extends AppCompatActivity {
 
         ImageButton btnBrowse = findViewById(R.id.btnAdminBrowse);
         btnBrowse.setOnClickListener(v -> startBrowseActivity());
+
+        ImageButton btnOfferedBuilds = findViewById(R.id.btnAdminPCs);
+        btnOfferedBuilds.setOnClickListener(v -> startOfferedBuildsActivity());
+
+
+        ImageButton btnOrders = findViewById(R.id.btnOrders);
+        btnOrders.setOnClickListener(v -> {});
+
+        ImageButton btnLogout = findViewById(R.id.btnLogoutAdmin);
+        btnLogout.setOnClickListener(v -> {
+            finish();
+        });
+    }
+
+    private void startOfferedBuildsActivity() {
+        Intent intent = new Intent(this, OfferedBuildsActivity.class);
+        intent.putExtra("Admin", true);
+        startActivity(intent);
     }
 
     private void startBuildActivity() {
