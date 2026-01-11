@@ -48,7 +48,7 @@ public class ComponentListPresenter {
     }
 
     public void addComponentToCart(Component component) {
-        boolean added = CartPresenter.getInstance().addToCart(component);
+        boolean added = CartPresenter.getInstance().addToCart(new OrderLine(component));
         if (view != null) {
             if (added) {
                 view.showSuccess(component.getName() + " added to Cart!");
@@ -56,6 +56,7 @@ public class ComponentListPresenter {
                 view.showError("Failed to add " + component.getName() + " to Cart.");
             }
         }
+
     }
 
     public void completeComponentSelection() {

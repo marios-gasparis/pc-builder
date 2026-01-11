@@ -1,24 +1,35 @@
 package gr.softeng.team16.domain;
+
+import com.google.firebase.database.Exclude;
 import java.util.ArrayList;
-import  java.util.List;
-
-
+import java.util.List;
 
 public class Order {
 
     private static int nextOrderId = 67;
-    private int OrderId;
+    private int orderId;
     private int numOfProducts;
     private double totalPrice;
     private String status;
     private List<OrderLine> lines = new ArrayList<>();
     private CustomerAccount customerAccount;
     private Address address;
-    private final PaymentService paymentService;
-    public Order(List<OrderLine> lines,
-                 CustomerAccount customerAccount, Address address){
+    private String firebaseKey; // Added to track which order to delete
 
-        this.OrderId = nextOrderId++;
+
+    public Order() {
+    }
+
+
+    public Order(int numOfProducts, double totalPrice) {
+        this.orderId = nextOrderId++;
+        this.status = "PENDING ORDER";
+        this.numOfProducts = numOfProducts;
+        this.totalPrice = totalPrice;
+    }
+
+    public Order(List<OrderLine> lines, CustomerAccount customerAccount, Address address) {
+        this.orderId = nextOrderId++;
         this.status = "PENDING PAYMENT";
         this.lines = lines;
         this.customerAccount = customerAccount;
@@ -26,29 +37,25 @@ public class Order {
 
         this.totalPrice = 0.0;
         this.numOfProducts = 0;
-        for (OrderLine line : lines) {
-            this.numOfProducts += line.getQuantity();
-            this.totalPrice += line.getProduct().getPrice() * line.getQuantity();
+        if (lines != null) {
+            for (OrderLine line : lines) {
+                this.numOfProducts += line.getQuantity();
+                this.totalPrice += line.getProduct().getPrice() * line.getQuantity();
+            }
         }
-
-        this.paymentService = new PaymentService(this);
     }
 
-    public void processPayment(Card card) {
-        boolean paymentSuccessful = this.paymentService.processPayment(card);
-        if (paymentSuccessful) {
-            this.status = "PENDING APPROVAL";
-        } else {
-            this.status = "PAYMENT FAILED";
-        }
+    @Exclude
+    public PaymentService getPaymentService() {
+        return new PaymentService(this);
     }
 
     public int getOrderId() {
-        return OrderId;
+        return orderId;
     }
 
     public void setOrderId(int orderId) {
-        OrderId = orderId;
+        this.orderId = orderId;
     }
 
     public String getStatus() {
@@ -67,7 +74,13 @@ public class Order {
         this.lines = lines;
     }
 
-    public int getNumOfProducts() { return numOfProducts; }
+    public int getNumOfProducts() {
+        return numOfProducts;
+    }
+
+    public void setNumOfProducts(int numOfProducts) {
+        this.numOfProducts = numOfProducts;
+    }
 
     public double getTotalPrice() {
         return totalPrice;
@@ -91,5 +104,13 @@ public class Order {
 
     public void setAddress(Address address) {
         this.address = address;
+    }
+
+    public String getFirebaseKey() {
+        return firebaseKey;
+    }
+
+    public void setFirebaseKey(String firebaseKey) {
+        this.firebaseKey = firebaseKey;
     }
 }

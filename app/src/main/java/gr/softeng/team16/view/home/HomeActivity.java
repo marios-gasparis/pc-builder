@@ -13,9 +13,11 @@ import androidx.core.view.WindowInsetsCompat;
 import gr.softeng.team16.R;
 import gr.softeng.team16.view.SavedBuilds.SavedBuildsActivity;
 import gr.softeng.team16.view.build.BuildActivity;
-import gr.softeng.team16.view.cart.cartView.CartActivity;
 import gr.softeng.team16.view.componentList.ComponentListActivity;
 import gr.softeng.team16.view.offeredBuilds.OfferedBuildsActivity;
+import gr.softeng.team16.view.orders.userOrders.userOrderActivity;
+import gr.softeng.team16.view.cart.cartView.CartActivity;
+
 
 public class HomeActivity extends AppCompatActivity {
 
@@ -50,6 +52,11 @@ public class HomeActivity extends AppCompatActivity {
         ImageButton btnOfferedBuilds = findViewById(R.id.btnOfferedBuilds);
         btnOfferedBuilds.setOnClickListener(v -> {
             startOfferedBuildsActivity();
+        });
+
+        ImageButton btnMyOrders = findViewById(R.id.btnMyOrders);
+        btnMyOrders.setOnClickListener(v -> {
+            startActivity(new Intent(this, userOrderActivity.class));
         });
 
 

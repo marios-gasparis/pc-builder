@@ -42,7 +42,6 @@ public class CartActivity extends AppCompatActivity {
         cart = BuildPresenter.getInstance().getCart();
 
         totalPriceText = findViewById(R.id.total_price_text);
-        updateTotalPrice();
 
         RecyclerView recyclerView = findViewById(R.id.cart_recycler_view);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -76,7 +75,6 @@ public class CartActivity extends AppCompatActivity {
         
         recyclerView.setAdapter(adapter);
 
-        // Implementation of the back button
         Button btnBackToHome = findViewById(R.id.btnBackToHome);
         btnBackToHome.setOnClickListener(v -> {
             startActivity(new Intent(this, HomeActivity.class));
@@ -94,7 +92,19 @@ public class CartActivity extends AppCompatActivity {
         });
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Refresh the list and total price every time the activity comes to the foreground
+        if (adapter != null) {
+            adapter.notifyDataSetChanged();
+        }
+        updateTotalPrice();
+    }
+
     private void updateTotalPrice() {
-        totalPriceText.setText(String.format(Locale.US, "%.2f€", cart.getTotalPrice()));
+        if (totalPriceText != null && cart != null) {
+            totalPriceText.setText(String.format(Locale.US, "%.2f€", cart.getTotalPrice()));
+        }
     }
 }

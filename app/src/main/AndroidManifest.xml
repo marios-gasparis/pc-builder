@@ -50,6 +50,12 @@
             android:name=".view.cart.personalDetails.fillPersonalDetailsActivity"
             android:exported="false" />
         <activity
+            android:name=".view.orders.userOrders.userOrderActivity"
+            android:exported="false" />
+        <activity
+            android:name=".view.orders.adminOrders.adminOrder_managementActivity"
+            android:exported="false" />
+        <activity
             android:name=".MainActivity"
             android:exported="true" >
             <intent-filter>

@@ -2,13 +2,13 @@ package gr.softeng.team16.view.cart.payByCard;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
 
+import gr.softeng.team16.domain.Cart;
+import gr.softeng.team16.domain.Order;
 import gr.softeng.team16.domain.PaymentService;
+import gr.softeng.team16.view.build.BuildPresenter;
 
-/**
- * Presenter class for the paymentByCard screen.
- * Checks card number, card holder, card expiration date and CVC availability.
- */
 public class paymentByCardPresenter {
 
     private paymentByCardView view;
@@ -18,11 +18,6 @@ public class paymentByCardPresenter {
     public paymentByCardPresenter() {
     }
 
-    /**
-     * Initializes Firebase dependencies.
-     * @param db Points to where the data is stored.
-     * @param auth Instance of FirebaseAuth service.
-     */
     public void initFirebase(DatabaseReference db, FirebaseAuth auth) {
         this.database = db;
         this.auth = auth;
@@ -32,16 +27,11 @@ public class paymentByCardPresenter {
         this.view = view;
     }
 
-    /**
-     * Checks if the card number is exactly 16 digits.
-     * @param cardNum The card number string to check.
-     */
     public void checkCardNumber(String cardNum) {
         if (cardNum == null) {
             view.setCardNumberValidity(false);
             return;
         }
-        // Matches exactly 16 digits
         boolean isValid = cardNum.matches("^\\d{16}$");
         view.setCardNumberValidity(isValid);
     }
@@ -51,46 +41,57 @@ public class paymentByCardPresenter {
             view.setCardHolderValidity(false);
             return;
         }
-        // Check: letters and spaces only
         boolean isValid = name.matches("^[a-zA-Z\\s]+$");
         view.setCardHolderValidity(isValid);
     }
 
-    /**
-     * Checks if the expiration date is valid and hasn't passed.
-     * @param date The date string in MM/YY format.
-     */
     public void checkExpDate(String date) {
         if (date == null) {
             view.setExpDateValidity(false);
             return;
         }
-        
-        // isCardExpired returns true if format is wrong OR date is in past.
         boolean isExpired = PaymentService.isCardExpired(date);
-        
-        // It is valid ONLY if it is NOT expired (and has correct format).
         view.setExpDateValidity(!isExpired);
     }
 
-    /**
-     * Checks if the CVC is exactly 3 digits.
-     * @param cvc The CVC string to check.
-     */
     public void checkCVC(String cvc) {
         if (cvc == null) {
             view.setCVCValidity(false);
             return;
         }
-        // Matches exactly 3 digits
         boolean isValid = cvc.matches("^\\d{3}$");
         view.setCVCValidity(isValid);
     }
 
     public void onConfirmPayClick(String cardNumber, String cardHolder, String expDate, String cvc) {
-        //we have made sure that all details have been correctly filled by the user back in the confirmPay method in paymentByCardActivity class
-        view.showPaymentSuccess("Order placed!");
-        view.returnToHomeScreen();
+        // Use the instance-level auth if available, otherwise get global
+        String uid = (auth != null) ? auth.getUid() : FirebaseAuth.getInstance().getUid();
+        
+        if (uid == null) {
+            // If user is not logged in via Firebase Auth, we cannot save to a user node.
+            return;
+        }
+
+        Cart cart = BuildPresenter.getInstance().getCart();
+        if (cart.getProductList().isEmpty()) {
+            return;
+        }
+
+        Order order = new Order(cart.getNumOfProducts(), cart.getTotalPrice());
+        order.setStatus("PENDING ORDER");
+
+        // SAVING PATH: users/<uid>/orders
+        DatabaseReference ordersRef = FirebaseDatabase.getInstance().getReference("users")
+                .child(uid)
+                .child("orders");
+        
+        ordersRef.push().setValue(order).addOnCompleteListener(task -> {
+            if (task.isSuccessful()) {
+                cart.clearCart();
+                view.showPaymentSuccess("Order placed successfully!");
+                view.returnToHomeScreen();
+            }
+        });
     }
 
     public void onCancelClick() {

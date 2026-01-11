@@ -1,6 +1,6 @@
 package gr.softeng.team16.domain;
 import  java.util.ArrayList;
-import java.util.HashSet;
+import  java.util.HashSet;
 import  java.util.List;
 
 public class CustomerAccount {
@@ -21,7 +21,7 @@ public class CustomerAccount {
         this.name = name;
         this.username = username;
         this.email = email;
-        this.cart = new Cart();
+        this.cart = Cart.getInstance();
         this.address = address;
         this.cardList = new ArrayList<>();
         this.orders = new ArrayList<>();

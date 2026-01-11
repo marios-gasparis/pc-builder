@@ -12,12 +12,13 @@ import java.util.Arrays;
 
 import gr.softeng.team16.data.FirebaseRepository;
 import gr.softeng.team16.domain.*;
+import gr.softeng.team16.view.cart.cartView.CartPresenter;
 
 public class BuildPresenter {
 
     private static BuildPresenter instance;
     private final MutableLiveData<Build> buildData = new MutableLiveData<>();
-    private static final Cart cart = new Cart();
+    
     private BuildView view;
 
     private BuildPresenter() {
@@ -40,9 +41,6 @@ public class BuildPresenter {
         buildData.setValue(build);
     }
 
-    /**
-     * Requirement: Add FULL BUILD to cart only if isCompleted() is true.
-     */
     public boolean addToCart() {
         Build currentBuild = buildData.getValue();
         if (currentBuild != null && currentBuild.isCompleted()) {
@@ -50,42 +48,34 @@ public class BuildPresenter {
                  currentBuild.setName(view.getBuildName());
              }
              Build buildToAddToCart = copyBuild(currentBuild);
-             cart.addToCart(new OrderLine(1, buildToAddToCart));
+             CartPresenter.getInstance().addToCart(new OrderLine(1, buildToAddToCart));
              return true;
         }
         return false;
     }
 
-    /**
-     * Requirement: Add individual COMPONENT to cart ONLY if it is compatible with current build.
-     * Fix: We remove existing components of the same type from the temp build to allow checking compatibility
-     * even if the build slots are currently full.
-     */
     public boolean addComponentToCart(Component component) {
         Build currentBuild = buildData.getValue();
         if (currentBuild == null) return false;
 
         Build temp = copyBuild(currentBuild);
         
-        // 1. Identify and clear the slot we are testing to avoid "slot full" failures
         if (component instanceof Tower) {
             temp.removeTower();
         } else if (component instanceof Motherboard) {
             temp.removeMotherboard();
         } else if (component instanceof PeripheralComponent) {
-            // For peripherals, we remove the existing one of the same category (CPU, GPU, etc.)
             PeripheralComponent pc = (PeripheralComponent) component;
             temp.removePeripheralComponent(pc);
         }
 
-        // 2. Perform the compatibility check
         boolean compatible;
         if (component instanceof Tower) compatible = temp.addTower((Tower) component);
         else if (component instanceof Motherboard) compatible = temp.addMotherboard((Motherboard) component);
         else compatible = temp.addPeripheralComponent((PeripheralComponent) component);
 
         if (compatible) {
-            cart.addToCart(new OrderLine(1, component));
+            Cart.getInstance().addToCart(new OrderLine(1, component));
             return true;
         }
         return false;
@@ -147,10 +137,14 @@ public class BuildPresenter {
     public boolean addComponentToBuild(Component component) {
         Build build = buildData.getValue();
         if (build == null) return false;
-        boolean added;
-        if (component instanceof Tower) added = build.addTower((Tower) component);
-        else if (component instanceof Motherboard) added = build.addMotherboard((Motherboard) component);
-        else added = build.addPeripheralComponent((PeripheralComponent) component);
+        boolean added = false;
+        if (component instanceof Tower) {
+            added = build.addTower((Tower) component);
+        } else if (component instanceof Motherboard) {
+            added = build.addMotherboard((Motherboard) component);
+        } else {
+            added = build.addPeripheralComponent((PeripheralComponent) component);
+        }
         buildData.setValue(build);
         return added;
     }
@@ -164,7 +158,7 @@ public class BuildPresenter {
     }
 
     public Cart getCart() {
-        return cart;
+        return Cart.getInstance();
     }
 
     public void removeComponentFromBuild(Component component) {
@@ -241,6 +235,7 @@ public class BuildPresenter {
             }
         }
         return errors;
+
     }
 
     public boolean buildIsComplete() {

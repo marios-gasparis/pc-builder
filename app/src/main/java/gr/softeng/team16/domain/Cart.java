@@ -4,15 +4,19 @@ import java.util.List;
 
 public class Cart {
 
-
+    private static Cart instance;
     private double totalPrice;
-
     private int numOfProducts;
-
     private List<OrderLine> productList;
 
+    public static Cart getInstance() {
+        if (instance == null) {
+            instance = new Cart();
+        }
+        return instance;
+    }
 
-    public Cart() {
+    private Cart() {
         this.totalPrice = 0.0;
         this.numOfProducts = 0;
         this.productList = new ArrayList<>();
@@ -29,7 +33,7 @@ public class Cart {
         int quantity = orderLine.getQuantity();
 
         for (OrderLine line : productList) {
-            if (product.equals(line.getProduct())) {
+            if (product.getId() == line.getProduct().getId()) {
                 line.setQuantity(line.getQuantity() + quantity);
                 totalPrice += product.getPrice() * quantity;
                 numOfProducts += quantity;
