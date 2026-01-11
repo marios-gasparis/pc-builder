@@ -213,6 +213,48 @@ public class FirebaseRepository implements DataRepository{
     }
 
     @Override
+    public void addProductToCart(Product product) {
+        String uid = FirebaseAuth.getInstance().getUid();
+        if (uid == null) return;
+        DatabaseReference userCartRef = usersRef.child(uid).child("cart");
+        userCartRef.child(String.valueOf(product.getId())).setValue(product);
+    }
+
+    @Override
+    public void removeProductFromCart(Product product) {
+        String uid = FirebaseAuth.getInstance().getUid();
+        if (uid == null) return;
+        DatabaseReference userCartRef = usersRef.child(uid).child("cart");
+        userCartRef.child(String.valueOf(product.getId())).removeValue();
+    }
+
+    @Override
+    public void getCart(LoadCallback<List<Product>> callback) {
+        String uid = FirebaseAuth.getInstance().getUid();
+        if (uid == null) return;
+        DatabaseReference userCartRef = usersRef.child(uid).child("cart");
+        userCartRef.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                List<Product> products = new ArrayList<>();
+                for (DataSnapshot child : snapshot.getChildren()) {
+                    Product product = child.getValue(Product.class);
+                    if (product != null) {
+                        products.add(product);
+                    }
+                }
+                callback.onLoaded(products);
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                callback.onError(error);
+            }
+        });
+    }
+
+
+    @Override
     public void saveBuild(Build build) {
         String uid = FirebaseAuth.getInstance().getUid();
         if (uid == null) return;
@@ -228,7 +270,10 @@ public class FirebaseRepository implements DataRepository{
      */
     @Override
     public void getSavedBuilds(LoadCallback<List<Build>> callback) {
-        regref.child("saved_builds").addValueEventListener(new ValueEventListener() {
+        String uid = FirebaseAuth.getInstance().getUid();
+        if (uid == null) return;
+
+        usersRef.child(uid).child("saved_builds").addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 List<Build> builds = new ArrayList<>();

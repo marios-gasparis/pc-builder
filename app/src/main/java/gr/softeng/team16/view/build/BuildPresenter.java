@@ -3,14 +3,9 @@ package gr.softeng.team16.view.build;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
-
-import java.util.ArrayList;
 import java.util.Arrays;
 
-import gr.softeng.team16.data.FirebaseRepository;
+import gr.softeng.team16.data.DataRepository;
 import gr.softeng.team16.domain.*;
 import gr.softeng.team16.view.cart.cartView.CartPresenter;
 
@@ -18,8 +13,8 @@ public class BuildPresenter {
 
     private static BuildPresenter instance;
     private final MutableLiveData<Build> buildData = new MutableLiveData<>();
-    
     private BuildView view;
+    private DataRepository repo;
 
     private BuildPresenter() {
         createNewBuild();
@@ -36,78 +31,39 @@ public class BuildPresenter {
         this.view = view;
     }
 
+    public void setRepo(DataRepository repo) {
+        this.repo = repo;
+    }
+
+
     public void createNewBuild() {
         Build build = new Build("New Build");
         buildData.setValue(build);
     }
 
+    /**
+     * Requirement: Add FULL BUILD to cart only if isCompleted() is true.
+     */
     public boolean addToCart() {
         Build currentBuild = buildData.getValue();
         if (currentBuild != null && currentBuild.isCompleted()) {
              if (view != null) {
                  currentBuild.setName(view.getBuildName());
              }
-             Build buildToAddToCart = copyBuild(currentBuild);
-             CartPresenter.getInstance().addToCart(new OrderLine(1, buildToAddToCart));
+             CartPresenter.getInstance().addToCart(new OrderLine(new Build(currentBuild)));
              return true;
         }
         return false;
     }
 
-    public boolean addComponentToCart(Component component) {
-        Build currentBuild = buildData.getValue();
-        if (currentBuild == null) return false;
-
-        Build temp = copyBuild(currentBuild);
-        
-        if (component instanceof Tower) {
-            temp.removeTower();
-        } else if (component instanceof Motherboard) {
-            temp.removeMotherboard();
-        } else if (component instanceof PeripheralComponent) {
-            PeripheralComponent pc = (PeripheralComponent) component;
-            temp.removePeripheralComponent(pc);
-        }
-
-        boolean compatible;
-        if (component instanceof Tower) compatible = temp.addTower((Tower) component);
-        else if (component instanceof Motherboard) compatible = temp.addMotherboard((Motherboard) component);
-        else compatible = temp.addPeripheralComponent((PeripheralComponent) component);
-
-        if (compatible) {
-            Cart.getInstance().addToCart(new OrderLine(1, component));
-            return true;
-        }
-        return false;
-    }
-
-    private Build copyBuild(Build original) {
-        Build copy = new Build(original.getName());
-        copy.setPrice(original.getPrice());
-        copy.setDiscountedPrice(original.getDiscountedPrice());
-        
-        if (original.getTower() != null) copy.addTower(original.getTower());
-        if (original.getMotherboard() != null) copy.addMotherboard(original.getMotherboard());
-        for (String key : original.getPeripheralComponents().keySet()) {
-            for (PeripheralComponent pc : original.getPeripheralComponents().get(key)) {
-                copy.addPeripheralComponent(pc);
-            }
-        }
-        return copy;
-    }
-
     public boolean saveBuild() {
-        String uid = FirebaseAuth.getInstance().getUid();
-        if (uid == null) return false;
-
         Build currentBuild = buildData.getValue();
         if (currentBuild != null) {
             if (view != null) {
                 currentBuild.setName(view.getBuildName());
             }
             
-            DatabaseReference dbRef = FirebaseDatabase.getInstance().getReference("users").child(uid).child("saved_builds");
-            dbRef.push().setValue(currentBuild);
+            repo.saveBuild(currentBuild);
             return true;
         }
         return false;
@@ -125,7 +81,7 @@ public class BuildPresenter {
     public void onDiscountedPriceEntered(double newPrice) {
         Build build = buildData.getValue();
         if (build == null) return;
-        FirebaseRepository.getInstance().addOfferedBuild(build);
+        if (repo != null) repo.addOfferedBuild(build);
         build.setDiscountedPrice(newPrice);
         build.setName(view.getBuildName());
         buildData.setValue(build);
@@ -137,14 +93,10 @@ public class BuildPresenter {
     public boolean addComponentToBuild(Component component) {
         Build build = buildData.getValue();
         if (build == null) return false;
-        boolean added = false;
-        if (component instanceof Tower) {
-            added = build.addTower((Tower) component);
-        } else if (component instanceof Motherboard) {
-            added = build.addMotherboard((Motherboard) component);
-        } else {
-            added = build.addPeripheralComponent((PeripheralComponent) component);
-        }
+        boolean added;
+        if (component instanceof Tower) added = build.addTower((Tower) component);
+        else if (component instanceof Motherboard) added = build.addMotherboard((Motherboard) component);
+        else added = build.addPeripheralComponent((PeripheralComponent) component);
         buildData.setValue(build);
         return added;
     }
@@ -155,10 +107,6 @@ public class BuildPresenter {
 
     public void setBuild(Build build) {
         buildData.setValue(build);
-    }
-
-    public Cart getCart() {
-        return Cart.getInstance();
     }
 
     public void removeComponentFromBuild(Component component) {
@@ -235,7 +183,6 @@ public class BuildPresenter {
             }
         }
         return errors;
-
     }
 
     public boolean buildIsComplete() {
