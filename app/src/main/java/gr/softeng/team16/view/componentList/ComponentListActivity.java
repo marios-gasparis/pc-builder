@@ -71,7 +71,6 @@ public class ComponentListActivity extends AppCompatActivity implements Componen
 
             @Override
             public void onAddToCart(Component component) {
-                // Now correctly calling the presenter method
                 presenter.addComponentToCart(component);
             }
 

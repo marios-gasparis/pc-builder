@@ -1,6 +1,7 @@
 package gr.softeng.team16.view.cart.cartView;
 
 import gr.softeng.team16.domain.Cart;
+import gr.softeng.team16.domain.OrderLine;
 import gr.softeng.team16.domain.Product;
 
 public class CartPresenter {
@@ -23,7 +24,7 @@ public class CartPresenter {
         this.view = view;
     }
 
-    public boolean addToCart(Product product) {
+    public boolean addToCart(OrderLine product) {
 
 
         return true;

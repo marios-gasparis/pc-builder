@@ -5,6 +5,8 @@ import static org.junit.Assert.*;
 import org.junit.Before;
 import org.junit.Test;
 
+import gr.softeng.team16.util.LocalRepository;
+
 public class RegistrationPresenterTest {
     private RegistrationPresenter presenter;
     private RegistrationViewStub view;
@@ -12,7 +14,7 @@ public class RegistrationPresenterTest {
     @Before
     public void setUp() throws Exception {
         view = new RegistrationViewStub();
-        presenter = new RegistrationPresenter();
+        presenter = new RegistrationPresenter(new LocalRepository());
         presenter.setView(view);
     }
 

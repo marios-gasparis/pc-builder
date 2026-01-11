@@ -56,6 +56,12 @@ public interface DataRepository {
     void registerUser(String email, String password, Map<String, Object> userData, AuthCallback callback);
 
     /**
+     * Saves a build to the repository.
+     * @param build The build to save.
+     */
+    void saveBuild(Build build);
+
+    /**
      * Retrieves a list of saved builds from the repository.
      * @param callback A callback to handle the result.
      */

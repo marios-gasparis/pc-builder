@@ -100,6 +100,11 @@ public class LocalRepository implements DataRepository {
     }
 
     @Override
+    public void saveBuild(Build build) {
+        buildList.add(build);
+    }
+
+    @Override
     public void getSavedBuilds(LoadCallback<List<Build>> callback) {
         if (isSuccessful) {
             callback.onLoaded(buildList);

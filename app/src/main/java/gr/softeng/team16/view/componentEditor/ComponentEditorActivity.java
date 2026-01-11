@@ -1,5 +1,6 @@
 package gr.softeng.team16.view.componentEditor;
 
+import android.health.connect.datatypes.PowerRecord;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
@@ -13,6 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.List;
 import gr.softeng.team16.R;
+import gr.softeng.team16.data.FirebaseRepository;
 
 public class ComponentEditorActivity extends AppCompatActivity implements ComponentEditorView {
 
@@ -30,6 +32,7 @@ public class ComponentEditorActivity extends AppCompatActivity implements Compon
         viewModel = new ViewModelProvider(this).get(ComponentEditorViewModel.class);
         presenter = viewModel.getPresenter();
         presenter.setView(this);
+        presenter.setRepo(FirebaseRepository.getInstance());
 
         setupRecyclerView();
         loadFields();
