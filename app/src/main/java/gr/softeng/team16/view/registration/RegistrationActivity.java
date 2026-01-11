@@ -72,7 +72,7 @@ public class RegistrationActivity extends AppCompatActivity implements Registrat
         DatabaseReference db = FirebaseDatabase.getInstance().getReference();
         FirebaseAuth auth = FirebaseAuth.getInstance();
 
-        presenter.initFirebase(db,auth);
+
 
         setupListeners();
     }

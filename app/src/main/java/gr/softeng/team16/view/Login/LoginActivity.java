@@ -61,7 +61,6 @@ public class LoginActivity extends AppCompatActivity implements LoginView {
         DatabaseReference db = FirebaseDatabase.getInstance().getReference();
         FirebaseAuth auth = FirebaseAuth.getInstance();
 
-        presenter.initFirebase(db,auth);
 
         setupListeners();
     }
@@ -151,13 +150,10 @@ public class LoginActivity extends AppCompatActivity implements LoginView {
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 String text = s.toString().trim();
-                // If input is not empty, ask presenter to verify username existence.
-                if (!text.isEmpty()) {
-                    presenter.checkUsername(text);
-                } else {
+
                     usernameInput.getBackground().clearColorFilter();
                     usernameInput.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
-                }
+
 
             }
 

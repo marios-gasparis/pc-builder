@@ -16,6 +16,10 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
+import gr.softeng.team16.data.AuthCallback;
+import gr.softeng.team16.data.DataRepository;
+import gr.softeng.team16.data.LoadCallback;
+
 /**
  * Presenter class for the Login screen.
  * Handles user signup by checking username availability and authenticating via Firebase.
@@ -23,67 +27,24 @@ import com.google.firebase.database.ValueEventListener;
 public class LoginPresenter {
     private LoginView view;
 
-    private DatabaseReference database;
-    private FirebaseAuth auth;
+    private final DataRepository repo;
     private final String[] admins = {"admin@build.com"};
 
     /**
      * Default Constructor.
      */
-    public LoginPresenter(){
+    public LoginPresenter(DataRepository repo){
 
+        this.repo = repo;
     }
 
-    /**
-     * Initializes Firebase dependencies.
-     * @param db Points to where the data is stored.
-     * @param auth Instance of FirebaseAuth service.
-     */
-    public void initFirebase(DatabaseReference db, FirebaseAuth auth){
-        this.database = db;
-        this.auth = auth;
 
-    }
 
     public void setView(LoginView view){
         this.view = view;
     }
 
-    /**
-     * Searches the 'users' node for a duplicate username.
-     * Provides live feedback on login credentials for a smoother user experience.
-     * @param username username to verify
-     */
-    public void checkUsername(String username) {
-        DatabaseReference usersReference = FirebaseDatabase.getInstance().getReference("users");
 
-        usersReference.orderByChild("username").equalTo(username).addListenerForSingleValueEvent(new ValueEventListener() {
-            @Override
-            public void onDataChange(@NonNull DataSnapshot snapshot) {
-               try{
-                   if(!snapshot.exists()){
-
-                       throw new Exception("User not found");
-                   }
-
-                   // If the snapshot exists, the username is valid for login
-                   view.setUsernameValidity(true);
-
-               }catch (Exception e){
-                   // Update the UI to show that the user was not found
-                   view.setUsernameValidity(false);
-               }
-
-            }
-
-            @Override
-            public void onCancelled(@NonNull DatabaseError error) {
-                // Handle database errors during the live check
-                view.setUsernameValidity(false);
-
-            }
-        });
-    }
 
     /**
      * Initiates the login process.
@@ -91,37 +52,19 @@ public class LoginPresenter {
      * @param username Provided username.
      * @param password Provided password.
      */
-    public void onLoginClick(String username, String password){
-        DatabaseReference usersReference = FirebaseDatabase.getInstance().getReference("users");
+    public void onLoginClick(String username, String password) {
 
-        usersReference.orderByChild("username").equalTo(username).addListenerForSingleValueEvent(new ValueEventListener() {
+        repo.getEmailByUsername(username, new LoadCallback<String>() {
             @Override
-            public void onDataChange(@NonNull DataSnapshot snapshot) {
-                try{
-                    if(!snapshot.exists()){
-                        throw new Exception("User not Found");
-                    }
+            public void onLoaded(String emailFound) {
 
-                    String Emailfound = "";
-                    //Goes through the findings to get the email.
-                    for(DataSnapshot child: snapshot.getChildren()){
-                        Emailfound = child.child("email").getValue(String.class);
-                    }
-                    if(Emailfound != null && !Emailfound.isEmpty()){
-                        // Proceed to Firebase Auth with the retrieved email
-                        AuthenticateUser(Emailfound,password);
-                    }
-                }catch(Exception e){
-                    //Show an error on the screen if the username can't be found.
-                    view.setUsernameValidity(false);
-                }
+                authenticateUser(emailFound, password);
             }
 
             @Override
-            public void onCancelled(@NonNull DatabaseError error) {
-                //Tell the user exactly what went wrong if the database causes the login to fail.
-                view.showLoginSuccess("Connection Error: " + error.getMessage());
+            public void onError(DatabaseError error) {
 
+                view.setUsernameValidity(false);
             }
         });
     }
@@ -131,28 +74,31 @@ public class LoginPresenter {
      * @param email user's retrieved email.
      * @param password user's input password.
      */
-    public void AuthenticateUser(String email, String password){
-        auth.signInWithEmailAndPassword(email, password).addOnCompleteListener(new OnCompleteListener<AuthResult>() {
+    private void authenticateUser(String email, String password) {
+        repo.authenticateUser(email, password, new AuthCallback() {
             @Override
-            public void onComplete(@NonNull Task<AuthResult> task) {
-                if(task.isSuccessful()){
-                    // Notify view of successful login.
-                    view.setPasswordValidity(true);
-                    if (isAdmin(email)) {
-                        view.showLoginSuccess("Admin Login Success");
-                        view.confirmAdminLogin();
-                    }
-                    else {
-                        view.showLoginSuccess("Login Success");
-                        view.confirmLogin();
-                    }
-                }else{
-                    // Notify view of incorrect password
+            public void onSuccess(String authenticatedEmail) {
+                if (view == null) return;
+
+                view.setPasswordValidity(true);
+
+                if (isAdmin(authenticatedEmail)) {
+                    view.showLoginSuccess("Admin Login Success");
+                    view.confirmAdminLogin();
+                } else {
+                    view.showLoginSuccess("Login Success");
+                    view.confirmLogin();
+                }
+            }
+
+            @Override
+            public void onFailure(String message) {
+                if (view != null) {
+
                     view.setPasswordValidity(false);
                 }
             }
         });
-
     }
 
     /**

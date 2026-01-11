@@ -2,6 +2,8 @@ package gr.softeng.team16.view.Login;
 
 import androidx.lifecycle.ViewModel;
 
+import gr.softeng.team16.data.FirebaseRepository;
+
 /**
  * ViewModel class for the Login screen.
  * Keeps the LoginPresenter alive even when the screen rotates.
@@ -17,7 +19,7 @@ public class LoginViewModel extends ViewModel {
      */
     public LoginPresenter getPresenter(){
         if(presenter == null){
-            presenter = new LoginPresenter(); //Initialize a new presenter if it doesn't exist.
+            presenter = new LoginPresenter(FirebaseRepository.getInstance()); //Initialize a new presenter if it doesn't exist.
         }
         return presenter; // Return the existing presenter to maintain the state of the view.
     }

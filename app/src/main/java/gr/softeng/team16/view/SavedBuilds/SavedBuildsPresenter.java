@@ -10,6 +10,9 @@ import com.google.firebase.database.ValueEventListener;
 import java.util.ArrayList;
 import java.util.List;
 
+import gr.softeng.team16.data.AuthCallback;
+import gr.softeng.team16.data.DataRepository;
+import gr.softeng.team16.data.LoadCallback;
 import gr.softeng.team16.domain.Build;
 
 /**
@@ -18,14 +21,15 @@ import gr.softeng.team16.domain.Build;
  */
 public class SavedBuildsPresenter {
     private SavedBuildsView view;
-    private DatabaseReference dbRef;
+    private final DataRepository repository;
 
     /**
      * Constructor initializing the presenter with a Firebase DatabaseReference.
-     * @param dbRef Reference to the Firebase database location for saved builds.
+     * @param repository Reference to the Firebase database location for saved builds.
      */
-    public SavedBuildsPresenter(DatabaseReference dbRef) {
-        this.dbRef = dbRef;
+    public SavedBuildsPresenter(DataRepository repository) {
+        this.repository = repository;
+
 
     }
 
@@ -37,28 +41,23 @@ public class SavedBuildsPresenter {
      * Loads saved builds from Firebase and updates the view.
      */
     public void loadBuilds(){
-        if(dbRef == null) return;
-
-        dbRef.addValueEventListener(new ValueEventListener() {
+        repository.getSavedBuilds(new LoadCallback<List<Build>>() {
             @Override
-            public void onDataChange(@NonNull DataSnapshot snapshot) {
-                List<Build> builds = new ArrayList<>();// Initialize the list to hold builds
-                // Iterate through each child snapshot and convert it to a Build object
-                for (DataSnapshot child : snapshot.getChildren()) {
-                    Build build = child.getValue(Build.class);
-                    if (build != null) {
-                        build.setFirebaseKey(child.getKey());
-                        builds.add(build);
-                    }
+            public void onLoaded(List<Build> builds) {
+                if (view == null) return;
+
+                if (builds.isEmpty()) {
+                    view.showEmptyMessage();
+                } else {
+                    view.displaySavedBuilds(builds);
                 }
-                if(builds.isEmpty()) view.showEmptyMessage();
-                else view.displaySavedBuilds(builds);
             }
 
             @Override
-            public void onCancelled(@NonNull DatabaseError error) {
-                view.showError("Failed to load builds: " + error.getMessage());
-
+            public void onError(DatabaseError error) {
+                if (view != null) {
+                    view.showError("Failed to load builds: " + error.getMessage());
+                }
             }
         });
     }
@@ -67,15 +66,23 @@ public class SavedBuildsPresenter {
      * @param build The build to be deleted.
      */
     public void deleteBuild(Build build){
-        // Remove the build from Firebase
-        if(dbRef != null && build.getFirebaseKey() != null){
-            dbRef.child(build.getFirebaseKey()).removeValue().addOnSuccessListener(aVoid -> {
-            });
-        }
-        if(view!=null){
-            view.onBuildDeleted(build);
+        if (build.getFirebaseKey() == null) return;
 
-        }
+        repository.deleteBuild(build.getFirebaseKey(), new AuthCallback() {
+            @Override
+            public void onSuccess(String message) {
+                if (view != null) {
+                    view.onBuildDeleted(build);
+                }
+            }
+
+            @Override
+            public void onFailure(String message) {
+                if (view != null) {
+                    view.showError("Delete failed: " + message);
+                }
+            }
+        });
     }
 
 

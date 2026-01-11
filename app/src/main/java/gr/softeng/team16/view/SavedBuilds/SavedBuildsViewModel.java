@@ -9,6 +9,8 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
+import gr.softeng.team16.data.FirebaseRepository;
+
 /**
  * ViewModel for the Saved Builds screen.
  * Manages the data for saved builds using Firebase.
@@ -32,7 +34,7 @@ public class SavedBuildsViewModel extends AndroidViewModel {
         if (uid != null) {
             buildsRef = FirebaseDatabase.getInstance().getReference("users").child(uid).child("saved_builds");
         }
-        presenter = new SavedBuildsPresenter(buildsRef);
+        presenter = new SavedBuildsPresenter(FirebaseRepository.getInstance());
 
     }
     public DatabaseReference getBuildsRef() {

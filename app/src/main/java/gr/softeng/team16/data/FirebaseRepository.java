@@ -2,6 +2,7 @@ package gr.softeng.team16.data;
 
 import androidx.annotation.NonNull;
 
+import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -10,6 +11,7 @@ import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import gr.softeng.team16.domain.*;
 
@@ -19,10 +21,14 @@ public class FirebaseRepository implements DataRepository{
     private final DatabaseReference componentsRef;
     private final DatabaseReference offeredBuildsRef;
 
+    private final DatabaseReference regref;
+
+
 
     private FirebaseRepository() {
         componentsRef = FirebaseDatabase.getInstance().getReference("components");
         offeredBuildsRef = FirebaseDatabase.getInstance().getReference("offered_builds");
+        regref = FirebaseDatabase.getInstance().getReference("registrations");
     }
 
     public static synchronized FirebaseRepository getInstance() {
@@ -30,6 +36,217 @@ public class FirebaseRepository implements DataRepository{
             instance = new FirebaseRepository();
         }
         return instance;
+    }
+
+    /**
+     * Searches the 'users' node for a duplicate username.
+     * Provides live feedback on login credentials for a smoother user experience.
+     * @param username username to verify
+     */
+    public void getEmailByUsername(String username, final LoadCallback<String> callback) {
+        DatabaseReference usersRef = FirebaseDatabase.getInstance().getReference("users");
+        usersRef.orderByChild("username").equalTo(username)
+                .addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                        if (snapshot.exists()) {
+                            String email = "";
+                            for (DataSnapshot child : snapshot.getChildren()) {
+                                email = child.child("email").getValue(String.class);
+                            }
+                            callback.onLoaded(email);
+                        } else {
+                            callback.onError(null); // User not found
+                        }
+                    }
+
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {
+                        callback.onError(error);
+                    }
+                });
+    }
+
+    /**
+     * Searches for a user by username, retrieves their email, and attempts to sign them in.
+     * @param username The username provided by the user.
+     * @param password The password provided by the user.
+     * @param callback Callback to return success or failure.
+     */
+    public void loginUser(String username, String password, AuthCallback callback) {
+        DatabaseReference usersRef = FirebaseDatabase.getInstance().getReference("users");
+
+        // Step 1: Query database to find the email associated with the username
+        usersRef.orderByChild("username").equalTo(username).addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                if (!snapshot.exists()) {
+                    callback.onFailure("User not Found");
+                    return;
+                }
+
+                String emailFound = "";
+                for (DataSnapshot child : snapshot.getChildren()) {
+                    emailFound = child.child("email").getValue(String.class);
+                }
+
+                if (emailFound != null && !emailFound.isEmpty()) {
+                    // Step 2: Authenticate with Firebase Auth using the retrieved email
+                    final String finalEmail = emailFound;
+                    FirebaseAuth.getInstance().signInWithEmailAndPassword(finalEmail, password)
+                            .addOnCompleteListener(task -> {
+                                if (task.isSuccessful()) {
+                                    callback.onSuccess(finalEmail);
+                                } else {
+                                    callback.onFailure(task.getException() != null ?
+                                            task.getException().getMessage() : "Authentication failed");
+                                }
+                            });
+                } else {
+                    callback.onFailure("Email not found for this user");
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                callback.onFailure("Database Error: " + error.getMessage());
+            }
+        });
+    }
+
+    /**
+     * Authenticates a user with email and password using Firebase Auth.
+     * @param email The user's email.
+     * @param password The user's password.
+     * @param callback The callback to handle success or failure.
+     */
+    @Override
+    public void authenticateUser(String email, String password, AuthCallback callback) {
+        FirebaseAuth.getInstance().signInWithEmailAndPassword(email, password)
+                .addOnCompleteListener(task -> {
+                    if (task.isSuccessful()) {
+                        // Return the email on success to check for admin status in presenter
+                        callback.onSuccess(email);
+                    } else {
+                        // Return the error message on failure
+                        String errorMsg = task.getException() != null ?
+                                task.getException().getMessage() : "Authentication failed";
+                        callback.onFailure(errorMsg);
+                    }
+                });
+    }
+
+    /**
+     * Checks if a username is already taken in the 'users' node.
+     * @param username The username to check.
+     * @param callback Callback to return availability status.
+     */
+
+    @Override
+    public void checkUsernameAvailability(String username, LoadCallback<Boolean> callback) {
+        regref.child("users").orderByChild("username").equalTo(username)
+                .addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                        callback.onLoaded(!snapshot.exists());
+                    }
+
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {
+                        callback.onError(error);
+                    }
+                });
+    }
+
+    /**
+     * Checks if an email is already registered in the 'users' node.
+     * @param email The email to check.
+     * @param callback Callback to return availability status.
+     */
+    @Override
+    public void checkEmailAvailability(String email, LoadCallback<Boolean> callback) {
+        regref.child("users").orderByChild("email").equalTo(email)
+                .addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                        callback.onLoaded(!snapshot.exists());
+                    }
+
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {
+                        callback.onError(error);
+                    }
+                });
+    }
+
+    /**
+     * Registers a new user with email and password, and saves additional user data in the database.
+     * @param email The user's email.
+     * @param password The user's password.
+     * @param userData Additional user data to store in the database.
+     * @param callback Callback to handle success or failure.
+     */
+    @Override
+    public void registerUser(String email, String password, Map<String, Object> userData, AuthCallback callback) {
+
+        FirebaseAuth.getInstance().createUserWithEmailAndPassword(email, password)
+                .addOnCompleteListener(task -> {
+                    if (task.isSuccessful() && task.getResult().getUser() != null) {
+                        String userId = task.getResult().getUser().getUid();
+
+
+                        regref.child("users").child(userId).setValue(userData)
+                                .addOnCompleteListener(dbTask -> {
+                                    if (dbTask.isSuccessful()) {
+                                        callback.onSuccess(email);
+                                    } else {
+                                        callback.onFailure("Failed to save user data.");
+                                    }
+                                });
+                    } else {
+                        callback.onFailure(task.getException() != null ?
+                                task.getException().getMessage() : "Registration failed");
+                    }
+                });
+    }
+
+    /**
+     * Retrieves saved builds for the current user.
+     * @param callback Callback to return the list of saved builds or an error.
+     */
+    @Override
+    public void getSavedBuilds(LoadCallback<List<Build>> callback) {
+        regref.child("saved_builds").addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                List<Build> builds = new ArrayList<>();
+                for (DataSnapshot child : snapshot.getChildren()) {
+                    Build build = child.getValue(Build.class);
+                    if (build != null) {
+                        build.setFirebaseKey(child.getKey());
+                        builds.add(build);
+                    }
+                }
+                callback.onLoaded(builds);
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                callback.onError(error);
+            }
+        });
+    }
+
+    /**
+     * Deletes a saved build for the current user.
+     * @param buildKey The key of the build to delete.
+     * @param callback Callback to handle success or failure.
+     */
+    @Override
+    public void deleteBuild(String buildKey, AuthCallback callback) {
+        regref.child("saved_builds").child(buildKey).removeValue()
+                .addOnSuccessListener(aVoid -> callback.onSuccess("Deleted"))
+                .addOnFailureListener(e -> callback.onFailure(e.getMessage()));
     }
 
     public void getComponents(String type, Class<? extends Component> clazz, final LoadCallback<List<? extends Component>> callback) {
@@ -166,5 +383,7 @@ public class FirebaseRepository implements DataRepository{
 
         return build;
     }
+
+
 
 }

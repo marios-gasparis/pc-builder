@@ -2,7 +2,9 @@ package gr.softeng.team16.util;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
+import gr.softeng.team16.data.AuthCallback;
 import gr.softeng.team16.data.DataRepository;
 import gr.softeng.team16.data.LoadCallback;
 import gr.softeng.team16.domain.Build;
@@ -27,6 +29,11 @@ public class LocalRepository implements DataRepository {
     private List<Storage> storageList;
     private List<PSU> psuList;
     private List<Build> buildList;
+
+    private boolean isSuccessful = true;
+    private String emailtoReturn = "test@email.com";
+
+    private boolean usernameAvailable = true;
     
     public LocalRepository() {
         this.towerList = new ArrayList<>(BuildMother.generateTowerList());
@@ -39,6 +46,75 @@ public class LocalRepository implements DataRepository {
         this.psuList = new ArrayList<>(BuildMother.generatePSUList());
         
         this.buildList = new ArrayList<>(BuildMother.generateBuildList());
+    }
+
+    public void setSuccessful(boolean successful) { isSuccessful = successful; }
+    public void setEmailtoReturn(String email) { this.emailtoReturn = email; }
+    public void setUsernameAvailable(boolean available) { this.usernameAvailable = available; }
+
+    @Override
+    public void getEmailByUsername(String username, LoadCallback<String> callback) {
+        if (isSuccessful) {
+            callback.onLoaded(emailtoReturn);
+        } else {
+            callback.onError(null);
+        }
+
+    }
+
+    @Override
+    public void loginUser(String username, String password, AuthCallback callback) {
+        if (isSuccessful) {
+            callback.onSuccess(username);
+        } else {
+            callback.onFailure("Login failed");
+        }
+    }
+
+    @Override
+    public void authenticateUser(String email, String password, AuthCallback callback) {
+        if (isSuccessful) {
+            callback.onSuccess(email);
+        } else {
+            callback.onFailure("Authentication failed");
+        }
+    }
+
+    @Override
+    public void checkUsernameAvailability(String username, LoadCallback<Boolean> callback) {
+        callback.onLoaded(usernameAvailable);
+    }
+
+    @Override
+    public void checkEmailAvailability(String email, LoadCallback<Boolean> callback) {
+        callback.onLoaded(isSuccessful);
+    }
+
+    @Override
+    public void registerUser(String email, String password, Map<String, Object> userData, AuthCallback callback) {
+        if (isSuccessful) {
+            callback.onSuccess(email);
+        } else {
+            callback.onFailure("Registration failed");
+        }
+    }
+
+    @Override
+    public void getSavedBuilds(LoadCallback<List<Build>> callback) {
+        if (isSuccessful) {
+            callback.onLoaded(buildList);
+        } else {
+            callback.onError(null);
+        }
+    }
+
+    @Override
+    public void deleteBuild(String buildKey, AuthCallback callback) {
+        if (isSuccessful) {
+            callback.onSuccess("Deleted");
+        } else {
+            callback.onFailure("Delete failed");
+        }
     }
 
     @Override
