@@ -54,21 +54,21 @@ public interface DataRepository {
 
     /**
      * Adds a product to the cart.
-     * @param product The product to add.
+     * @param orderline The product to add.
      */
-    void addProductToCart(Product product);
+    void addProductToCart(OrderLine orderline);
 
     /**
      * Removes a product from the cart.
-     * @param product The product to remove.
+     * @param orderline The product to remove.
      */
-    void removeProductFromCart(Product product);
+    void removeProductFromCart(OrderLine orderline);
 
     /**
-     * Retrieves the cart from the repository.
+     * Retrieves the current user's cart.
      * @param callback A callback to handle the result.
      */
-    void getCart(LoadCallback<List<Product>> callback);
+    void getCart(LoadCallback<List<OrderLine>> callback);
 
 
     /**

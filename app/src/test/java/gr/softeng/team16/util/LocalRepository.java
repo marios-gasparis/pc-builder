@@ -14,6 +14,8 @@ import gr.softeng.team16.domain.Cooler;
 import gr.softeng.team16.domain.GPU;
 import gr.softeng.team16.domain.Memory;
 import gr.softeng.team16.domain.Motherboard;
+import gr.softeng.team16.domain.Order;
+import gr.softeng.team16.domain.OrderLine;
 import gr.softeng.team16.domain.PSU;
 import gr.softeng.team16.domain.Product;
 import gr.softeng.team16.domain.Storage;
@@ -101,17 +103,17 @@ public class LocalRepository implements DataRepository {
     }
 
     @Override
-    public void addProductToCart(Product product) {
+    public void addProductToCart(OrderLine orderline) {
 
     }
 
     @Override
-    public void removeProductFromCart(Product product) {
+    public void removeProductFromCart(OrderLine orderline) {
 
     }
 
     @Override
-    public void getCart(LoadCallback<List<Product>> callback) {
+    public void getCart(LoadCallback<List<OrderLine>> callback) {
 
     }
 

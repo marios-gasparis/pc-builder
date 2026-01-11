@@ -39,7 +39,7 @@ public class CartActivity extends AppCompatActivity {
             return insets;
         });
 
-        cart = BuildPresenter.getInstance().getCart();
+        //cart = BuildPresenter.getInstance().getCart();
 
         totalPriceText = findViewById(R.id.total_price_text);
         updateTotalPrice();

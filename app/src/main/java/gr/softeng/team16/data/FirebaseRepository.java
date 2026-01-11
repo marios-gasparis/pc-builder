@@ -213,37 +213,37 @@ public class FirebaseRepository implements DataRepository{
     }
 
     @Override
-    public void addProductToCart(Product product) {
+    public void addProductToCart(OrderLine orderline) {
         String uid = FirebaseAuth.getInstance().getUid();
         if (uid == null) return;
         DatabaseReference userCartRef = usersRef.child(uid).child("cart");
-        userCartRef.child(String.valueOf(product.getId())).setValue(product);
+        userCartRef.child(String.valueOf(orderline.getProduct().getId())).setValue(orderline);
     }
 
     @Override
-    public void removeProductFromCart(Product product) {
+    public void removeProductFromCart(OrderLine orderline) {
         String uid = FirebaseAuth.getInstance().getUid();
         if (uid == null) return;
         DatabaseReference userCartRef = usersRef.child(uid).child("cart");
-        userCartRef.child(String.valueOf(product.getId())).removeValue();
+        userCartRef.child(String.valueOf(orderline.getProduct().getId())).removeValue();
     }
 
     @Override
-    public void getCart(LoadCallback<List<Product>> callback) {
+    public void getCart(LoadCallback<List<OrderLine>> callback) {
         String uid = FirebaseAuth.getInstance().getUid();
         if (uid == null) return;
         DatabaseReference userCartRef = usersRef.child(uid).child("cart");
         userCartRef.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
-                List<Product> products = new ArrayList<>();
+                List<OrderLine> lines = new ArrayList<>();
                 for (DataSnapshot child : snapshot.getChildren()) {
-                    Product product = child.getValue(Product.class);
-                    if (product != null) {
-                        products.add(product);
+                    OrderLine line = child.getValue(OrderLine.class);
+                    if (line != null) {
+                        lines.add(line);
                     }
                 }
-                callback.onLoaded(products);
+                callback.onLoaded(lines);
             }
 
             @Override
