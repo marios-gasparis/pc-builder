@@ -13,7 +13,6 @@ public class BuildPresenter {
 
     private static BuildPresenter instance;
     private final MutableLiveData<Build> buildData = new MutableLiveData<>();
-    private static final Cart cart = new Cart();
     private BuildView view;
     private DataRepository repo;
 
@@ -108,10 +107,6 @@ public class BuildPresenter {
 
     public void setBuild(Build build) {
         buildData.setValue(build);
-    }
-
-    public Cart getCart() {
-        return cart;
     }
 
     public void removeComponentFromBuild(Component component) {

@@ -15,6 +15,7 @@ import gr.softeng.team16.domain.GPU;
 import gr.softeng.team16.domain.Memory;
 import gr.softeng.team16.domain.Motherboard;
 import gr.softeng.team16.domain.PSU;
+import gr.softeng.team16.domain.Product;
 import gr.softeng.team16.domain.Storage;
 import gr.softeng.team16.domain.Tower;
 
@@ -97,6 +98,21 @@ public class LocalRepository implements DataRepository {
         } else {
             callback.onFailure("Registration failed");
         }
+    }
+
+    @Override
+    public void addProductToCart(Product product) {
+
+    }
+
+    @Override
+    public void removeProductFromCart(Product product) {
+
+    }
+
+    @Override
+    public void getCart(LoadCallback<List<Product>> callback) {
+
     }
 
     @Override
