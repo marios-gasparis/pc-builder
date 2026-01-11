@@ -13,7 +13,7 @@ import java.util.List;
 
 import gr.softeng.team16.domain.*;
 
-public class FirebaseRepository {
+public class FirebaseRepository implements DataRepository{
 
     private static FirebaseRepository instance;
     private final DatabaseReference componentsRef;
