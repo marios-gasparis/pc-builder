@@ -58,12 +58,4 @@ public class LoginViewStub implements  LoginView{
         navigatedTomain = true;
 
     }
-
-    @Override
-    public void confirmLogin() {
-    }
-
-    @Override
-    public void confirmAdminLogin() {
-    }
 }
