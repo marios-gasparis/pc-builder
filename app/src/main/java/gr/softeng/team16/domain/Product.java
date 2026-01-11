@@ -17,6 +17,14 @@ public class Product {
 
     public Product() {}
 
+    //copy constructor
+    public Product(Product original) {
+        this.id = original.id;
+        this.name = original.name;
+        this.price = original.price;
+        this.img = original.img;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;

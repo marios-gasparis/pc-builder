@@ -20,6 +20,7 @@ public class FirebaseRepository implements DataRepository{
     private static FirebaseRepository instance;
     private final DatabaseReference componentsRef;
     private final DatabaseReference offeredBuildsRef;
+    private final DatabaseReference usersRef;
 
     private final DatabaseReference regref;
 
@@ -29,6 +30,7 @@ public class FirebaseRepository implements DataRepository{
         componentsRef = FirebaseDatabase.getInstance().getReference("components");
         offeredBuildsRef = FirebaseDatabase.getInstance().getReference("offered_builds");
         regref = FirebaseDatabase.getInstance().getReference("registrations");
+        usersRef = FirebaseDatabase.getInstance().getReference("users");
     }
 
     public static synchronized FirebaseRepository getInstance() {
@@ -210,6 +212,16 @@ public class FirebaseRepository implements DataRepository{
                 });
     }
 
+    @Override
+    public void saveBuild(Build build) {
+        String uid = FirebaseAuth.getInstance().getUid();
+        if (uid == null) return;
+
+        DatabaseReference userSavedRef = usersRef.child(uid).child("saved_builds");
+        userSavedRef.push().setValue(build);
+    }
+
+
     /**
      * Retrieves saved builds for the current user.
      * @param callback Callback to return the list of saved builds or an error.
@@ -249,6 +261,7 @@ public class FirebaseRepository implements DataRepository{
                 .addOnFailureListener(e -> callback.onFailure(e.getMessage()));
     }
 
+    @Override
     public void getComponents(String type, Class<? extends Component> clazz, final LoadCallback<List<? extends Component>> callback) {
         componentsRef.child(type.toLowerCase())
                 .addListenerForSingleValueEvent(new ValueEventListener() {
@@ -271,16 +284,19 @@ public class FirebaseRepository implements DataRepository{
                 });
     }
 
+    @Override
     public void editComponent(Component component) {
         componentsRef.child(component.getClass().getSimpleName().toLowerCase())
                 .child(String.valueOf(component.getId())).setValue(component);
     }
 
+    @Override
     public void deleteComponent(Component component) {
         componentsRef.child(component.getClass().getSimpleName().toLowerCase())
                 .child(String.valueOf(component.getId())).removeValue();
     }
 
+    @Override
     public void getOfferedBuilds(final LoadCallback<List<Build>> callback) {
         offeredBuildsRef.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
@@ -302,10 +318,12 @@ public class FirebaseRepository implements DataRepository{
         });
     }
 
+    @Override
     public void addOfferedBuild(Build build) {
         offeredBuildsRef.child(String.valueOf(build.getId())).setValue(build);
     }
 
+    @Override
     public void deleteOfferedBuild(Build build) {
         offeredBuildsRef.child(String.valueOf(build.getId())).removeValue();
     }

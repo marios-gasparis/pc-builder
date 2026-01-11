@@ -23,10 +23,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.bumptech.glide.Glide;
 import com.google.android.material.textfield.TextInputEditText;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
 
-import java.util.List;
 import java.util.Locale;
 
 import gr.softeng.team16.R;
@@ -61,6 +58,7 @@ public class BuildActivity extends AppCompatActivity implements BuildView {
         viewModel = new ViewModelProvider(this).get(BuildViewModel.class);
         presenter = viewModel.getPresenter();
         presenter.setView(this);
+        presenter.setRepo(FirebaseRepository.getInstance());
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());

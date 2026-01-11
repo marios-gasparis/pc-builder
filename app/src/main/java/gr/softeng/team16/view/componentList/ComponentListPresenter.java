@@ -53,6 +53,7 @@ public class ComponentListPresenter {
             if (added) {
                 view.showSuccess(component.getName() + " added to Cart!");
             } else {
+                // code never reach that point but anyway...
                 view.showError("Failed to add " + component.getName() + " to Cart.");
             }
         }

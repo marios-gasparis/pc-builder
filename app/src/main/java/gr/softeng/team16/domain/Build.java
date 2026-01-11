@@ -6,7 +6,6 @@ import androidx.annotation.NonNull;
 import com.google.firebase.database.Exclude;
 
 import java.io.Serializable;
-import java.lang.reflect.Array;
 import java.util.*;
 
 public class Build extends Product implements Serializable {
@@ -66,6 +65,22 @@ public class Build extends Product implements Serializable {
         this.providedPorts = new HashSet<>();
         this.requiredPorts = new HashSet<>();
         this.unmatchedPorts = new HashSet<>();
+    }
+
+    //copy constructor
+    public Build(Build original) {
+        super(original);
+        this.discountedPrice = original.discountedPrice;
+        this.wattDemand = original.wattDemand;
+        this.totalMemory = original.totalMemory;
+        this.totalStorage = original.totalStorage;
+        this.completed = original.completed;
+        this.tower = original.tower;
+        this.motherboard = original.motherboard;
+        this.peripheralComponents = original.peripheralComponents;
+        this.providedPorts = original.providedPorts;
+        this.requiredPorts = original.requiredPorts;
+        this.unmatchedPorts = original.unmatchedPorts;
     }
 
     /** Method to add a tower to the build
@@ -454,7 +469,6 @@ public class Build extends Product implements Serializable {
 
     @Exclude
     public CPU getCpu() {
-        Log.d("CPU", peripheralComponents.get("CPU").toString());
         if (peripheralComponents.get("CPU").isEmpty()) {
             return null;
         }
