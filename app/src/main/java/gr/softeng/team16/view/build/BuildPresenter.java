@@ -42,7 +42,6 @@ public class BuildPresenter {
 
     /**
      * Requirement: Add FULL BUILD to cart only if isCompleted() is true.
-     * Fix: We add a COPY of the build to the cart to prevent later modifications from affecting it.
      */
     public boolean addToCart() {
         Build currentBuild = buildData.getValue();
@@ -50,8 +49,6 @@ public class BuildPresenter {
              if (view != null) {
                  currentBuild.setName(view.getBuildName());
              }
-             // Create a deep copy so that renaming/changing parts in the builder 
-             // later doesn't affect the item already in the cart.
              Build buildToAddToCart = copyBuild(currentBuild);
              cart.addToCart(new OrderLine(1, buildToAddToCart));
              return true;
@@ -59,12 +56,29 @@ public class BuildPresenter {
         return false;
     }
 
+    /**
+     * Requirement: Add individual COMPONENT to cart ONLY if it is compatible with current build.
+     * Fix: We remove existing components of the same type from the temp build to allow checking compatibility
+     * even if the build slots are currently full.
+     */
     public boolean addComponentToCart(Component component) {
         Build currentBuild = buildData.getValue();
         if (currentBuild == null) return false;
 
         Build temp = copyBuild(currentBuild);
         
+        // 1. Identify and clear the slot we are testing to avoid "slot full" failures
+        if (component instanceof Tower) {
+            temp.removeTower();
+        } else if (component instanceof Motherboard) {
+            temp.removeMotherboard();
+        } else if (component instanceof PeripheralComponent) {
+            // For peripherals, we remove the existing one of the same category (CPU, GPU, etc.)
+            PeripheralComponent pc = (PeripheralComponent) component;
+            temp.removePeripheralComponent(pc);
+        }
+
+        // 2. Perform the compatibility check
         boolean compatible;
         if (component instanceof Tower) compatible = temp.addTower((Tower) component);
         else if (component instanceof Motherboard) compatible = temp.addMotherboard((Motherboard) component);
