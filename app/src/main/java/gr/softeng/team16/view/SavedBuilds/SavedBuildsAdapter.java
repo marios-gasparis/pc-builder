@@ -74,16 +74,12 @@ public class SavedBuildsAdapter extends RecyclerView.Adapter<SavedBuildsAdapter.
     public void onBindViewHolder(@NonNull BuildViewHolder holder, int position) {
         Build build = builds.get(position);
 
-        // Set build name
+        // Set build name - Uses build.getName() instead of tower name
         if (holder.name != null) {
-
-            if (build.getTower() != null && build.getTower().getName() != null) {
-                holder.name.setText(build.getTower().getName());
-            } else {
-                holder.name.setText(build.getName());
-            }
+            holder.name.setText(build.getName());
         }
-        // Load build image
+        
+        // Load build image - Using Tower image as visual representation
         if (holder.productImage != null) {
             if (build.getTower() != null && build.getTower().getImg() != null) {
                 Glide.with(holder.itemView.getContext())
@@ -150,10 +146,4 @@ public class SavedBuildsAdapter extends RecyclerView.Adapter<SavedBuildsAdapter.
             deleteButton = itemView.findViewById(R.id.btnSavedRemoved);
         }
     }
-
-
-
-
 }
-
-

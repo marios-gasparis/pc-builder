@@ -7,6 +7,8 @@ public class Product {
     private int id;
     private String name;
     private double price;
+    private String img;
+
     public Product(int id, String name, double price) {
         this.id = id;
         this.name = name;
@@ -36,6 +38,9 @@ public class Product {
     public double getPrice() {
         return price;
     }
+    public String getImg() {
+        return img;
+    }
 
     public void setName(String name) {
         this.name = name;
@@ -45,5 +50,8 @@ public class Product {
     }
     public void setPrice(double price) {
         this.price = price;
+    }
+    public void setImg(String img) {
+        this.img = img;
     }
 }

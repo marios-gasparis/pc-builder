@@ -13,9 +13,9 @@ import androidx.core.view.WindowInsetsCompat;
 
 import gr.softeng.team16.R;
 import gr.softeng.team16.domain.*;
+import gr.softeng.team16.data.FirebaseRepository;
 import gr.softeng.team16.view.build.BuildActivity;
 import gr.softeng.team16.view.componentList.ComponentListActivity;
-import gr.softeng.team16.view.offeredBuilds.OfferedBuildsActivity;
 
 public class AdminHomeActivity extends AppCompatActivity {
 
@@ -35,27 +35,6 @@ public class AdminHomeActivity extends AppCompatActivity {
 
         ImageButton btnBrowse = findViewById(R.id.btnAdminBrowse);
         btnBrowse.setOnClickListener(v -> startBrowseActivity());
-
-        ImageButton btnPCs = findViewById(R.id.btnAdminPCs);
-        btnPCs.setOnClickListener(v -> {
-            startOfferedBuildsActivity();
-        });
-
-        ImageButton btnOrders = findViewById(R.id.btnOrders);
-        btnOrders.setOnClickListener(v -> {
-            // TODO: Open orders activity
-        });
-
-        ImageButton btnLogout = findViewById(R.id.btn);
-        btnLogout.setOnClickListener(v -> {
-            finish();
-        });
-    }
-
-    private void startOfferedBuildsActivity() {
-        Intent intent = new Intent(this, OfferedBuildsActivity.class);
-        intent.putExtra("Admin", true);
-        startActivity(intent);
     }
 
     private void startBuildActivity() {

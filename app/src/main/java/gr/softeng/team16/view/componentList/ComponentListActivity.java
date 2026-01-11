@@ -40,9 +40,6 @@ public class ComponentListActivity extends AppCompatActivity implements Componen
     private String currentCategory;
     private Class<? extends Component> categoryClass;
 
-    // TODO: Implement search functionality
-
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -74,7 +71,8 @@ public class ComponentListActivity extends AppCompatActivity implements Componen
 
             @Override
             public void onAddToCart(Component component) {
-                // TODO: Implement add to cart logic
+                // Now correctly calling the presenter method
+                presenter.addComponentToCart(component);
             }
 
             @Override
@@ -83,6 +81,7 @@ public class ComponentListActivity extends AppCompatActivity implements Componen
                 Intent intent = new Intent(ComponentListActivity.this, ComponentEditorActivity.class);
                 startActivity(intent);
             }
+
         }, isAdmin);
 
         recyclerView.setAdapter(adapter);
@@ -95,7 +94,6 @@ public class ComponentListActivity extends AppCompatActivity implements Componen
 
                 @Override
                 public void onTextChanged(CharSequence s, int start, int before, int count) {
-
                     adapter.filter(s.toString());
                 }
 
@@ -110,7 +108,6 @@ public class ComponentListActivity extends AppCompatActivity implements Componen
         if (btnNewComponent != null) {
             btnNewComponent.setVisibility(isAdmin ? View.VISIBLE : View.GONE);
             btnNewComponent.setOnClickListener(v -> {
-                // TODO: Implement new component logic
                 Toast.makeText(this, "Not yet implemented :(", Toast.LENGTH_SHORT).show();
             });
         }
@@ -118,9 +115,6 @@ public class ComponentListActivity extends AppCompatActivity implements Componen
         presenter.loadComponents("Tower");
     }
 
-    /**
-     * Method to set up the category buttons
-     */
     private void setUpCategoryButtons() {
         findViewById(R.id.category_tower).setOnClickListener(v -> presenter.loadComponents("Tower"));
         findViewById(R.id.category_motherboard).setOnClickListener(v -> presenter.loadComponents("Motherboard"));

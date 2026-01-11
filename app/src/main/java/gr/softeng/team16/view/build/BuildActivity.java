@@ -23,10 +23,14 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.bumptech.glide.Glide;
 import com.google.android.material.textfield.TextInputEditText;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
 
+import java.util.List;
 import java.util.Locale;
 
 import gr.softeng.team16.R;
+import gr.softeng.team16.data.FirebaseRepository;
 import gr.softeng.team16.domain.*;
 import gr.softeng.team16.view.componentList.ComponentListActivity;
 
@@ -58,19 +62,11 @@ public class BuildActivity extends AppCompatActivity implements BuildView {
         presenter = viewModel.getPresenter();
         presenter.setView(this);
 
-
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-
-        TextInputEditText buildName = findViewById(R.id.build_name);
-        if (presenter.getBuild().getValue() != null) buildName.setText(presenter.getBuild().getValue().getName());
-
-        Button btnRename = findViewById(R.id.btnRename);
-        btnRename.setOnClickListener(v -> presenter.renameBuild(((TextInputEditText) findViewById(R.id.build_name)).getText().toString()));
-
 
         ImageButton btnAdd = findViewById(R.id.btnAddComponent);
         btnAdd.setOnClickListener(v -> addComponent());
@@ -94,6 +90,19 @@ public class BuildActivity extends AppCompatActivity implements BuildView {
         Button btnNew = findViewById(R.id.btnNewBuild);
         btnNew.setOnClickListener(v -> createNewBuild());
 
+        // Initialize and setup the Rename button
+        Button btnRename = findViewById(R.id.btnRename);
+        if (btnRename != null) {
+            btnRename.setOnClickListener(v -> {
+                String newName = getBuildName();
+                if (!newName.isEmpty()) {
+                    renameBuild(newName);
+                } else {
+                    Toast.makeText(this, "Please enter a name first", Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
+
         listTower = findViewById(R.id.tower_components_list);
         listMotherboard = findViewById(R.id.motherboard_components_list);
         listCPU = findViewById(R.id.cpu_components_list);
@@ -112,64 +121,8 @@ public class BuildActivity extends AppCompatActivity implements BuildView {
 
     @Override
     public String getBuildName() {
-        TextInputEditText buildName = findViewById(R.id.build_name);
-        return buildName.getText().toString();
-    }
-
-    @Override
-    public void setBuildName(String name) {
-        TextInputEditText buildName = findViewById(R.id.build_name);
-        buildName.setText(name);
-    }
-
-    @Override
-    public void removeComponent(Component component) {
-        presenter.removeComponentFromBuild(component);
-    }
-
-    @Override
-    public void exitBuild() {
-        presenter.exitBuild();
-        setResult(RESULT_OK);
-        finish();
-    }
-
-    @Override
-    public void addToCart() {
-        if (presenter.addToCart()) {
-            Toast.makeText(this, "Build added to cart", Toast.LENGTH_SHORT).show();
-        }
-        else {
-            Toast.makeText(this, "Build is not complete", Toast.LENGTH_SHORT).show();
-        }
-    }
-
-    private void uploadBuild() {
-        presenter.uploadBuild();
-    }
-
-
-
-    @Override
-    public void saveBuild() {
-        if (presenter.saveBuild()) {
-            Toast.makeText(this, "Build saved", Toast.LENGTH_SHORT).show();
-        }
-        else {
-            Toast.makeText(this, "Build is not complete", Toast.LENGTH_SHORT).show();
-        }
-    }
-
-
-    @Override
-    public void addComponent() {
-        Intent intent = new Intent(this, ComponentListActivity.class);
-        startActivity(intent);
-    }
-
-    @Override
-    public void createNewBuild() {
-        presenter.createNewBuild();
+        TextInputEditText buildNameField = findViewById(R.id.build_name);
+        return buildNameField.getText() != null ? buildNameField.getText().toString().trim() : "";
     }
 
     @Override
@@ -194,11 +147,77 @@ public class BuildActivity extends AppCompatActivity implements BuildView {
                 })
                 .setNegativeButton("Keep Original", (dialog, which) -> presenter.onDiscountedPriceEntered(originalPrice))
                 .show();
+
+    }
+
+    @Override
+    public void removeComponent(Component component) {
+        presenter.removeComponentFromBuild(component);
+    }
+
+    @Override
+    public void exitBuild() {
+        presenter.exitBuild();
+        setResult(RESULT_OK);
+        finish();
+    }
+
+    @Override
+    public void addToCart() {
+        if (presenter.addToCart()) {
+            Toast.makeText(this, "Build added to cart", Toast.LENGTH_SHORT).show();
+        }
+        else {
+            Toast.makeText(this, "Build is not complete", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    @Override
+    public void uploadBuild() {
+        presenter.uploadBuild();
+    }
+
+    @Override
+    public void renameBuild(String name) {
+        presenter.renameBuild(name);
+    }
+
+    @Override
+    public void saveBuild() {
+        if (presenter.saveBuild()) {
+            Toast.makeText(this, "Build saved", Toast.LENGTH_SHORT).show();
+        }
+        else {
+            Toast.makeText(this, "Build is not complete", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+
+    @Override
+    public void addComponent() {
+        Intent intent = new Intent(this, ComponentListActivity.class);
+        startActivity(intent);
+    }
+
+    @Override
+    public void createNewBuild() {
+        presenter.createNewBuild();
+    }
+
+    @Override
+    public void setBuildName(String name) {
+        TextInputEditText buildNameField = findViewById(R.id.build_name);
+        buildNameField.setText(name);
     }
 
     @Override
     public void showBuild(Build build) {
         if (build == null) return;
+
+        TextInputEditText buildName = findViewById(R.id.build_name);
+        if (build.getName() != null && !build.getName().equals(buildName.getText().toString())){
+            buildName.setText(build.getName());
+        }
 
         TextView buildSpecs = findViewById(R.id.buildSpecs);
         buildSpecs.setText(build.toString());

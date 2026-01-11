@@ -7,46 +7,52 @@ public class PaymentService {
     private Order order;
     private double amount;
     private Card card;
-    public PaymentService(Order order){
+
+    public PaymentService(Order order) {
         this.order = order;
         this.amount = order.getTotalPrice();
         this.card = null;
     }
-    public boolean processPayment(Card card){
-        this.card = card;
-        boolean payed = false;
-        if (card == null) {
-            payed=false;
+
+    /**
+     * Checks if a card expiration date (MM/YY) is in the past.
+     * @param expiryDate The date string in MM/YY format.
+     * @return True if the card is expired or format is invalid, false otherwise.
+     */
+    public static boolean isCardExpired(String expiryDate) {
+        if (expiryDate == null || !expiryDate.matches("^(0[1-9]|1[0-2])/(\\d{2})$")) {
+            return true;
         }
-        else { //card not null
-            String expiryDate = card.getDate(); // we get the expire date of the card
+
+        try {
             String[] parts = expiryDate.split("/");
-
             int expMonth = Integer.parseInt(parts[0]);
-            int expYear = Integer.parseInt(parts[1]);
-            expYear += 2000;
+            int expYear = Integer.parseInt(parts[1]) + 2000;
 
-            LocalDate now = LocalDate.now(); //We get the current date
+            LocalDate now = LocalDate.now();
             int currentMonth = now.getMonthValue();
             int currentYear = now.getYear();
 
-            if (expYear < currentYear || (expYear == currentYear && expMonth < currentMonth)) {
-                payed = false;
-            }
-            else { //card exists and is valid
-                boolean fails = Math.random() < 0.05; //5% chance the payment fails
-                if (fails) {
-                    payed = false;
-                } else {
-                    payed = true;
-                }
-            }
+            return expYear < currentYear || (expYear == currentYear && expMonth < currentMonth);
+        } catch (Exception e) {
+            return true;
         }
-        return payed;
     }
+
+    public boolean processPayment(Card card) {
+        this.card = card;
+        if (card == null || isCardExpired(card.getDate())) {
+            return false;
+        }
+
+        // 5% chance the payment fails
+        return Math.random() >= 0.05;
+    }
+
     public Card getCard() {
         return card;
     }
+
     public void setCard(Card card) {
         this.card = card;
     }
@@ -62,6 +68,7 @@ public class PaymentService {
     public Order getOrder() {
         return order;
     }
+
     public void setOrder(Order order) {
         this.order = order;
     }
