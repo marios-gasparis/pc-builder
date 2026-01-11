@@ -48,7 +48,7 @@ public class ComponentAdapter extends RecyclerView.Adapter<ComponentAdapter.VH> 
         Component component = components.get(position);
         holder.name.setText(component.getName());
         holder.description.setText(component.toString());
-        String priceStr = String.valueOf(component.getPrice()) + "$";
+        String priceStr = String.valueOf(component.getPrice()) + "€";
         holder.price.setText(priceStr);
         holder.idView.setText(String.valueOf(component.getId()));
         

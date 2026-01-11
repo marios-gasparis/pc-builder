@@ -71,4 +71,15 @@ public interface BuildView {
      * Method to save the build
      */
     void saveBuild();
+
+    /**
+     * Method to upload the build
+     */
+    void uploadBuild();
+
+    /**
+     * Method to rename the build
+     */
+
+    void renameBuild(String name);
 }

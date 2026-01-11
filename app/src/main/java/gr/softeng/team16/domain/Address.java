@@ -1,26 +1,40 @@
 package gr.softeng.team16.domain;
 
+import java.io.Serializable;
 
-public class Address {
-
+public class Address implements Serializable {
 
     private String zipcode;
-
     private String street;
-
     private int number;
-
     private String city;
 
-
-
     public Address(String city, String street, int number, String zipcode){
-
         this.city = city;
         this.street = street;
         this.number = number;
         this.zipcode = zipcode;
+    }
 
+    /**
+     * Checks if city name contains only letters and spaces.
+     */
+    public static boolean checkCity_validity(String city) {
+        return city != null && city.matches("^[a-zA-Z\\s]+$");
+    }
+
+    /**
+     * Checks if zip code is exactly 5 digits.
+     */
+    public static boolean checkZipcode_validity(String zipcode) {
+        return zipcode != null && zipcode.matches("^\\d{5}$");
+    }
+
+    /**
+     * Checks if address matches: [Street Name] [Space] [1-3 Digits]
+     */
+    public static boolean checkAddress_validity(String fullAddress) {
+        return fullAddress != null && fullAddress.matches("^[a-zA-Z\\s]+\\s\\d{1,3}$");
     }
 
     public String getZipcode() {

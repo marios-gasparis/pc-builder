@@ -212,6 +212,7 @@ public class LoginActivity extends AppCompatActivity implements LoginView {
                 presenter.onLoginClick(user, password);
             }
         });
+
         btncancel.setOnClickListener(v -> {
             presenter.onCancelClick();
         });

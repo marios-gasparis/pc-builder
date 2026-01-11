@@ -1,7 +1,9 @@
 package gr.softeng.team16.view.componentList;
 
 import java.util.HashMap;
+import java.util.Map;
 
+import gr.softeng.team16.data.FirebaseRepository;
 import gr.softeng.team16.domain.*;
 import gr.softeng.team16.view.build.BuildPresenter;
 import gr.softeng.team16.view.componentEditor.ComponentEditorPresenter;
@@ -44,6 +46,18 @@ public class ComponentListPresenter {
         if (view != null && !componentAdded) {
             view.showError(component.getName() + " cannot be added to your Build!");
         }
+
+    }
+
+    public void addComponentToCart(Component component) {
+        boolean added = buildPresenter.addComponentToCart(component);
+        if (view != null) {
+            if (added) {
+                view.showSuccess(component.getName() + " added to Cart!");
+            } else {
+                view.showError("Failed to add " + component.getName() + " to Cart.");
+            }
+        }
     }
 
     public void completeComponentSelection() {
@@ -56,4 +70,5 @@ public class ComponentListPresenter {
         ComponentEditorPresenter editPresenter = ComponentEditorPresenter.getInstance();
         editPresenter.setComponent(component);
     }
+
 }

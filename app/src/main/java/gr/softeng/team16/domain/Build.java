@@ -554,6 +554,14 @@ public class Build extends Product implements Serializable {
         return super.getId();
     }
 
+    @Override
+    public String getImg() {
+        if (tower != null) {
+            return tower.getImg();
+        }
+        return super.getImg();
+    }
+
     public double getDiscountedPrice() {
         return discountedPrice;
     }
@@ -607,10 +615,27 @@ public class Build extends Product implements Serializable {
         this.firebaseKey = firebaseKey;
     }
 
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Build)) return false;
+        Build other = (Build) o;
+
+        return Objects.equals(getName(), other.getName()) &&
+                Objects.equals(tower, other.tower) &&
+                Objects.equals(motherboard, other.motherboard) &&
+                Objects.equals(peripheralComponents, other.peripheralComponents);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getName(), tower, motherboard, peripheralComponents);
+    }
+
     @NonNull
     @Override
     public String toString() {
-        String s = "Original Price: " + String.format(Locale.US, "%.2f", getPrice()) + "$\n";
+        String s = "Original Price: " + String.format(Locale.US, "%.2f", getPrice()) + "€\n";
         s += "Memory: " + totalMemory + "GB — Storage: " + totalStorage + "TB\n";
         s += "Energy Consumption: " + wattDemand + "Watt";
 

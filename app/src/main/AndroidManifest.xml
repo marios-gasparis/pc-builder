@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="gr.softeng.team16">
+    package="gr.softeng.team16" >
 
     <uses-permission android:name="android.permission.INTERNET" />
 
@@ -12,16 +12,7 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Team16">
-        <activity
-            android:name=".view.offeredBuilds.OfferedBuildsActivity"
-            android:exported="false" />
-        <activity
-            android:name=".view.SavedBuilds.SavedBuildsActivity"
-            android:exported="false" />
-        <activity
-            android:name=".view.componentEditor.ComponentEditorActivity"
-            android:exported="false" />
+        android:theme="@style/Theme.Team16" >
         <activity
             android:name=".view.adminHome.AdminHomeActivity"
             android:exported="false" />
@@ -36,13 +27,31 @@
             android:exported="false" />
         <activity
             android:name=".view.build.BuildActivity"
-            android:exported="true" />
+            android:exported="false" />
         <activity
             android:name=".view.componentList.ComponentListActivity"
             android:exported="false" />
         <activity
+            android:name=".view.componentEditor.ComponentEditorActivity"
+            android:exported="false" />
+        <activity
+            android:name=".view.offeredBuilds.OfferedBuildsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".view.SavedBuilds.SavedBuildsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".view.cart.cartView.cartViewActivity"
+            android:exported="false" />
+        <activity
+            android:name=".view.cart.payByCard.paymentByCardActivity"
+            android:exported="true" />
+        <activity
+            android:name=".view.cart.personalDetails.fillPersonalDetailsActivity"
+            android:exported="true" />
+        <activity
             android:name=".MainActivity"
-            android:exported="true">
+            android:exported="true" >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
