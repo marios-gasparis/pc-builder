@@ -13,7 +13,7 @@ import java.util.List;
 
 import gr.softeng.team16.domain.*;
 
-public class FirebaseRepository {
+public class FirebaseRepository implements DataRepository {
 
     private static FirebaseRepository instance;
     private final DatabaseReference componentsRef;
@@ -32,6 +32,7 @@ public class FirebaseRepository {
         return instance;
     }
 
+    @Override
     public void getComponents(String type, Class<? extends Component> clazz, final LoadCallback<List<? extends Component>> callback) {
         componentsRef.child(type.toLowerCase())
                 .addListenerForSingleValueEvent(new ValueEventListener() {
@@ -54,16 +55,19 @@ public class FirebaseRepository {
                 });
     }
 
+    @Override
     public void editComponent(Component component) {
         componentsRef.child(component.getClass().getSimpleName().toLowerCase())
                 .child(String.valueOf(component.getId())).setValue(component);
     }
 
+    @Override
     public void deleteComponent(Component component) {
         componentsRef.child(component.getClass().getSimpleName().toLowerCase())
                 .child(String.valueOf(component.getId())).removeValue();
     }
 
+    @Override
     public void getOfferedBuilds(final LoadCallback<List<Build>> callback) {
         offeredBuildsRef.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
@@ -85,10 +89,12 @@ public class FirebaseRepository {
         });
     }
 
+    @Override
     public void addOfferedBuild(Build build) {
         offeredBuildsRef.child(String.valueOf(build.getId())).setValue(build);
     }
 
+    @Override
     public void deleteOfferedBuild(Build build) {
         offeredBuildsRef.child(String.valueOf(build.getId())).removeValue();
     }
@@ -99,7 +105,7 @@ public class FirebaseRepository {
      * @param snapshot The DataSnapshot to map
      * @return The mapped Build object
      */
-    public Build mapSnapshotToBuild(DataSnapshot snapshot) {
+    private Build mapSnapshotToBuild(DataSnapshot snapshot) {
         if (!snapshot.exists()) return null;
 
         // 1. Initialize the basic Build object
