@@ -1,5 +1,6 @@
 package gr.softeng.team16.view.cart.personalDetails;
 
+import android.app.Activity;
 import android.content.Intent;
 import android.graphics.PorterDuff;
 import android.os.Bundle;
@@ -10,6 +11,8 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -21,6 +24,7 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
 import gr.softeng.team16.R;
+import gr.softeng.team16.domain.Address;
 import gr.softeng.team16.view.cart.payByCard.paymentByCardActivity;
 import gr.softeng.team16.view.home.HomeActivity;
 
@@ -204,8 +208,21 @@ public class fillPersonalDetailsActivity extends AppCompatActivity implements fi
 
     @Override
     public void navigateToPayment() {
+        String name = nameInput.getText().toString().trim();
+        String surname = surnameInput.getText().toString().trim();
+        String fullAddress = addressInput.getText().toString().trim();
+        String city = cityInput.getText().toString().trim();
+        String zipCode = zipCodeInput.getText().toString().trim();
+        String email = emailInput.getText().toString().trim();
+
+        Address billingAddress = new Address(city, fullAddress.split(" ")[0], Integer.parseInt(fullAddress.split(" ")[1]), zipCode);
+
         Intent intent = new Intent(this, paymentByCardActivity.class);
         startActivity(intent);
+
+        Intent returnIntent = new Intent();
+        returnIntent.putExtra("address", billingAddress);
+        setResult(Activity.RESULT_OK, returnIntent);
         finish();
     }
 
