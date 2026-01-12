@@ -14,6 +14,9 @@ import gr.softeng.team16.data.AuthCallback;
 import gr.softeng.team16.data.DataRepository;
 import gr.softeng.team16.data.LoadCallback;
 import gr.softeng.team16.domain.Build;
+import gr.softeng.team16.domain.OrderLine;
+import gr.softeng.team16.domain.Product;
+import gr.softeng.team16.view.cart.cartView.CartPresenter;
 
 /**
  * Presenter for the Saved Builds view.
@@ -88,4 +91,8 @@ public class SavedBuildsPresenter {
     }
 
 
+    public void addToCart(Build build) {
+        CartPresenter.getInstance().addToCart(new OrderLine(new Product(build)));
+        view.showError("Product added to cart");
+    }
 }

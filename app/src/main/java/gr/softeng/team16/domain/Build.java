@@ -444,6 +444,10 @@ public class Build extends Product implements Serializable {
         this.setPrice(totalPrice);
     }
 
+    public double getFinalPrice() {
+        return getPrice();
+    }
+
 
     public Motherboard getMotherboard() {
         return motherboard;

@@ -21,6 +21,7 @@ public class Admin_Build extends Build {
         this.originalPrice = getPrice();
     }
 
+    @Override
     public double getFinalPrice() {
         if (onDiscount){
             return discountPrice;

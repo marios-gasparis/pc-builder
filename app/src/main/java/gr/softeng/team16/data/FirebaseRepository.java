@@ -407,9 +407,15 @@ public class FirebaseRepository implements DataRepository{
         // 2. Map basic fields
         build.setId(snapshot.child("id").getValue(Integer.class));
         build.setPrice(snapshot.child("price").getValue(Double.class));
-        build.setDiscountPrice(snapshot.child("discountedPrice").getValue(Double.class));
+        build.setDiscountPrice(snapshot.child("discountPrice").getValue(Double.class));
+        if (snapshot.child("onDiscount").getValue(Boolean.class)) {
+            build.setOnDiscount();
+        }
+        else {
+            build.setOffDiscount();
+        }
         build.setCompleted(snapshot.child("completed").getValue(Boolean.class));
-        build.setFirebaseKey(snapshot.getKey()); // Important if you need to update/delete later
+        build.setFirebaseKey(snapshot.getKey());
 
         // 3. Map complex single objects
         if (snapshot.hasChild("tower")) {

@@ -29,6 +29,7 @@ public class SavedBuildsAdapter extends RecyclerView.Adapter<SavedBuildsAdapter.
      */
     public interface OnBuildDeleteListener{
         void onBuildDelete(Build build);
+        void onBuildAddToCart(Build build);
     }
 
     private List<Build> builds = new ArrayList<>();
@@ -113,6 +114,13 @@ public class SavedBuildsAdapter extends RecyclerView.Adapter<SavedBuildsAdapter.
                     deleteListener.onBuildDelete(build);
                 }
 
+            });
+        }
+        if(holder.cartButton!=null) {
+            holder.cartButton.setOnClickListener(v -> {
+                if (deleteListener != null) {
+                    deleteListener.onBuildAddToCart(build);
+                }
             });
         }
     }

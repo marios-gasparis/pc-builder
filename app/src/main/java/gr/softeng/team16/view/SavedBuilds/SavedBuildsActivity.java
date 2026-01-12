@@ -51,6 +51,11 @@ public class SavedBuildsActivity extends AppCompatActivity implements SavedBuild
             public void onBuildDelete(Build build) {
                 presenter.deleteBuild(build);
             }
+
+            @Override
+            public void onBuildAddToCart(Build build) {
+                presenter.addToCart(build);
+            }
         });
         recyclerView.setAdapter(adapter);
 

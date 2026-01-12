@@ -47,6 +47,7 @@ public class OfferedBuildsPresenter {
     }
 
     public void addToCart(Build build) {
+        build.setPrice(build.getFinalPrice());
         CartPresenter.getInstance().addToCart(new OrderLine(build));
         view.showSuccess(build.getName() + " added to cart");
     }

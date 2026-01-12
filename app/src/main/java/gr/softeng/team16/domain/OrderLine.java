@@ -1,8 +1,9 @@
 package gr.softeng.team16.domain;
 
+import java.io.Serializable;
 import java.util.Objects;
 
-public class OrderLine {
+public class OrderLine implements Serializable {
 
     private int quantity;
     private Product product;

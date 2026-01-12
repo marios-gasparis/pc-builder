@@ -194,6 +194,7 @@ public class BuildActivity extends AppCompatActivity implements BuildView {
     @Override
     public void addComponent() {
         Intent intent = new Intent(this, ComponentListActivity.class);
+        intent.putExtra("isAdmin", isAdmin);
         startActivity(intent);
     }
 

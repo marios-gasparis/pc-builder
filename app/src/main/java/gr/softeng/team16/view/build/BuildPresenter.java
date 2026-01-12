@@ -83,6 +83,7 @@ public class BuildPresenter {
         if (build == null) return;
         Admin_Build adminBuild = new Admin_Build(build);
         adminBuild.setDiscountPrice(newPrice);
+        if (newPrice < adminBuild.getPrice()) adminBuild.setOnDiscount();
         adminBuild.setName(view.getBuildName());
         buildData.setValue(adminBuild);
         if (repo != null) repo.addOfferedBuild(adminBuild);
