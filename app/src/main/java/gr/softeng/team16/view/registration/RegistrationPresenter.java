@@ -1,13 +1,7 @@
 package gr.softeng.team16.view.registration;
 
-import android.util.Log;
-
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.ValueEventListener;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -65,7 +59,10 @@ public class RegistrationPresenter {
 
             @Override
             public void onError(DatabaseError error) {
-                if (view != null) view.showErrorMessage("Database Error: " + error.getMessage());
+                if (view != null) {
+                    String errorMessage = (error != null) ? error.getMessage() : "Database Error";
+                    view.showErrorMessage("Database Error: " + errorMessage);
+                }
             }
         });
 
@@ -79,12 +76,20 @@ public class RegistrationPresenter {
         repo.checkUsernameAvailability(username, new LoadCallback<Boolean>() {
             @Override
             public void onLoaded(Boolean isAvailable) {
-                if (view != null) view.setUsernameValid(isAvailable);
+                if (view != null){
+                    view.setUsernameValid(isAvailable);
+
+                }
+
             }
 
             @Override
             public void onError(DatabaseError error) {
-                if (view != null) view.showErrorMessage("Error checking username");
+                if (view != null) {
+                    view.setUsernameValid(false);
+
+                }
+
             }
         });
     }
@@ -98,12 +103,16 @@ public class RegistrationPresenter {
         repo.checkEmailAvailability(email, new LoadCallback<Boolean>() {
             @Override
             public void onLoaded(Boolean isAvailable) {
-                if (view != null) view.setEmailValid(isAvailable);
+                 if (view != null) {
+
+                    view.setEmailValid(isAvailable);
+                }
+
             }
 
             @Override
             public void onError(DatabaseError error) {
-                if (view != null) view.showErrorMessage("Error checking email");
+                if (view != null) view.setEmailValid(false);
             }
         });
     }

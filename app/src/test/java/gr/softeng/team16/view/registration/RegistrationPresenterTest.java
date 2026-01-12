@@ -5,16 +5,20 @@ import static org.junit.Assert.*;
 import org.junit.Before;
 import org.junit.Test;
 
+import gr.softeng.team16.data.FirebaseRepository;
 import gr.softeng.team16.util.LocalRepository;
 
 public class RegistrationPresenterTest {
     private RegistrationPresenter presenter;
     private RegistrationViewStub view;
 
+    private LocalRepository repo;
+
     @Before
     public void setUp() throws Exception {
         view = new RegistrationViewStub();
-        presenter = new RegistrationPresenter(new LocalRepository());
+        repo = new LocalRepository();
+        presenter = new RegistrationPresenter(repo);
         presenter.setView(view);
     }
 
@@ -22,30 +26,115 @@ public class RegistrationPresenterTest {
     @Test
     public void ValidationOfUsernameAlreadyExists() {
 
-        presenter.checkUsernameLive("user");
+        repo.setUsernameAvailable(false);
 
-        view.setUsernameValid(false);
+        presenter.checkUsernameLive("user");
 
         assertFalse("Username should be marked as invalid",view.isUsernameValid());
         assertTrue("Error count shoud be increased",view.getErrorCount()>0);
 
     }
+    @Test
+    public void testCheckRegisterDatabaseError() {
+
+        repo.setSuccessful(false);
+
+        presenter.CheckRegister("Nikos", "Papad", "test@mail.com", "user123", "pass123");
+
+        assertEquals("Database Error: Database Error", view.getErrormessage());
+        assertTrue(view.getErrorCount() > 0);
+    }
+
+    @Test
+    public void testUsernameTaken() {
+        repo.setSuccessful(true);
+        repo.setUsernameAvailable(false);
+
+        presenter.checkUsernameLive("existing_user");
+
+        assertFalse(view.isUsernameValid());
+        assertTrue(view.getErrorCount() > 0);
+    }
+    @Test
+    public void testEmailAvailabilityTrue() {
+        repo.setSuccessful(true);
+
+        presenter.checkEmailLive("new@email.com");
+
+        assertEquals(0, view.getErrorCount());
+    }
+
+    @Test
+    public void testEmailAvailabilityFalse() {
+
+        repo.setSuccessful(true);
+        repo.setEmailAvailable(false);
+
+        presenter.checkEmailLive("taken@email.com");
+
+
+    }
 
     @Test
     public void CheckDuplicateEmail() {
-        String errormsg = "The email address is already in use by another account.";
-        view.showEmailError(errormsg);
+        repo.setUsernameAvailable(true);
+        repo.setSuccessful(true);
 
-        assertEquals("Error message is not as expected",errormsg, view.getErrormessage());
-        assertTrue("Error shoud be greater than 0",view.getErrorCount()>0);
+
+        repo.setAuthSuccessful(false);
+
+        presenter.CheckRegister("Nikos", "Papadopoulos", "duplicate@test.com", "user123", "password123");
+
+
+        assertFalse(view.isSuccess());
+        assertTrue(view.getErrorCount() > 0);
 
     }
     @Test
     public void testSuccessOfRegistration(){
-        view.onRegistrationSuccess("gima");
+        repo.setSuccessful(true);
+        repo.setUsernameAvailable(true);
+
+
+        presenter.CheckRegister("Nikos", "Papadopoulos", "test@mail.com", "nikos123", "pass123456");
 
         assertTrue(view.isSuccess());
-        assertEquals(0,view.getErrorCount());
+        assertEquals(0, view.getErrorCount());
+    }
+
+    @Test
+    public void testUsernameCheckDatabaseError() {
+
+        repo.setSuccessful(false);
+
+        presenter.checkUsernameLive("user123");
+
+        assertNotNull(view.getErrormessage());
+
+    }
+
+    @Test
+    public void testEmailCheckDatabaseError() {
+
+        repo.setSuccessful(false);
+
+        presenter.checkEmailLive("test@mail.com");
+
+
+        assertNotNull(view.getErrormessage());
+    }
+
+    @Test
+    public void testRegistrationFailure() {
+        repo.setUsernameAvailable(true);
+
+        repo.setSuccessful(false);
+
+        presenter.CheckRegister("First", "Last", "email@test.com", "user", "pass");
+
+
+        assertFalse(view.isSuccess());
+        assertTrue(view.getErrorCount() > 0);
     }
 
     @Test

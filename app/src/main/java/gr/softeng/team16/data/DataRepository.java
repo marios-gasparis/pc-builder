@@ -7,7 +7,7 @@ import gr.softeng.team16.domain.*;
 
 public interface DataRepository {
 
-    /**
+   /**
      * Callback interface for loading data asynchronously.
      * @param callback The type of data to be loaded.
      */
@@ -27,7 +27,9 @@ public interface DataRepository {
      * @param password The password of the user.
      * @param callback A callback to handle the result.
      */
+
     void authenticateUser(String email, String password, AuthCallback callback);
+
 
     /**
      * Checks if a username is available.
@@ -43,6 +45,7 @@ public interface DataRepository {
      */
     void checkEmailAvailability(String email, LoadCallback<Boolean> callback);
 
+
     /**
      * Registers a new user with the given email, password, and additional user data.
      * @param email The email of the user.
@@ -51,6 +54,20 @@ public interface DataRepository {
      * @param callback A callback to handle the result.
      */
     void registerUser(String email, String password, Map<String, Object> userData, AuthCallback callback);
+
+    /**
+     * Retrieves a list of saved builds from the repository.
+     * @param callback A callback to handle the result.
+     */
+    void getSavedBuilds(LoadCallback<List<Build>> callback);
+
+    /**
+     * Deletes a saved build from the repository.
+     * @param buildKey The key of the build to delete.
+     * @param callback A callback to handle the result.
+     */
+    void deleteBuild(String buildKey, AuthCallback callback);
+
 
     /**
      * Adds a product to the cart.
@@ -77,18 +94,6 @@ public interface DataRepository {
      */
     void saveBuild(Build build);
 
-    /**
-     * Retrieves a list of saved builds from the repository.
-     * @param callback A callback to handle the result.
-     */
-    void getSavedBuilds(LoadCallback<List<Build>> callback);
-
-    /**
-     * Deletes a saved build from the repository.
-     * @param buildKey The key of the build to delete.
-     * @param callback A callback to handle the result.
-     */
-    void deleteBuild(String buildKey, AuthCallback callback);
 
     /**
      * Retrieves a list of components of a specific type and class.

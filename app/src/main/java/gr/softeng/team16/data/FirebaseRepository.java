@@ -26,11 +26,14 @@ public class FirebaseRepository implements DataRepository{
 
 
 
+
+
     private FirebaseRepository() {
         componentsRef = FirebaseDatabase.getInstance().getReference("components");
         offeredBuildsRef = FirebaseDatabase.getInstance().getReference("offered_builds");
-        regref = FirebaseDatabase.getInstance().getReference("registrations");
+
         usersRef = FirebaseDatabase.getInstance().getReference("users");
+        regref = FirebaseDatabase.getInstance().getReference();
     }
 
     public static synchronized FirebaseRepository getInstance() {
@@ -306,7 +309,8 @@ public class FirebaseRepository implements DataRepository{
                 .addOnFailureListener(e -> callback.onFailure(e.getMessage()));
     }
 
-    @Override
+
+
     public void getComponents(String type, Class<? extends Component> clazz, final LoadCallback<List<? extends Component>> callback) {
         componentsRef.child(type.toLowerCase())
                 .addListenerForSingleValueEvent(new ValueEventListener() {

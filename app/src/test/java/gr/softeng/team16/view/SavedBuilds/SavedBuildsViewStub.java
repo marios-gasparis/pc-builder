@@ -7,6 +7,9 @@ import gr.softeng.team16.domain.Build;
 public class SavedBuildsViewStub implements SavedBuildsView{
     public boolean displaySavedBuildsCalled = false;
     public boolean onBuildDeletedCalled = false;
+    public boolean showEmptyMessageCalled = false;
+    public int errorCount = 0;
+    public String errorMessage = "";
 
     public Build deleteBuild;
     @Override
@@ -17,11 +20,14 @@ public class SavedBuildsViewStub implements SavedBuildsView{
 
     @Override
     public void showError(String message) {
+        errorCount++;
+        errorMessage = message;
 
     }
 
     @Override
     public void showEmptyMessage() {
+        showEmptyMessageCalled = true;
 
     }
 
