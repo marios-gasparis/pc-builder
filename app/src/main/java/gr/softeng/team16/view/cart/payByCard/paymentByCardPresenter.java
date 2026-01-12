@@ -2,7 +2,6 @@ package gr.softeng.team16.view.cart.payByCard;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
 
 import gr.softeng.team16.domain.Cart;
 import gr.softeng.team16.domain.Order;
@@ -62,36 +61,6 @@ public class paymentByCardPresenter {
         }
         boolean isValid = cvc.matches("^\\d{3}$");
         view.setCVCValidity(isValid);
-    }
-
-    public void onConfirmPayClick(String cardNumber, String cardHolder, String expDate, String cvc) {
-        // Use the instance-level auth if available, otherwise get global
-        String uid = (auth != null) ? auth.getUid() : FirebaseAuth.getInstance().getUid();
-        
-        if (uid == null) {
-            // If user is not logged in via Firebase Auth, we cannot save to a user node.
-            return;
-        }
-
-        Cart cart = CartPresenter.getInstance().getCart();
-        if (cart.getProductList().isEmpty()) {
-            return;
-        }
-
-        Order order = new Order(cart.getNumOfProducts(), cart.getTotalPrice());
-        order.setStatus("PENDING ORDER");
-
-        // SAVING PATH: users/<uid>/orders
-        DatabaseReference ordersRef = FirebaseDatabase.getInstance().getReference("users")
-                .child(uid)
-                .child("orders");
-        
-        ordersRef.push().setValue(order).addOnCompleteListener(task -> {
-            if (task.isSuccessful()) {
-                CartPresenter.getInstance().clearCart();
-                view.showPaymentSuccess("Order placed successfully!");
-            }
-        });
     }
 
     public void onCancelClick() {
