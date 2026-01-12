@@ -208,6 +208,14 @@ public class FirebaseRepository implements DataRepository{
                                         callback.onFailure("Failed to save user data.");
                                     }
                                 });
+
+                        CustomerAccount account = new CustomerAccount();
+                        account.setEmail(email);
+                        account.setUsername(userData.get("username").toString());
+                        account.setName(userData.get("firstName").toString() + " " + userData.get("lastName").toString());
+                        usersRef.child(userId).child("account").setValue(account);
+
+
                     } else {
                         callback.onFailure(task.getException() != null ?
                                 task.getException().getMessage() : "Registration failed");

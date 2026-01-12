@@ -15,17 +15,19 @@ public class Order {
     private CustomerAccount customerAccount;
     private Address address;
     private String firebaseKey; // Added to track which order to delete
+    private final PaymentService paymentService;
 
 
     public Order() {
+        this.paymentService = new PaymentService(this);
     }
-
 
     public Order(int numOfProducts, double totalPrice) {
         this.orderId = nextOrderId++;
         this.status = "PENDING ORDER";
         this.numOfProducts = numOfProducts;
         this.totalPrice = totalPrice;
+        this.paymentService = new PaymentService(this);
     }
 
     public Order(List<OrderLine> lines, CustomerAccount customerAccount, Address address) {
@@ -42,6 +44,16 @@ public class Order {
                 this.numOfProducts += line.getQuantity();
                 this.totalPrice += line.getProduct().getPrice() * line.getQuantity();
             }
+        }
+        this.paymentService = new PaymentService(this);
+    }
+
+    public void processPayment(Card card) {
+        boolean paymentSuccessful = this.paymentService.processPayment(card);
+        if (paymentSuccessful) {
+            this.status = "PENDING APPROVAL";
+        } else {
+            this.status = "PAYMENT FAILED";
         }
     }
 

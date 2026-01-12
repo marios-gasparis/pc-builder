@@ -1,9 +1,10 @@
 package gr.softeng.team16.domain;
+import java.io.Serializable;
 import  java.util.ArrayList;
 import  java.util.HashSet;
 import  java.util.List;
 
-public class CustomerAccount {
+public class CustomerAccount implements Serializable {
 
 
     private String name;
@@ -23,6 +24,12 @@ public class CustomerAccount {
         this.email = email;
         this.cart = new Cart();
         this.address = address;
+        this.cardList = new ArrayList<>();
+        this.orders = new ArrayList<>();
+    }
+
+    public CustomerAccount() {
+        this.cart = new Cart();
         this.cardList = new ArrayList<>();
         this.orders = new ArrayList<>();
     }
