@@ -32,17 +32,17 @@ public class fillPersonalDetailsPresenter {
     }
 
     public void checkAddress(String address) {
-        // Reusing domain logic
+        // Using domain logic
         view.setAddressValidity(Address.checkAddress_validity(address));
     }
 
     public void checkCity(String city) {
-        // Reusing domain logic
+        // Using domain logic
         view.setCityValidity(Address.checkCity_validity(city));
     }
 
     public void checkZipCode(String zipCode) {
-        // Reusing domain logic
+        // Using domain logic
         view.setZipCodeValidity(Address.checkZipcode_validity(zipCode));
     }
 
@@ -56,8 +56,6 @@ public class fillPersonalDetailsPresenter {
     }
 
     public void onContinueClick(String name, String surname, String fullAddress, String city, String zipCode, String email) {
-        // Here you would parse the address string and create the Address object
-        // if you need to store it or pass it to the next activity.
         view.navigateToPayment();
     }
 

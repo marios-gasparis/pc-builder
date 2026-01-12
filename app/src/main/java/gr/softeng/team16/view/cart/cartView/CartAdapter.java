@@ -91,4 +91,4 @@ public class CartAdapter extends RecyclerView.Adapter<CartAdapter.ViewHolder> {
     }
 }
 
-// Note CartAdapter is needed to represent all the items in the cart as cart_items (same for all the adapters used)
+// Note: CartAdapter is needed to represent all the items in the cart as cart_items (same for all the adapters used)

@@ -28,8 +28,6 @@ public class paymentByCardActivity extends AppCompatActivity implements paymentB
 
     private paymentByCardViewModel viewModel;
     private paymentByCardPresenter presenter;
-
-    // Declare EditTexts as class fields so they are accessible in all methods
     private EditText cardNumberInput;
     private EditText cardHolderInput;
     private EditText expDateInput;
@@ -65,7 +63,7 @@ public class paymentByCardActivity extends AppCompatActivity implements paymentB
         presenter = viewModel.getPresenter();
         presenter.setView(this);
 
-        //Sets up Firebase instances to be used by the presenter.
+        //Set up Firebase instances to be used by the presenter.
         DatabaseReference db = FirebaseDatabase.getInstance().getReference();
         FirebaseAuth auth = FirebaseAuth.getInstance();
 

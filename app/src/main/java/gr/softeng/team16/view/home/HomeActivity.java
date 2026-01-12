@@ -10,8 +10,10 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import gr.softeng.team16.MainActivity;
 import gr.softeng.team16.R;
 import gr.softeng.team16.data.FirebaseRepository;
+import gr.softeng.team16.view.Login.LoginActivity;
 import gr.softeng.team16.view.SavedBuilds.SavedBuildsActivity;
 import gr.softeng.team16.view.build.BuildActivity;
 import gr.softeng.team16.view.cart.cartView.CartPresenter;
@@ -65,6 +67,7 @@ public class HomeActivity extends AppCompatActivity {
 
         ImageButton btnLogout = findViewById(R.id.btnLogout);
         btnLogout.setOnClickListener(v -> {
+            startActivity(new Intent(this, MainActivity.class));
             finish();
         });
 

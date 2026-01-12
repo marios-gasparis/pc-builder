@@ -57,7 +57,7 @@ public class LoginActivity extends AppCompatActivity implements LoginView {
 
         presenter.setView(this);
 
-        //Sets up Firebase instances to be used by the presenter.
+        //Set up Firebase instances to be used by the presenter.
         DatabaseReference db = FirebaseDatabase.getInstance().getReference();
         FirebaseAuth auth = FirebaseAuth.getInstance();
 
