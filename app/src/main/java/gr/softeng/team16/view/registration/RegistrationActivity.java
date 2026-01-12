@@ -105,10 +105,11 @@ public class RegistrationActivity extends AppCompatActivity implements Registrat
      */
     @Override
     public void showUsernameError(String message) {
-        edtUsername.setError(message);
-        edtUsername.getBackground().clearColorFilter();
-        edtUsername.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
-        edtUsername.requestFocus();
+        runOnUiThread(() -> {
+            edtUsername.setError(message);
+            edtUsername.getBackground().mutate().setColorFilter(getResources().getColor(android.R.color.holo_red_light), PorterDuff.Mode.SRC_IN);
+            edtUsername.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
+        });
 
     }
 
@@ -155,16 +156,16 @@ public class RegistrationActivity extends AppCompatActivity implements Registrat
      */
     @Override
     public void setUsernameValid(boolean isvalid) {
-        if (isvalid) {
+        runOnUiThread(() -> {
+            if (isvalid) {
 
-            edtUsername.getBackground().setColorFilter(getResources().getColor(android.R.color.holo_green_light), PorterDuff.Mode.SRC_IN);
-            edtUsername.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.baseline_check_circle_24, 0);
-
-            edtUsername.setError(null);
-
-        } else {
-            showUsernameError("Username already taken");
-        }
+                edtUsername.getBackground().mutate().setColorFilter(getResources().getColor(android.R.color.holo_green_light), PorterDuff.Mode.SRC_IN);
+                edtUsername.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.baseline_check_circle_24, 0);
+                edtUsername.setError(null);
+            } else {
+                showUsernameError("Username already taken");
+            }
+        });
     }
 
     /**
@@ -174,13 +175,20 @@ public class RegistrationActivity extends AppCompatActivity implements Registrat
      * @param isValid
      */
     public void setEmailValid(boolean isValid) {
-        if (isValid) {
-            edtEmail.getBackground().setColorFilter(getResources().getColor(android.R.color.holo_green_light), PorterDuff.Mode.SRC_IN); //apply green color filter to the field's background
-            edtEmail.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.baseline_check_circle_24, 0); //checkmark icon
-            edtEmail.setError(null); //clear previous error messages
-        } else {
-            showEmailError("The email address is already in use by another account.");
-        }
+        runOnUiThread(() -> {
+            if (isValid) {
+
+                edtEmail.getBackground().setColorFilter(ContextCompat.getColor(this, android.R.color.holo_green_light), PorterDuff.Mode.SRC_IN);
+                edtEmail.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.baseline_check_circle_24, 0);
+                edtEmail.setError(null);
+            } else {
+
+                showEmailError("The email address is already in use.");
+
+                edtEmail.getBackground().clearColorFilter();
+                edtEmail.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
+            }
+        });
     }
 
     /**
@@ -429,10 +437,12 @@ public class RegistrationActivity extends AppCompatActivity implements Registrat
                 }
                 // Update the UI based on the validation result.
                 if(isValid){
-                    editText.getBackground().setColorFilter(ContextCompat.getColor(RegistrationActivity.this, android.R.color.holo_green_light),
-                            PorterDuff.Mode.SRC_IN);
-
-                    editText.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.baseline_check_circle_24, 0);
+                    if (editText.getId() != R.id.edt_username && editText.getId() != R.id.edt_email) {
+                        editText.getBackground().mutate().setColorFilter(ContextCompat.getColor(RegistrationActivity.this, android.R.color.holo_green_light),
+                                PorterDuff.Mode.SRC_IN);
+                        editText.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.baseline_check_circle_24, 0);
+                        editText.setError(null);
+                    }
                 }else{
                     editText.setError(errorMessage);
                     editText.getBackground().clearColorFilter();

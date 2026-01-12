@@ -51,6 +51,7 @@ public class RegistrationViewStub implements RegistrationView{
     @Override
     public void showErrorMessage(String message) {
         errormessage = message;
+        errorCount++;
 
     }
 

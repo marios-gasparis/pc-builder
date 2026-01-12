@@ -56,7 +56,9 @@ public class SavedBuildsPresenter {
             @Override
             public void onError(DatabaseError error) {
                 if (view != null) {
-                    view.showError("Failed to load builds: " + error.getMessage());
+
+                    String message = (error != null) ? error.getMessage() : "Unknown database error";
+                    view.showError(message);
                 }
             }
         });

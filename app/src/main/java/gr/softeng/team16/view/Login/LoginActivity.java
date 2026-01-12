@@ -82,17 +82,29 @@ public class LoginActivity extends AppCompatActivity implements LoginView {
      */
     @Override
     public void setUsernameValidity(boolean exist) {
-        if (exist) {
-            //Apply green color filter and a checkmark icon
-            usernameInput.getBackground().setColorFilter(getResources().getColor(android.R.color.holo_green_light), PorterDuff.Mode.SRC_IN);
-            usernameInput.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.baseline_check_circle_24, 0);
-            usernameInput.setError(null);
-        } else {
-            //Apply red color filter and show "User not found" error
-            usernameInput.getBackground().setColorFilter(getResources().getColor(android.R.color.holo_red_light), PorterDuff.Mode.SRC_IN);
-            usernameInput.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
-            usernameInput.setError("User not found");
-        }
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                if (exist) {
+                    usernameInput.getBackground().mutate().setColorFilter(
+                            getResources().getColor(android.R.color.holo_green_light),
+                            PorterDuff.Mode.SRC_IN
+                    );
+                    usernameInput.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.baseline_check_circle_24, 0);
+                    usernameInput.setError(null);
+                } else {
+                    usernameInput.getBackground().mutate().setColorFilter(
+                            getResources().getColor(android.R.color.holo_red_light),
+                            PorterDuff.Mode.SRC_IN
+                    );
+                    usernameInput.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
+                    //Apply red color filter and show "User not found" error
+
+                    usernameInput.setError("User not found");
+
+                }
+            }
+        });
 
     }
 
@@ -149,11 +161,8 @@ public class LoginActivity extends AppCompatActivity implements LoginView {
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                String text = s.toString().trim();
 
-                    usernameInput.getBackground().clearColorFilter();
-                    usernameInput.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
-
+                presenter.onUsernameChanged(s.toString().trim());
 
             }
 

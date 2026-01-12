@@ -14,8 +14,8 @@ import gr.softeng.team16.domain.Cooler;
 import gr.softeng.team16.domain.GPU;
 import gr.softeng.team16.domain.Memory;
 import gr.softeng.team16.domain.Motherboard;
+import gr.softeng.team16.domain.OrderLine;
 import gr.softeng.team16.domain.PSU;
-import gr.softeng.team16.domain.Product;
 import gr.softeng.team16.domain.Storage;
 import gr.softeng.team16.domain.Tower;
 
@@ -35,6 +35,14 @@ public class LocalRepository implements DataRepository {
     private String emailtoReturn = "test@email.com";
 
     private boolean usernameAvailable = true;
+
+    private boolean authShouldSucceed = true;
+
+    private boolean emailAvailable = true;
+
+    private List<Build> buildsToReturn = new ArrayList<>();
+
+    private boolean deleteShouldSucceed = true;
     
     public LocalRepository() {
         this.towerList = new ArrayList<>(BuildMother.generateTowerList());
@@ -52,6 +60,19 @@ public class LocalRepository implements DataRepository {
     public void setSuccessful(boolean successful) { isSuccessful = successful; }
     public void setEmailtoReturn(String email) { this.emailtoReturn = email; }
     public void setUsernameAvailable(boolean available) { this.usernameAvailable = available; }
+
+    public void setAuthSuccessful(boolean status) { this.authShouldSucceed = status; }
+
+    public void setEmailAvailable(boolean available) { this.emailAvailable = available; }
+
+    public void setBuildsToReturn(List<Build> builds) {
+        this.buildsToReturn = builds;
+    }
+
+    public void setDeleteShouldSucceed(boolean status) {
+        this.deleteShouldSucceed = status;
+    }
+
 
     @Override
     public void getEmailByUsername(String username, LoadCallback<String> callback) {
@@ -74,7 +95,7 @@ public class LocalRepository implements DataRepository {
 
     @Override
     public void authenticateUser(String email, String password, AuthCallback callback) {
-        if (isSuccessful) {
+        if (authShouldSucceed) {
             callback.onSuccess(email);
         } else {
             callback.onFailure("Authentication failed");
@@ -83,17 +104,25 @@ public class LocalRepository implements DataRepository {
 
     @Override
     public void checkUsernameAvailability(String username, LoadCallback<Boolean> callback) {
-        callback.onLoaded(usernameAvailable);
+        if (isSuccessful) {
+            callback.onLoaded(usernameAvailable);
+        } else {
+            callback.onError(null);
+        }
     }
 
     @Override
     public void checkEmailAvailability(String email, LoadCallback<Boolean> callback) {
-        callback.onLoaded(isSuccessful);
+        if (isSuccessful) {
+            callback.onLoaded(true);
+        } else {
+            callback.onError(null);
+        }
     }
 
     @Override
     public void registerUser(String email, String password, Map<String, Object> userData, AuthCallback callback) {
-        if (isSuccessful) {
+        if (authShouldSucceed) {
             callback.onSuccess(email);
         } else {
             callback.onFailure("Registration failed");
@@ -101,29 +130,9 @@ public class LocalRepository implements DataRepository {
     }
 
     @Override
-    public void addProductToCart(Product product) {
-
-    }
-
-    @Override
-    public void removeProductFromCart(Product product) {
-
-    }
-
-    @Override
-    public void getCart(LoadCallback<List<Product>> callback) {
-
-    }
-
-    @Override
-    public void saveBuild(Build build) {
-        buildList.add(build);
-    }
-
-    @Override
     public void getSavedBuilds(LoadCallback<List<Build>> callback) {
         if (isSuccessful) {
-            callback.onLoaded(buildList);
+            callback.onLoaded(buildsToReturn);
         } else {
             callback.onError(null);
         }
@@ -131,11 +140,31 @@ public class LocalRepository implements DataRepository {
 
     @Override
     public void deleteBuild(String buildKey, AuthCallback callback) {
-        if (isSuccessful) {
+        if (deleteShouldSucceed) {
             callback.onSuccess("Deleted");
         } else {
             callback.onFailure("Delete failed");
         }
+    }
+
+    @Override
+    public void addProductToCart(OrderLine orderline) {
+
+    }
+
+    @Override
+    public void removeProductFromCart(OrderLine orderline) {
+
+    }
+
+    @Override
+    public void getCart(LoadCallback<List<OrderLine>> callback) {
+
+    }
+
+    @Override
+    public void saveBuild(Build build) {
+
     }
 
     @Override

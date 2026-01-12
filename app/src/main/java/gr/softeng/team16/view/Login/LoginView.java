@@ -1,5 +1,7 @@
 package gr.softeng.team16.view.Login;
 
+import com.google.firebase.database.DatabaseError;
+
 /**
  * Defines how the Presenter communicates with the login screen to show results like success or errors.
  */
@@ -37,5 +39,6 @@ public interface LoginView {
      * Confirms the Admin Login and navigates to Admin Home Screen
      */
     void confirmAdminLogin();
+
 
 }

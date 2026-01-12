@@ -9,6 +9,10 @@ public class LoginViewStub implements  LoginView{
 
     private boolean navigatedTomain = false;
 
+    private boolean loginConfirmed = false;
+
+    public boolean adminLoginConfirmed = false;
+
     public int getErrorCount() {
         return errorCount;
     }
@@ -27,6 +31,14 @@ public class LoginViewStub implements  LoginView{
 
     public boolean isNavigatedTomain() {
         return navigatedTomain;
+    }
+
+    public boolean isLoginConfirmed() {
+        return loginConfirmed;
+    }
+
+    public boolean isAdminLoginConfirmed() {
+        return adminLoginConfirmed;
     }
 
     @Override
@@ -61,11 +73,15 @@ public class LoginViewStub implements  LoginView{
 
     @Override
     public void confirmLogin() {
+        loginConfirmed = true;
 
     }
 
     @Override
     public void confirmAdminLogin() {
+        adminLoginConfirmed = true;
 
     }
+
+
 }
