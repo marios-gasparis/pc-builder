@@ -22,24 +22,24 @@ public class AdminBuildTest {
 
     @Test
     public void getDiscountPrice() {
-        admin_build.setDiscountPrice(1500);
-        assertEquals(1500, admin_build.getDiscountPrice(), 0.01);
+        admin_build.setDiscountPrice(1100);
+        assertEquals(1100, admin_build.getDiscountPrice(), 0.01);
 
     }
 
     @Test
     public void getFinalPrice() {
-        admin_build.setDiscountPrice(1500);
-        assertEquals(1750, admin_build.getFinalPrice(), 0.01);
+        admin_build.setDiscountPrice(1100);
+        assertEquals(1230.86, admin_build.getFinalPrice(), 0.01);
 
         admin_build.setOnDiscount();
-        assertEquals(1500, admin_build.getFinalPrice(), 0.01);
+        assertEquals(1100, admin_build.getFinalPrice(), 0.01);
 
-        admin_build.setDiscountPrice(1600);
-        assertEquals(1600, admin_build.getFinalPrice(), 0.01);
+        admin_build.setDiscountPrice(1000);
+        assertEquals(1000, admin_build.getFinalPrice(), 0.01);
 
         admin_build.setOffDiscount();
-        assertEquals(1750, admin_build.getFinalPrice(), 0.01);
+        assertEquals(1230.86, admin_build.getFinalPrice(), 0.01);
 
 
     }

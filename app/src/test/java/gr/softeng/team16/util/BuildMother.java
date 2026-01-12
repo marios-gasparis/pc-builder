@@ -28,7 +28,7 @@ public class BuildMother {
         build.addMotherboard(generateMotherboard());
         build.addPeripheralComponent(generateCPU());
         build.addPeripheralComponent(generateGPU());
-        build.addPeripheralComponent(generateMemory());
+        build.addPeripheralComponent(generateMemory2());
         build.addPeripheralComponent(generateCooler());
         build.addPeripheralComponent(generateStorage());
         build.addPeripheralComponent(generatePSU());
@@ -114,6 +114,11 @@ public class BuildMother {
     public static Memory generateMemory() {
         return new Memory(50000, "Corsair Vengeance LPX 16 GB", "Corsair", 44.99, "img_url",
                 "DDR4", 16, 2);
+    }
+
+    public static Memory generateMemory2() {
+        return new Memory(50005, "Corsair Vengeance LPX 16 GB v.2", "Corsair", 84.99, "img_url",
+                "DDR5", 16, 2);
     }
 
     public static List<Memory> generateMemoryList() {

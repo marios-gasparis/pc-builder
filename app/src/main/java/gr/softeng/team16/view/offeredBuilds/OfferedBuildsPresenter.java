@@ -6,8 +6,11 @@ import java.util.List;
 
 import gr.softeng.team16.data.DataRepository;
 import gr.softeng.team16.data.LoadCallback;
+import gr.softeng.team16.domain.Admin_Build;
 import gr.softeng.team16.domain.Build;
+import gr.softeng.team16.domain.OrderLine;
 import gr.softeng.team16.view.build.BuildPresenter;
+import gr.softeng.team16.view.cart.cartView.CartPresenter;
 
 public class OfferedBuildsPresenter {
 
@@ -44,13 +47,14 @@ public class OfferedBuildsPresenter {
     }
 
     public void addToCart(Build build) {
-        // TODO: Add to cart logic
+        CartPresenter.getInstance().addToCart(new OrderLine(build));
+        view.showSuccess(build.getName() + " added to cart");
     }
 
     public void loadBuilds() {
-        repo.getOfferedBuilds(new LoadCallback<List<Build>>() {
+        repo.getOfferedBuilds(new LoadCallback<List<Admin_Build>>() {
             @Override
-            public void onLoaded(List<Build> result) {
+            public void onLoaded(List<Admin_Build> result) {
                 view.loadBuilds(result);
             }
 

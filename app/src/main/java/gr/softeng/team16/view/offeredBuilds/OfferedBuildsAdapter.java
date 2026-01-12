@@ -17,11 +17,12 @@ import java.util.List;
 import java.util.Locale;
 
 import gr.softeng.team16.R;
+import gr.softeng.team16.domain.Admin_Build;
 import gr.softeng.team16.domain.Build;
 
 public class OfferedBuildsAdapter extends RecyclerView.Adapter<OfferedBuildsAdapter.BuildViewHolder> {
 
-    private List<Build> builds;
+    private List<Admin_Build> builds;
     private final BuildItemListener listener;
     private final boolean isAdmin;
 
@@ -36,7 +37,7 @@ public class OfferedBuildsAdapter extends RecyclerView.Adapter<OfferedBuildsAdap
         this.isAdmin = isAdmin;
     }
 
-    public void setBuilds(List<Build> builds) {
+    public void setBuilds(List<Admin_Build> builds) {
         this.builds = builds;
         notifyDataSetChanged();
     }
@@ -51,7 +52,7 @@ public class OfferedBuildsAdapter extends RecyclerView.Adapter<OfferedBuildsAdap
 
     @Override
     public void onBindViewHolder(@NonNull BuildViewHolder holder, int position) {
-        Build build = builds.get(position);
+        Admin_Build build = builds.get(position);
         holder.bind(build, listener);
     }
 
@@ -84,7 +85,7 @@ public class OfferedBuildsAdapter extends RecyclerView.Adapter<OfferedBuildsAdap
             this.isAdmin = isAdmin;
         }
 
-        public void bind(Build build, BuildItemListener listener) {
+        public void bind(Admin_Build build, BuildItemListener listener) {
             name.setText(build.getName());
             price.setText(String.format(Locale.US, "%.2f€", build.getFinalPrice()));
             description.setText(build.toString());

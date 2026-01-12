@@ -81,10 +81,11 @@ public class BuildPresenter {
     public void onDiscountedPriceEntered(double newPrice) {
         Build build = buildData.getValue();
         if (build == null) return;
-        if (repo != null) repo.addOfferedBuild(build);
-        build.setDiscountedPrice(newPrice);
-        build.setName(view.getBuildName());
-        buildData.setValue(build);
+        Admin_Build adminBuild = new Admin_Build(build);
+        adminBuild.setDiscountPrice(newPrice);
+        adminBuild.setName(view.getBuildName());
+        buildData.setValue(adminBuild);
+        if (repo != null) repo.addOfferedBuild(adminBuild);
         view.showMessage("Build Uploaded");
     }
 

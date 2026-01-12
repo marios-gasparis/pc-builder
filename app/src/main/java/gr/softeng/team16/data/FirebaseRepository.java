@@ -276,7 +276,10 @@ public class FirebaseRepository implements DataRepository{
         if (uid == null) return;
 
         DatabaseReference userSavedRef = usersRef.child(uid).child("saved_builds");
-        userSavedRef.push().setValue(build);
+        DatabaseReference newBuildRef = userSavedRef.push();
+        build.setFirebaseKey(newBuildRef.getKey());
+
+        newBuildRef.setValue(build);
     }
 
 
@@ -317,7 +320,7 @@ public class FirebaseRepository implements DataRepository{
      */
     @Override
     public void deleteBuild(String buildKey, AuthCallback callback) {
-        regref.child("saved_builds").child(buildKey).removeValue()
+        usersRef.child("saved_builds").child(buildKey).removeValue()
                 .addOnSuccessListener(aVoid -> callback.onSuccess("Deleted"))
                 .addOnFailureListener(e -> callback.onFailure(e.getMessage()));
     }
@@ -359,13 +362,13 @@ public class FirebaseRepository implements DataRepository{
     }
 
     @Override
-    public void getOfferedBuilds(final LoadCallback<List<Build>> callback) {
+    public void getOfferedBuilds(final LoadCallback<List<Admin_Build>> callback) {
         offeredBuildsRef.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
-                List<Build> list = new ArrayList<>();
+                List<Admin_Build> list = new ArrayList<>();
                 for (DataSnapshot child : snapshot.getChildren()) {
-                    Build build = mapSnapshotToBuild(child);
+                    Admin_Build build = (Admin_Build) mapSnapshotToBuild(child);
                     if (build != null) {
                         list.add(build);
                     }
@@ -381,7 +384,7 @@ public class FirebaseRepository implements DataRepository{
     }
 
     @Override
-    public void addOfferedBuild(Build build) {
+    public void addOfferedBuild(Admin_Build build) {
         offeredBuildsRef.child(String.valueOf(build.getId())).setValue(build);
     }
 
@@ -400,12 +403,11 @@ public class FirebaseRepository implements DataRepository{
         if (!snapshot.exists()) return null;
 
         // 1. Initialize the basic Build object
-        Build build = new Build();
+        Admin_Build build = new Admin_Build(snapshot.child("name").getValue(String.class));
         // 2. Map basic fields
         build.setId(snapshot.child("id").getValue(Integer.class));
         build.setPrice(snapshot.child("price").getValue(Double.class));
-        build.setDiscountedPrice(snapshot.child("discountedPrice").getValue(Double.class));
-        build.setName(snapshot.child("name").getValue(String.class));
+        build.setDiscountPrice(snapshot.child("discountedPrice").getValue(Double.class));
         build.setCompleted(snapshot.child("completed").getValue(Boolean.class));
         build.setFirebaseKey(snapshot.getKey()); // Important if you need to update/delete later
 

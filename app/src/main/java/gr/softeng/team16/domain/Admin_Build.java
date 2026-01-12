@@ -12,6 +12,11 @@ public class Admin_Build extends Build {
         this.onDiscount = false;
     }
 
+    public Admin_Build(Build build) {
+        super(build);
+        this.originalPrice = getPrice();
+    }
+
     public void updateOriginalPrice() {
         this.originalPrice = getPrice();
     }

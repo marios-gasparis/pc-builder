@@ -7,8 +7,10 @@ import java.util.Map;
 import gr.softeng.team16.data.AuthCallback;
 import gr.softeng.team16.data.DataRepository;
 import gr.softeng.team16.data.LoadCallback;
+import gr.softeng.team16.domain.Admin_Build;
 import gr.softeng.team16.domain.Build;
 import gr.softeng.team16.domain.CPU;
+import gr.softeng.team16.domain.Cart;
 import gr.softeng.team16.domain.Component;
 import gr.softeng.team16.domain.Cooler;
 import gr.softeng.team16.domain.GPU;
@@ -43,7 +45,7 @@ public class LocalRepository implements DataRepository {
     private List<Build> buildsToReturn = new ArrayList<>();
 
     private boolean deleteShouldSucceed = true;
-    
+
     public LocalRepository() {
         this.towerList = new ArrayList<>(BuildMother.generateTowerList());
         this.motherboardList = new ArrayList<>(BuildMother.generateMotherboardList());
@@ -53,7 +55,7 @@ public class LocalRepository implements DataRepository {
         this.coolerList = new ArrayList<>(BuildMother.generateCoolerList());
         this.storageList = new ArrayList<>(BuildMother.generateStorageList());
         this.psuList = new ArrayList<>(BuildMother.generatePSUList());
-        
+
         this.buildList = new ArrayList<>(BuildMother.generateBuildList());
     }
 
@@ -164,7 +166,7 @@ public class LocalRepository implements DataRepository {
 
     @Override
     public void saveBuild(Build build) {
-
+        buildList.add(build);
     }
 
     @Override
@@ -236,17 +238,39 @@ public class LocalRepository implements DataRepository {
     }
 
     @Override
-    public void getOfferedBuilds(LoadCallback<List<Build>> callback) {
-        callback.onLoaded(buildList);
+    public void getOfferedBuilds(LoadCallback<List<Admin_Build>> callback) {
+        if (isSuccessful) {
+            List<Admin_Build> ab = new ArrayList<>();
+            for (Build b: buildList) {
+                ab.add(new Admin_Build(b));
+            }
+            callback.onLoaded(ab);
+        } else {
+            callback.onError(null);
+        }
     }
 
     @Override
-    public void addOfferedBuild(Build build) {
+    public void addOfferedBuild(Admin_Build build) {
         buildList.add(build);
     }
 
     @Override
     public void deleteOfferedBuild(Build build) {
         buildList.removeIf(b -> b.getId() == build.getId());
+    }
+
+    @Override
+    public void clearUserCart(Cart cart) {
+
+    }
+
+    @Override
+    public String getUid() {
+        return "1234";
+    }
+
+    public void clearOfferedBuilds() {
+        buildList.clear();
     }
 }

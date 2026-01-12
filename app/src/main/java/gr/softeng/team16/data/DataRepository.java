@@ -119,13 +119,13 @@ public interface DataRepository {
      * Retrieves a list of offered builds from the repository.
      * @param callback A callback to handle the result.
      */
-    void getOfferedBuilds(LoadCallback<List<Build>> callback);
+    void getOfferedBuilds(LoadCallback<List<Admin_Build>> callback);
 
     /**
      * Adds an offered build to the repository.
      * @param build The build to add.
      */
-    void addOfferedBuild(Build build);
+    void addOfferedBuild(Admin_Build build);
 
     /**
      * Deletes an offered build from the repository.

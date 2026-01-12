@@ -57,26 +57,26 @@ public class BuildTest {
     @Test
     public void checkPeripheralComponents() {
         CPU cpu = readyBuild.getCpu();
-        assertEquals("Ryzen 7", cpu.getName());
+        assertEquals("AMD Ryzen 7 7800X3D", cpu.getName());
         GPU gpu = readyBuild.getGpu().get(0);
-        assertEquals("RTX 3080", gpu.getName());
+        assertEquals("MSI GeForce RTX 3060 Ventus 2X 12G", gpu.getName());
         Memory memory = readyBuild.getMemory().get(0);
         assertEquals(16, memory.getCapacity());
         Cooler cooler = readyBuild.getCooler();
-        assertEquals("Cooler Master", cooler.getManufacturer());
+        assertEquals("Thermalright", cooler.getManufacturer());
         Storage storage = readyBuild.getStorage().get(0);
-        assertEquals(1, storage.getCapacity());
+        assertEquals(2, storage.getCapacity());
         PSU psu = readyBuild.getPsu();
-        assertEquals(600, psu.getWattage());
+        assertEquals(750, psu.getWattage());
     }
 
     @Test
     public void checkCompletedBuild() {
         assertTrue(readyBuild.isCompleted());
-        assertEquals(1750.0, readyBuild.getPrice(), 0.01);
-        assertEquals(385, readyBuild.getWattDemand());
+        assertEquals(1230.86, readyBuild.getPrice(), 0.01);
+        assertEquals(355, readyBuild.getWattDemand());
         assertEquals(32, readyBuild.getTotalMemory());
-        assertEquals(1, readyBuild.getTotalStorage());
+        assertEquals(2, readyBuild.getTotalStorage());
     }
 
     @Test
@@ -89,7 +89,7 @@ public class BuildTest {
     @Test
     public void removeTower() {
         Tower tower = readyBuild.getTower();
-        assertEquals("Corsair 1", tower.getName());
+        assertEquals("Corsair 4000D Airflow", tower.getName());
         boolean removed = readyBuild.removeTower();
         assertTrue(removed);
         assertNull(readyBuild.getTower());
@@ -108,6 +108,9 @@ public class BuildTest {
         Motherboard motherboard = readyBuild.getMotherboard();
         assertEquals("ATX", motherboard.getFormFactor());
         boolean removed = readyBuild.removeMotherboard();
+        assertTrue(removed);
+        assertNull(readyBuild.getMotherboard());
+        assertFalse(readyBuild.isCompleted());
     }
 
     @Test
@@ -159,7 +162,7 @@ public class BuildTest {
     @Test
     public void addComponentUnsuccessful() {
         assertFalse(readyBuild.addTower(tower2));
-        assertEquals("Corsair 1", readyBuild.getTower().getName());
+        assertEquals("Corsair 4000D Airflow", readyBuild.getTower().getName());
 
         assertFalse(readyBuild.addMotherboard(asus));
 
@@ -212,7 +215,7 @@ public class BuildTest {
 
         assertTrue(readyBuild.getUnmatchedPorts().contains(new Port("AM5", Port.Type.CPU_SOCKET)));
         assertTrue(readyBuild.getUnmatchedPorts().contains(new Port("PCIe_x16", Port.Type.PCIe_x16)));
-        assertTrue(readyBuild.getUnmatchedPorts().contains(new Port("DDR4", Port.Type.RAM_SLOT)));
+        assertTrue(readyBuild.getUnmatchedPorts().contains(new Port("DDR5", Port.Type.RAM_SLOT)));
         assertTrue(readyBuild.getUnmatchedPorts().contains(new Port("M2", Port.Type.M_2)));
     }
 }

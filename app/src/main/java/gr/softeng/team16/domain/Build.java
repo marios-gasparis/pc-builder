@@ -12,7 +12,6 @@ public class Build extends Product implements Serializable {
 
     private static int nextId = 90000;
 
-    private double discountedPrice;
     private int wattDemand;
     private int totalMemory;
     private int totalStorage;
@@ -47,7 +46,6 @@ public class Build extends Product implements Serializable {
     public Build(String name) {
         super(nextId++, name, 0);
 
-        this.discountedPrice = 0;
         this.wattDemand = 0;
         this.completed = false;
 
@@ -70,7 +68,6 @@ public class Build extends Product implements Serializable {
     //copy constructor
     public Build(Build original) {
         super(original);
-        this.discountedPrice = original.discountedPrice;
         this.wattDemand = original.wattDemand;
         this.totalMemory = original.totalMemory;
         this.totalStorage = original.totalStorage;
@@ -447,13 +444,6 @@ public class Build extends Product implements Serializable {
         this.setPrice(totalPrice);
     }
 
-    public double getFinalPrice() {
-        if (this.discountedPrice > 0) {
-            return this.discountedPrice;
-        } else {
-            return this.getPrice();
-        }
-    }
 
     public Motherboard getMotherboard() {
         return motherboard;
@@ -576,13 +566,6 @@ public class Build extends Product implements Serializable {
         return super.getImg();
     }
 
-    public double getDiscountedPrice() {
-        return discountedPrice;
-    }
-
-    public void setDiscountedPrice(double discountedPrice) {
-        this.discountedPrice = discountedPrice;
-    }
 
     @Override
     public void setName(String name) {

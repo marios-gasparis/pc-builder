@@ -17,6 +17,7 @@ import java.util.List;
 
 import gr.softeng.team16.R;
 import gr.softeng.team16.data.FirebaseRepository;
+import gr.softeng.team16.domain.Admin_Build;
 import gr.softeng.team16.domain.Build;
 
 public class OfferedBuildsActivity extends AppCompatActivity implements OfferedBuildsView {
@@ -96,7 +97,7 @@ public class OfferedBuildsActivity extends AppCompatActivity implements OfferedB
         Toast.makeText(this, s, Toast.LENGTH_SHORT).show();
     }
 
-    public void loadBuilds(List<Build> builds) {
+    public void loadBuilds(List<Admin_Build> builds) {
         adapter.setBuilds(builds);
     }
 }
