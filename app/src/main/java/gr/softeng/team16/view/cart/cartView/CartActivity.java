@@ -55,6 +55,9 @@ public class CartActivity extends AppCompatActivity implements CartView {
 
         // Initialize empty adapter first
         adapter = new CartAdapter(new ArrayList<>(), new CartAdapter.Listener() {
+
+            //Methods onIncrease, onDecrease and onRemove of the adapter are overriden and methods of the presenter are called for their implementetion
+
             @Override
             public void onIncrease(int position) {
                 presenter.increaseQuantity(position);

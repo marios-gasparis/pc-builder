@@ -8,13 +8,14 @@ public class CartViewModel extends ViewModel {
     private CartPresenter presenter;
 
     public CartViewModel() {
+
         this.presenter = CartPresenter.getInstance();
     }
 
     /**
      * Provides the current instance of the CartPresenter.
      *  If the presenter does not exist, it initializes a new one.
-     * @return The active paymentByCardPresenter instance.
+     * @return The active CartPresenter instance.
      */
     public CartPresenter getPresenter(){
         if(presenter == null){

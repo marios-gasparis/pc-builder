@@ -8,6 +8,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -15,12 +16,15 @@ import java.util.List;
 
 import gr.softeng.team16.R;
 import gr.softeng.team16.domain.Order;
+import gr.softeng.team16.view.cart.cartView.CartViewModel;
 
 public class userOrderActivity extends AppCompatActivity implements userOrderView {
 
     private userOrderPresenter presenter;
     private RecyclerView recyclerView;
     private TextView noOrdersText;
+
+    private userOrderViewModel viewModel;
     private OrderAdapter adapter;
 
     @Override
@@ -35,7 +39,11 @@ public class userOrderActivity extends AppCompatActivity implements userOrderVie
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
         }
 
-        presenter = new userOrderPresenter(this);
+        // Initialize Presenter
+        viewModel = new ViewModelProvider(this).get(userOrderViewModel.class);
+        presenter = viewModel.getPresenter();
+        presenter.setView(this);
+
         presenter.loadOrders();
 
         Button btnBack = findViewById(R.id.btnBack);

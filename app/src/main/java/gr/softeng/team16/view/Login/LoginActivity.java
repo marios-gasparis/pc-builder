@@ -210,6 +210,7 @@ public class LoginActivity extends AppCompatActivity implements LoginView {
             if (password.isEmpty()) {
                 passwordInput.setError("Password required");
                 passwordInput.requestFocus();
+                hasError = true;
             }
             //Validate inputs and pass the login task to the presenter.
             if (!hasError) {

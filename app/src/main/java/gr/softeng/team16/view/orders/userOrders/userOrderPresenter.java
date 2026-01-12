@@ -2,7 +2,6 @@ package gr.softeng.team16.view.orders.userOrders;
 
 import android.util.Log;
 
-import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -12,19 +11,37 @@ import com.google.firebase.database.ValueEventListener;
 import java.util.ArrayList;
 import java.util.List;
 
+import gr.softeng.team16.data.DataRepository;
+import gr.softeng.team16.data.FirebaseRepository;
 import gr.softeng.team16.domain.Order;
 
 public class userOrderPresenter {
+    private static userOrderPresenter instance;
     private userOrderView view;
 
-    public userOrderPresenter(userOrderView view) {
+    private DataRepository repo;
+
+    public void setView(userOrderView view) {
         this.view = view;
     }
 
+    public static userOrderPresenter getInstance() {
+        if (instance == null) {
+            instance = new userOrderPresenter();
+        }
+        return instance;
+    }
+
+    public userOrderPresenter() {
+        this.repo = FirebaseRepository.getInstance();
+    }
+
     public void loadOrders() {
-        String userId = FirebaseAuth.getInstance().getUid();
+        if (repo == null) return;
+        
+        String userId = repo.getUid();
         if (userId == null) {
-            view.showNoOrders();
+            if (view != null) view.showNoOrders();
             return;
         }
 
@@ -44,10 +61,12 @@ public class userOrderPresenter {
                     }
                 }
                 
-                if (orders.isEmpty()) {
-                    view.showNoOrders();
-                } else {
-                    view.showOrders(orders);
+                if (view != null) {
+                    if (orders.isEmpty()) {
+                        view.showNoOrders();
+                    } else {
+                        view.showOrders(orders);
+                    }
                 }
             }
 
@@ -59,9 +78,9 @@ public class userOrderPresenter {
     }
 
     public void removeOrder(Order order) {
-        String userId = FirebaseAuth.getInstance().getUid();
+        String userId = repo.getUid();
         if (userId == null || order.getFirebaseKey() == null) {
-            view.showError("Could not remove order.");
+            if (view != null) view.showError("Could not remove order.");
             return;
         }
 
@@ -71,15 +90,17 @@ public class userOrderPresenter {
                 .child(order.getFirebaseKey());
 
         orderRef.removeValue().addOnCompleteListener(task -> {
-            if (task.isSuccessful()) {
-                view.showSuccess("Order removed.");
-            } else {
-                view.showError("Failed to remove order.");
+            if (view != null) {
+                if (task.isSuccessful()) {
+                    view.showSuccess("Order removed.");
+                } else {
+                    view.showError("Failed to remove order.");
+                }
             }
         });
     }
 
     public void onBackClick() {
-        view.navigateBack();
+        if (view != null) view.navigateBack();
     }
 }

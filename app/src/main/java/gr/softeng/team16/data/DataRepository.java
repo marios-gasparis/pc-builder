@@ -138,4 +138,10 @@ public interface DataRepository {
      * @param cart The cart to clear.
      */
     void clearUserCart (Cart cart);
+
+    /**
+     * Retrieves the user's ID.
+     * @return The user's ID.
+     */
+    String getUid();
 }

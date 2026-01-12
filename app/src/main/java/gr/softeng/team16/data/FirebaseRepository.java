@@ -264,6 +264,11 @@ public class FirebaseRepository implements DataRepository{
         });
     }
 
+    @Override
+    public String getUid() {
+        return FirebaseAuth.getInstance().getUid();
+    }
+
 
     @Override
     public void saveBuild(Build build) {
