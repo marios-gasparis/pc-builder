@@ -2,6 +2,7 @@ package gr.softeng.team16.view.cart.cartView;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -11,22 +12,26 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.ArrayList;
 import java.util.Locale;
 
 import gr.softeng.team16.R;
 import gr.softeng.team16.domain.Cart;
-import gr.softeng.team16.view.build.BuildPresenter;
 import gr.softeng.team16.view.cart.personalDetails.fillPersonalDetailsActivity;
 import gr.softeng.team16.view.home.HomeActivity;
 
-public class CartActivity extends AppCompatActivity {
+public class CartActivity extends AppCompatActivity implements CartView {
 
-    private Cart cart;
     private CartAdapter adapter;
     private TextView totalPriceText;
+    private RecyclerView recyclerView;
+
+    private CartViewModel viewModel;
+    private CartPresenter presenter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -39,72 +44,76 @@ public class CartActivity extends AppCompatActivity {
             return insets;
         });
 
-        //cart = BuildPresenter.getInstance().getCart();
+        // Initialize Presenter
+        viewModel = new ViewModelProvider(this).get(CartViewModel.class);
+        presenter = viewModel.getPresenter();
+        presenter.setView(this);
 
         totalPriceText = findViewById(R.id.total_price_text);
-
-        RecyclerView recyclerView = findViewById(R.id.cart_recycler_view);
+        recyclerView = findViewById(R.id.cart_recycler_view);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        
-        adapter = new CartAdapter(cart.getProductList(), new CartAdapter.Listener() {
+
+        // Initialize empty adapter first
+        adapter = new CartAdapter(new ArrayList<>(), new CartAdapter.Listener() {
             @Override
             public void onIncrease(int position) {
-                cart.increaseQuantity(cart.getProductList().get(position));
-                adapter.notifyItemChanged(position);
-                updateTotalPrice();
+                presenter.increaseQuantity(position);
             }
 
             @Override
             public void onDecrease(int position) {
-                cart.decreaseQuantity(cart.getProductList().get(position));
-                if (cart.getProductList().size() < adapter.getItemCount()) {
-                    adapter.notifyDataSetChanged();
-                } else {
-                    adapter.notifyItemChanged(position);
-                }
-                updateTotalPrice();
+                presenter.decreaseQuantity(position);
             }
 
             @Override
             public void onRemove(int position) {
-                cart.removeFromCart(cart.getProductList().get(position));
-                adapter.notifyDataSetChanged();
-                updateTotalPrice();
+                presenter.removeFromCart(position);
             }
         });
-        
         recyclerView.setAdapter(adapter);
 
+        // Buttons
         Button btnBackToHome = findViewById(R.id.btnBackToHome);
-        btnBackToHome.setOnClickListener(v -> {
-            startActivity(new Intent(this, HomeActivity.class));
-            finish();
-        });
+        if (btnBackToHome != null) {
+            btnBackToHome.setOnClickListener(v -> {
+                startActivity(new Intent(this, HomeActivity.class));
+                finish();
+            });
+        }
 
         Button btnCheckout = findViewById(R.id.btnCheckout);
-        btnCheckout.setOnClickListener(v -> {
-            if (cart.getProductList().isEmpty()) {
-                Toast.makeText(this, "Cart is empty!", Toast.LENGTH_SHORT).show();
-            } else {
-                Intent intent = new Intent(this, fillPersonalDetailsActivity.class);
-                startActivity(intent);
-            }
-        });
+        if (btnCheckout != null) {
+            btnCheckout.setOnClickListener(v -> {
+                if (presenter.getCart().getProductList().isEmpty()) {
+                    Toast.makeText(this, "Cart is empty!", Toast.LENGTH_SHORT).show();
+                } else {
+                    Intent intent = new Intent(this, fillPersonalDetailsActivity.class);
+                    startActivity(intent);
+                }
+            });
+        }
+
+        // Trigger data load
+        presenter.loadCart();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        // Refresh the list and total price every time the activity comes to the foreground
-        if (adapter != null) {
-            adapter.notifyDataSetChanged();
-        }
-        updateTotalPrice();
+        presenter.loadCart();
     }
 
-    private void updateTotalPrice() {
-        if (totalPriceText != null && cart != null) {
-            totalPriceText.setText(String.format(Locale.US, "%.2f€", cart.getTotalPrice()));
+    @Override
+    public void updateTotalPrice() {
+        if (totalPriceText != null && presenter.getCart() != null) {
+            totalPriceText.setText(String.format(Locale.US, "%.2f€", presenter.getCart().getTotalPrice()));
+        }
+    }
+
+    @Override
+    public void showCart() {
+        if (adapter != null && presenter.getCart() != null) {
+            adapter.updateCart(presenter.getCart().getProductList());
         }
     }
 }

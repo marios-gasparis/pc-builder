@@ -1,5 +1,7 @@
 package gr.softeng.team16.domain;
 
+import java.util.Objects;
+
 public class OrderLine {
 
     private int quantity;
@@ -33,5 +35,17 @@ public class OrderLine {
 
     public void setProduct(Product product) {
         this.product = product;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        OrderLine orderLine = (OrderLine) o;
+        return Objects.equals(product, orderLine.product);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(product);
     }
 }

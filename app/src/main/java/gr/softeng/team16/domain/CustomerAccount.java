@@ -21,7 +21,7 @@ public class CustomerAccount {
         this.name = name;
         this.username = username;
         this.email = email;
-        this.cart = Cart.getInstance();
+        this.cart = new Cart();
         this.address = address;
         this.cardList = new ArrayList<>();
         this.orders = new ArrayList<>();

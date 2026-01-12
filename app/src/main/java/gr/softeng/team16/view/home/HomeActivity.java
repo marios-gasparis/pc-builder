@@ -11,8 +11,10 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import gr.softeng.team16.R;
+import gr.softeng.team16.data.FirebaseRepository;
 import gr.softeng.team16.view.SavedBuilds.SavedBuildsActivity;
 import gr.softeng.team16.view.build.BuildActivity;
+import gr.softeng.team16.view.cart.cartView.CartPresenter;
 import gr.softeng.team16.view.componentList.ComponentListActivity;
 import gr.softeng.team16.view.offeredBuilds.OfferedBuildsActivity;
 import gr.softeng.team16.view.orders.userOrders.userOrderActivity;
@@ -33,6 +35,7 @@ public class HomeActivity extends AppCompatActivity {
             return insets;
         });
 
+        CartPresenter.getInstance().setRepo(FirebaseRepository.getInstance());
         ImageButton btnBuild = findViewById(R.id.btnBuild);
         btnBuild.setOnClickListener(v -> startActivity(new Intent(this, BuildActivity.class)));
 

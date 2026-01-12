@@ -8,6 +8,7 @@ import gr.softeng.team16.domain.Cart;
 import gr.softeng.team16.domain.Order;
 import gr.softeng.team16.domain.PaymentService;
 import gr.softeng.team16.view.build.BuildPresenter;
+import gr.softeng.team16.view.cart.cartView.CartPresenter;
 
 public class paymentByCardPresenter {
 
@@ -72,7 +73,7 @@ public class paymentByCardPresenter {
             return;
         }
 
-        Cart cart = BuildPresenter.getInstance().getCart();
+        Cart cart = CartPresenter.getInstance().getCart();
         if (cart.getProductList().isEmpty()) {
             return;
         }
@@ -87,7 +88,7 @@ public class paymentByCardPresenter {
         
         ordersRef.push().setValue(order).addOnCompleteListener(task -> {
             if (task.isSuccessful()) {
-                cart.clearCart();
+                CartPresenter.getInstance().clearCart();
                 view.showPaymentSuccess("Order placed successfully!");
                 view.returnToHomeScreen();
             }

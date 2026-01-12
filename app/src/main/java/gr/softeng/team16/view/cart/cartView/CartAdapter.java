@@ -83,6 +83,12 @@ public class CartAdapter extends RecyclerView.Adapter<CartAdapter.ViewHolder> {
             btnRemove = itemView.findViewById(R.id.btnRemove);
         }
     }
+
+    public void updateCart(List <OrderLine> newCartItems){
+        items.clear();
+        items.addAll(newCartItems);
+        notifyDataSetChanged();
+    }
 }
 
 // Note CartAdapter is needed to represent all the items in the cart as cart_items (same for all the adapters used)

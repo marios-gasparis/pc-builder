@@ -1,9 +1,15 @@
 package gr.softeng.team16.view.cart.cartView;
 
+import androidx.lifecycle.ViewModel;
+
 import gr.softeng.team16.view.cart.payByCard.paymentByCardPresenter;
 
-public class CartViewModel {
+public class CartViewModel extends ViewModel {
     private CartPresenter presenter;
+
+    public CartViewModel() {
+        this.presenter = CartPresenter.getInstance();
+    }
 
     /**
      * Provides the current instance of the CartPresenter.

@@ -216,6 +216,14 @@ public class FirebaseRepository implements DataRepository{
     }
 
     @Override
+    public void clearUserCart(Cart cart) {
+        String uid = FirebaseAuth.getInstance().getUid();
+        if (uid == null) return;
+        DatabaseReference userCartRef = usersRef.child(uid).child("cart");
+        userCartRef.removeValue();
+    }
+
+    @Override
     public void addProductToCart(OrderLine orderline) {
         String uid = FirebaseAuth.getInstance().getUid();
         if (uid == null) return;

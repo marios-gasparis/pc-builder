@@ -9,14 +9,7 @@ public class Cart {
     private int numOfProducts;
     private List<OrderLine> productList;
 
-    public static Cart getInstance() {
-        if (instance == null) {
-            instance = new Cart();
-        }
-        return instance;
-    }
-
-    private Cart() {
+    public Cart() {
         this.totalPrice = 0.0;
         this.numOfProducts = 0;
         this.productList = new ArrayList<>();

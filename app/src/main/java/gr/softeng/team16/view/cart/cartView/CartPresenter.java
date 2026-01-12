@@ -1,17 +1,24 @@
 package gr.softeng.team16.view.cart.cartView;
 
+import java.util.List;
+
+import gr.softeng.team16.data.DataRepository;
+import gr.softeng.team16.data.FirebaseRepository;
+import gr.softeng.team16.data.LoadCallback;
 import gr.softeng.team16.domain.Cart;
-import gr.softeng.team16.domain.Component;
 import gr.softeng.team16.domain.OrderLine;
-import gr.softeng.team16.domain.Product;
+import com.google.firebase.database.DatabaseError;
 
 public class CartPresenter {
 
     private static CartPresenter instance;
-    private final Cart cart;
+    private Cart cart;
+    private CartView view;
+
+    private DataRepository repo;
 
     CartPresenter() {
-        this.cart = Cart.getInstance();
+        this.cart = new Cart();
     }
 
     public static CartPresenter getInstance() {
@@ -21,20 +28,94 @@ public class CartPresenter {
         return instance;
     }
 
-    /**
-     * Adds an individual component to the singleton cart.
-     * @param orderLine The component to add.
-     * @return true if added successfully.
-     */
+    public void setView(CartView view) {
+        this.view = view;
+    }
+
+    public void loadCart() {
+        repo.getCart(new LoadCallback<List<OrderLine>>() {
+            @Override
+            public void onLoaded(List<OrderLine> result) {
+                cart = new Cart();
+                for (OrderLine line : result) {
+                    cart.addToCart(line);
+                }
+                if (view != null) {
+                    view.showCart();
+                    view.updateTotalPrice();
+                }
+            }
+
+            @Override
+            public void onError(DatabaseError error) {
+                // Handle error
+            }
+        });
+    }
+
     public boolean addToCart(OrderLine orderLine) {
         if (orderLine == null) return false;
-        cart.addToCart(orderLine);
+        for (OrderLine line : cart.getProductList()) {
+            if (line.equals(orderLine)) {
+                increaseQuantity(cart.getProductList().indexOf(orderLine));
+                return true;
+            }
+        }
+        repo.addProductToCart(orderLine);
         return true;
+    }
+
+    public void increaseQuantity(int position) {
+        OrderLine line = cart.getProductList().get(position);
+        cart.increaseQuantity(line);
+        // Sync with DB if needed
+        repo.addProductToCart(line);
+        if (view != null) {
+            view.showCart();
+            view.updateTotalPrice();
+        }
+    }
+
+    public void decreaseQuantity(int position) {
+        OrderLine line = cart.getProductList().get(position);
+        cart.decreaseQuantity(line);
+        repo.addProductToCart(line);
+        if (view != null) {
+            view.showCart();
+            view.updateTotalPrice();
+        }
+    }
+
+    public void removeFromCart(int position) {
+        OrderLine line = cart.getProductList().get(position);
+        cart.removeFromCart(line);
+        repo.removeProductFromCart(line);
+        if (view != null) {
+            view.showCart();
+            view.updateTotalPrice();
+        }
+    }
+
+    public Cart getCart() {
+        return cart;
+    }
+
+    public void setCart(Cart cart) {
+        this.cart = cart;
+    }
+
+    public void setRepo(FirebaseRepository repo) {
+        this.repo = repo;
+    }
+
+    public DataRepository getRepo() {
+        return repo;
     }
 
     public void clearCart() {
         cart.clearCart();
-    }
+        repo.clearUserCart(cart);
 
+    }
 
 }

@@ -132,4 +132,10 @@ public interface DataRepository {
      * @param build The build to delete.
      */
     void deleteOfferedBuild(Build build);
+
+    /**
+     * Clears the user's cart.
+     * @param cart The cart to clear.
+     */
+    void clearUserCart (Cart cart);
 }
