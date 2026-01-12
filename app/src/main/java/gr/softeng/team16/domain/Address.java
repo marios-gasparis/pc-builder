@@ -16,6 +16,8 @@ public class Address implements Serializable {
         this.zipcode = zipcode;
     }
 
+    public Address() {}
+
     /**
      * Checks if city name contains only letters and spaces.
      */

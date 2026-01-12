@@ -3,6 +3,8 @@ package gr.softeng.team16.view.cart.payByCard;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DatabaseReference;
 
+import gr.softeng.team16.data.DataRepository;
+import gr.softeng.team16.domain.Address;
 import gr.softeng.team16.domain.Cart;
 import gr.softeng.team16.domain.Order;
 import gr.softeng.team16.domain.PaymentService;
@@ -12,15 +14,9 @@ import gr.softeng.team16.view.cart.cartView.CartPresenter;
 public class paymentByCardPresenter {
 
     private paymentByCardView view;
-    private DatabaseReference database;
-    private FirebaseAuth auth;
+    private DataRepository repo;
 
     public paymentByCardPresenter() {
-    }
-
-    public void initFirebase(DatabaseReference db, FirebaseAuth auth) {
-        this.database = db;
-        this.auth = auth;
     }
 
     public void setView(paymentByCardView view) {
@@ -65,5 +61,9 @@ public class paymentByCardPresenter {
 
     public void onCancelClick() {
         view.navigateToPreviousPage();
+    }
+
+    public void onPayClick(String cardNumber, String cardHolder, String expDate, String cvc, Address address) {
+        CartPresenter.getInstance().placeOrder(address);
     }
 }

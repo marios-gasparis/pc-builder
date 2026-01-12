@@ -21,6 +21,8 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
 import gr.softeng.team16.R;
+import gr.softeng.team16.domain.Address;
+import gr.softeng.team16.view.cart.cartView.CartPresenter;
 import gr.softeng.team16.view.cart.personalDetails.fillPersonalDetailsActivity;
 import gr.softeng.team16.view.home.HomeActivity;
 
@@ -32,6 +34,7 @@ public class paymentByCardActivity extends AppCompatActivity implements paymentB
     private EditText cardHolderInput;
     private EditText expDateInput;
     private EditText CVCInput;
+    private Address address;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,6 +46,14 @@ public class paymentByCardActivity extends AppCompatActivity implements paymentB
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        String zipcode = getIntent().getStringExtra("zipCode");
+        String city = getIntent().getStringExtra("city");
+        String fullAddress = getIntent().getStringExtra("address");
+
+        address = new Address(city, fullAddress.split(" ")[0], Integer.parseInt(fullAddress.split(" ")[1]), zipcode);
+
+        // Initialize buttons
 
         Button btnPayConfirm = findViewById(R.id.btnPayConfirm);
         btnPayConfirm.setOnClickListener(v -> confirmPay());
@@ -63,11 +74,6 @@ public class paymentByCardActivity extends AppCompatActivity implements paymentB
         presenter = viewModel.getPresenter();
         presenter.setView(this);
 
-        //Set up Firebase instances to be used by the presenter.
-        DatabaseReference db = FirebaseDatabase.getInstance().getReference();
-        FirebaseAuth auth = FirebaseAuth.getInstance();
-
-        presenter.initFirebase(db, auth);
 
         setupListeners();
     } //end of onCreate
@@ -134,6 +140,7 @@ public class paymentByCardActivity extends AppCompatActivity implements paymentB
         }
 
         if (!hasError) {
+            presenter.onPayClick(cardNumber, cardHolder, expDate, CVC, address);
             setResult(RESULT_OK);
             finish();
         }

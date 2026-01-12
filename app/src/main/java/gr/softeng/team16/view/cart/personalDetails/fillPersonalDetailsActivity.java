@@ -215,14 +215,11 @@ public class fillPersonalDetailsActivity extends AppCompatActivity implements fi
         String zipCode = zipCodeInput.getText().toString().trim();
         String email = emailInput.getText().toString().trim();
 
-        Address billingAddress = new Address(city, fullAddress.split(" ")[0], Integer.parseInt(fullAddress.split(" ")[1]), zipCode);
-
         Intent intent = new Intent(this, paymentByCardActivity.class);
+        intent.putExtra("address", fullAddress);
+        intent.putExtra("city", city);
+        intent.putExtra("zipCode", zipCode);
         startActivity(intent);
-
-        Intent returnIntent = new Intent();
-        returnIntent.putExtra("address", billingAddress);
-        setResult(Activity.RESULT_OK, returnIntent);
         finish();
     }
 

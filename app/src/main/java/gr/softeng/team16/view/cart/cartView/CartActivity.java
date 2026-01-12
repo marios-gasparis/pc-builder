@@ -38,19 +38,6 @@ public class CartActivity extends AppCompatActivity implements CartView {
     private CartViewModel viewModel;
     private CartPresenter presenter;
 
-    private final ActivityResultLauncher<Intent> personalDetailsLauncher = registerForActivityResult(
-            new ActivityResultContracts.StartActivityForResult(), result -> {
-                if (result.getResultCode() == Activity.RESULT_OK) {
-                    Intent data = result.getData();
-                    if (data != null) {
-                        Address billingAddress = data.getParcelableExtra("billingAddress");
-
-                        presenter.placeOrder(billingAddress);
-                    }
-                }
-            }
-    );
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -144,6 +131,6 @@ public class CartActivity extends AppCompatActivity implements CartView {
 
     private void checkout() {
         Intent intent = new Intent(this, fillPersonalDetailsActivity.class);
-        personalDetailsLauncher.launch(intent);
+        startActivity(intent);
     }
 }

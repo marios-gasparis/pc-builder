@@ -1,7 +1,5 @@
 package gr.softeng.team16.view.cart.cartView;
 
-import android.provider.ContactsContract;
-
 import java.util.List;
 
 import gr.softeng.team16.data.DataRepository;

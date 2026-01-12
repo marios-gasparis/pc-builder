@@ -50,7 +50,7 @@ public class BuildPresenter {
              if (view != null) {
                  currentBuild.setName(view.getBuildName());
              }
-             //CartPresenter.getInstance().addToCart(new OrderLine(new Build(currentBuild)));
+             CartPresenter.getInstance().addToCart(new OrderLine(new Build(currentBuild)));
              return true;
         }
         return false;
