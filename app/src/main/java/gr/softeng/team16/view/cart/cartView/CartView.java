@@ -13,4 +13,5 @@ public interface CartView {
     void showCart();
 
 
+    void showSuccess(String s);
 }

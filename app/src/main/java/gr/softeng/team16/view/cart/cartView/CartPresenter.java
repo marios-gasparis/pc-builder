@@ -1,11 +1,14 @@
 package gr.softeng.team16.view.cart.cartView;
 
+import android.provider.ContactsContract;
+
 import java.util.List;
 
 import gr.softeng.team16.data.DataRepository;
-import gr.softeng.team16.data.FirebaseRepository;
 import gr.softeng.team16.data.LoadCallback;
+import gr.softeng.team16.domain.Address;
 import gr.softeng.team16.domain.Cart;
+import gr.softeng.team16.domain.Order;
 import gr.softeng.team16.domain.OrderLine;
 import com.google.firebase.database.DatabaseError;
 
@@ -104,7 +107,7 @@ public class CartPresenter {
         this.cart = cart;
     }
 
-    public void setRepo(FirebaseRepository repo) {
+    public void setRepo(DataRepository repo) {
         this.repo = repo;
     }
 
@@ -118,4 +121,17 @@ public class CartPresenter {
 
     }
 
+    public void placeOrder(Address billingAddress) {
+        if (billingAddress == null) return;
+        Order order = new Order(cart.getNumOfProducts(), cart.getTotalPrice());
+        order.setLines(cart.getProductList());
+        order.setAddress(billingAddress);
+        order.setStatus("PENDING ORDER");
+        repo.addOrder(order);
+        clearCart();
+        loadCart();
+        if (view != null) {
+            view.showSuccess("Order placed successfully!");
+        }
+    }
 }

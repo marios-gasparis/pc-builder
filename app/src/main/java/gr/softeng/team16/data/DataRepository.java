@@ -144,4 +144,6 @@ public interface DataRepository {
      * @return The user's ID.
      */
     String getUid();
+
+    void addOrder(Order order);
 }

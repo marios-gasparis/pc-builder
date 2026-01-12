@@ -277,6 +277,28 @@ public class FirebaseRepository implements DataRepository{
         return FirebaseAuth.getInstance().getUid();
     }
 
+    @Override
+    public void addOrder(Order order) {
+        String uid = FirebaseAuth.getInstance().getUid();
+        if (uid == null) return;
+
+        usersRef.child(uid).child("account").addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                CustomerAccount account = snapshot.getValue(CustomerAccount.class);
+                order.setCustomerAccount(account);
+
+                DatabaseReference orderRef = usersRef.child(uid).child("orders").push();
+                order.setFirebaseKey(orderRef.getKey());
+                orderRef.setValue(order);
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+            }
+        });
+    }
+
 
     @Override
     public void saveBuild(Build build) {

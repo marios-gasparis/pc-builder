@@ -135,6 +135,8 @@ public class paymentByCardActivity extends AppCompatActivity implements paymentB
 
         if (!hasError) {
             presenter.onConfirmPayClick(cardNumber, cardHolder, expDate, CVC);
+            setResult(RESULT_OK);
+            finish();
         }
     }
 

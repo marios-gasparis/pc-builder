@@ -1,5 +1,6 @@
 package gr.softeng.team16.view.cart.cartView;
 
+import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -8,6 +9,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -20,7 +23,9 @@ import java.util.ArrayList;
 import java.util.Locale;
 
 import gr.softeng.team16.R;
+import gr.softeng.team16.domain.Address;
 import gr.softeng.team16.domain.Cart;
+import gr.softeng.team16.domain.Order;
 import gr.softeng.team16.view.cart.personalDetails.fillPersonalDetailsActivity;
 import gr.softeng.team16.view.home.HomeActivity;
 
@@ -32,6 +37,19 @@ public class CartActivity extends AppCompatActivity implements CartView {
 
     private CartViewModel viewModel;
     private CartPresenter presenter;
+
+    private final ActivityResultLauncher<Intent> personalDetailsLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (result.getResultCode() == Activity.RESULT_OK) {
+                    Intent data = result.getData();
+                    if (data != null) {
+                        Address billingAddress = data.getParcelableExtra("billingAddress");
+
+                        presenter.placeOrder(billingAddress);
+                    }
+                }
+            }
+    );
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -90,8 +108,7 @@ public class CartActivity extends AppCompatActivity implements CartView {
                 if (presenter.getCart().getProductList().isEmpty()) {
                     Toast.makeText(this, "Cart is empty!", Toast.LENGTH_SHORT).show();
                 } else {
-                    Intent intent = new Intent(this, fillPersonalDetailsActivity.class);
-                    startActivity(intent);
+                    checkout();
                 }
             });
         }
@@ -107,6 +124,11 @@ public class CartActivity extends AppCompatActivity implements CartView {
     }
 
     @Override
+    public void showSuccess(String message) {
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+    }
+
+    @Override
     public void updateTotalPrice() {
         if (totalPriceText != null && presenter.getCart() != null) {
             totalPriceText.setText(String.format(Locale.US, "%.2f€", presenter.getCart().getTotalPrice()));
@@ -118,5 +140,10 @@ public class CartActivity extends AppCompatActivity implements CartView {
         if (adapter != null && presenter.getCart() != null) {
             adapter.updateCart(presenter.getCart().getProductList());
         }
+    }
+
+    private void checkout() {
+        Intent intent = new Intent(this, fillPersonalDetailsActivity.class);
+        personalDetailsLauncher.launch(intent);
     }
 }

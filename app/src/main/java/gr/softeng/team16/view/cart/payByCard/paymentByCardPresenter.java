@@ -90,7 +90,6 @@ public class paymentByCardPresenter {
             if (task.isSuccessful()) {
                 CartPresenter.getInstance().clearCart();
                 view.showPaymentSuccess("Order placed successfully!");
-                view.returnToHomeScreen();
             }
         });
     }
