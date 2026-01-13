@@ -20,6 +20,7 @@ import gr.softeng.team16.view.Login.LoginActivity;
 import gr.softeng.team16.view.build.BuildActivity;
 import gr.softeng.team16.view.componentList.ComponentListActivity;
 import gr.softeng.team16.view.offeredBuilds.OfferedBuildsActivity;
+import gr.softeng.team16.view.orders.adminOrders.AdminOrdersActivity;
 
 public class AdminHomeActivity extends AppCompatActivity {
 
@@ -45,7 +46,9 @@ public class AdminHomeActivity extends AppCompatActivity {
 
 
         ImageButton btnOrders = findViewById(R.id.btnOrders);
-        btnOrders.setOnClickListener(v -> {});
+        btnOrders.setOnClickListener(v -> {
+            startActivity(new Intent(this, AdminOrdersActivity.class));
+        });
 
         ImageButton btnLogout = findViewById(R.id.btnLogoutAdmin);
         btnLogout.setOnClickListener(v -> {

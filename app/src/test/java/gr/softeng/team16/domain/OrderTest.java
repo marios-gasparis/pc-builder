@@ -51,7 +51,7 @@ public class OrderTest {
     @Test
     public void processPayment_CardPasses() {
         order.processPayment(card);
-        assertEquals("PENDING APPROVAL", order.getStatus());
+        assertEquals("PENDING ORDER", order.getStatus());
 
     }
 

@@ -121,7 +121,7 @@ public class CartPresenter {
 
     public void placeOrder(Address billingAddress) {
         if (billingAddress == null) return;
-        Order order = new Order(cart.getNumOfProducts(), cart.getTotalPrice());
+        Order order = new Order(cart.getProductList(), null, billingAddress);
         order.setLines(cart.getProductList());
         order.setAddress(billingAddress);
         order.setStatus("PENDING ORDER");

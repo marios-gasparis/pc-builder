@@ -278,6 +278,26 @@ public class FirebaseRepository implements DataRepository{
     }
 
     @Override
+    public void acceptOrder(Order order) {
+        usersRef.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                for (DataSnapshot userSnapshot : snapshot.getChildren()) {
+                    DataSnapshot ordersSnapshot = userSnapshot.child("orders");
+                    if (ordersSnapshot.hasChild(order.getFirebaseKey())) {
+                        ordersSnapshot.child(order.getFirebaseKey()).child("status").getRef().setValue("ACCEPTED");
+                        return;
+                    }
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+            }
+        });
+    }
+
+    @Override
     public void addOrder(Order order) {
         String uid = FirebaseAuth.getInstance().getUid();
         if (uid == null) return;
@@ -287,6 +307,15 @@ public class FirebaseRepository implements DataRepository{
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 CustomerAccount account = snapshot.getValue(CustomerAccount.class);
                 order.setCustomerAccount(account);
+                getOrderNextId(new LoadCallback<Integer>() {
+                    @Override
+                    public void onLoaded(Integer result) {
+                        order.setOrderId(result);
+                    }
+                    @Override
+                    public void onError(DatabaseError error) {
+                    }
+                });
 
                 DatabaseReference orderRef = usersRef.child(uid).child("orders").push();
                 order.setFirebaseKey(orderRef.getKey());
@@ -297,6 +326,55 @@ public class FirebaseRepository implements DataRepository{
             public void onCancelled(@NonNull DatabaseError error) {
             }
         });
+    }
+
+    @Override
+    public void getOrders(LoadCallback<List<Order>> callback) {
+        usersRef.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                List<Order> allOrders = new ArrayList<>();
+                for (DataSnapshot userSnapshot : snapshot.getChildren()) {
+                    DataSnapshot ordersSnapshot = userSnapshot.child("orders");
+                    for (DataSnapshot orderSnapshot : ordersSnapshot.getChildren()) {
+                        Order order = orderSnapshot.getValue(Order.class);
+                        if (order != null) {
+                            order.setFirebaseKey(orderSnapshot.getKey());
+                            allOrders.add(order);
+                        }
+                    }
+                }
+                callback.onLoaded(allOrders);
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                callback.onError(error);
+            }
+        });
+    }
+
+    @Override
+    public void getOrderNextId(LoadCallback<Integer> callback) {
+        DatabaseReference orderNextIdRef = regref.child("system").child("order_next_id");
+        orderNextIdRef.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                Integer currentId = snapshot.getValue(Integer.class);
+                if (currentId != null) {
+                    orderNextIdRef.setValue(currentId + 1);
+                    callback.onLoaded(currentId);
+                } else {
+                    callback.onError(null);
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                callback.onError(error);
+            }
+        });
+
     }
 
 
@@ -505,5 +583,3 @@ public class FirebaseRepository implements DataRepository{
 
 
 }
-
-

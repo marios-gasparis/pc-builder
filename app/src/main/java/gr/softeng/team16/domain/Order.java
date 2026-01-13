@@ -1,17 +1,19 @@
 package gr.softeng.team16.domain;
 
 import com.google.firebase.database.Exclude;
+
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Order {
+public class Order implements Serializable {
 
     private static int nextOrderId = 67;
     private int orderId;
     private int numOfProducts;
     private double totalPrice;
     private String status;
-    private List<OrderLine> lines = new ArrayList<>();
+    private List<OrderLine> lines;
     private CustomerAccount customerAccount;
     private Address address;
     private String firebaseKey; // Added to track which order to delete
@@ -51,7 +53,7 @@ public class Order {
     public void processPayment(Card card) {
         boolean paymentSuccessful = this.paymentService.processPayment(card);
         if (paymentSuccessful) {
-            this.status = "PENDING APPROVAL";
+            this.status = "PENDING ORDER";
         } else {
             this.status = "PAYMENT FAILED";
         }
@@ -83,7 +85,13 @@ public class Order {
     }
 
     public void setLines(List<OrderLine> lines) {
-        this.lines = lines;
+        this.lines = new ArrayList<>(lines);
+        this.numOfProducts = 0;
+        this.totalPrice = 0.0;
+        for (OrderLine line : lines) {
+            this.numOfProducts += line.getQuantity();
+            this.totalPrice += line.getProduct().getPrice() * line.getQuantity();
+        }
     }
 
     public int getNumOfProducts() {

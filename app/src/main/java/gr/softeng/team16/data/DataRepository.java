@@ -7,7 +7,7 @@ import gr.softeng.team16.domain.*;
 
 public interface DataRepository {
 
-   /**
+    /**
      * Callback interface for loading data asynchronously.
      * @param callback The type of data to be loaded.
      */
@@ -145,5 +145,16 @@ public interface DataRepository {
      */
     String getUid();
 
+    /**
+    * Adds an order to the repository.
+    * @param order The order to add.
+    */
     void addOrder(Order order);
+
+    void getOrders(LoadCallback<List<Order>> callback);
+
+    void getOrderNextId(LoadCallback<Integer> callback);
+
+    void acceptOrder(Order order);
+
 }

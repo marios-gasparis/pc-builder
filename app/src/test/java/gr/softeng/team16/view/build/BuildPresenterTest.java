@@ -18,6 +18,7 @@ import gr.softeng.team16.data.LoadCallback;
 import gr.softeng.team16.domain.*;
 import gr.softeng.team16.util.BuildMother;
 import gr.softeng.team16.util.LocalRepository;
+import gr.softeng.team16.view.cart.cartView.CartPresenter;
 
 public class BuildPresenterTest {
 
@@ -38,6 +39,7 @@ public class BuildPresenterTest {
         presenter = BuildPresenter.getInstance();
         view = new BuildViewStub();
         repo = new LocalRepository();
+        CartPresenter.getInstance().setRepo(repo);
         presenter.setView(view);
         presenter.setRepo(repo);
     }

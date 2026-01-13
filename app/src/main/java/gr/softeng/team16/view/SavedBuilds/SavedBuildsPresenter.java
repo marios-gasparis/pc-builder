@@ -92,7 +92,7 @@ public class SavedBuildsPresenter {
 
 
     public void addToCart(Build build) {
-        CartPresenter.getInstance().addToCart(new OrderLine(new Product(build)));
+        CartPresenter.getInstance().addToCart(new OrderLine(build));
         view.showError("Product added to cart");
     }
 }
