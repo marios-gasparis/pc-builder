@@ -33,14 +33,23 @@ public class LocalRepository implements DataRepository {
     private List<Storage> storageList;
     private List<PSU> psuList;
     private List<Build> buildList;
-    private List<Order> orderList;
 
     private boolean isSuccessful = true;
     private String emailtoReturn = "test@email.com";
+
     private boolean usernameAvailable = true;
+
     private boolean authShouldSucceed = true;
+
     private boolean emailAvailable = true;
+
     private List<Build> buildsToReturn = new ArrayList<>();
+
+    private List<OrderLine> productsToReturn = new ArrayList<>();
+
+    private List<Order> orderList = new ArrayList<>();
+
+
     private boolean deleteShouldSucceed = true;
 
     public LocalRepository() {
@@ -54,20 +63,30 @@ public class LocalRepository implements DataRepository {
         this.psuList = new ArrayList<>(BuildMother.generatePSUList());
 
         this.buildList = new ArrayList<>(BuildMother.generateBuildList());
-        this.orderList = new ArrayList<>();
     }
 
     public void setSuccessful(boolean successful) { isSuccessful = successful; }
     public void setEmailtoReturn(String email) { this.emailtoReturn = email; }
     public void setUsernameAvailable(boolean available) { this.usernameAvailable = available; }
-    public void setAuthSuccessful(boolean status) { this.authShouldSucceed = status; }
-    public void setEmailAvailable(boolean available) { this.emailAvailable = available; }
-    public void setBuildsToReturn(List<Build> builds) { this.buildsToReturn = builds; }
-    public void setDeleteShouldSucceed(boolean status) { this.deleteShouldSucceed = status; }
 
-    public List<Order> getOrderList() {
+    public void setAuthSuccessful(boolean status) { this.authShouldSucceed = status; }
+
+    public void setEmailAvailable(boolean available) { this.emailAvailable = available; }
+
+    public void setBuildsToReturn(List<Build> builds) {
+        this.buildsToReturn = builds;
+    }
+
+    public void setCartToReturn(List<OrderLine> products) {this.productsToReturn= products;}
+
+    public void setDeleteShouldSucceed(boolean status) {
+        this.deleteShouldSucceed = status;
+    }
+
+    public  List<Order> getOrderList(){
         return orderList;
     }
+
 
     @Override
     public void getEmailByUsername(String username, LoadCallback<String> callback) {
@@ -142,13 +161,30 @@ public class LocalRepository implements DataRepository {
     }
 
     @Override
-    public void addProductToCart(OrderLine orderline) { }
+    public void addProductToCart(OrderLine orderline) {
+        if (orderline == null) return;
+        productsToReturn.add(orderline);
+
+    }
+
+    public List<OrderLine> getAddedProducts() {
+        return productsToReturn;
+    }
 
     @Override
-    public void removeProductFromCart(OrderLine orderline) { }
+    public void removeProductFromCart(OrderLine orderline) {
+
+    }
 
     @Override
-    public void getCart(LoadCallback<List<OrderLine>> callback) { }
+    public void getCart(LoadCallback<List<OrderLine>> callback) {
+        if (isSuccessful) {
+            callback.onLoaded(productsToReturn);
+        } else {
+            callback.onError(null);
+        }
+
+    }
 
     @Override
     public void saveBuild(Build build) {
@@ -227,7 +263,13 @@ public class LocalRepository implements DataRepository {
     }
 
     @Override
-    public void clearUserCart(Cart cart) { }
+    public void clearUserCart(Cart cart) {
+        if (cart != null) {
+            cart.clearCart();
+        }
+        productsToReturn.clear();
+
+    }
 
     @Override
     public String getUid() {
@@ -267,6 +309,11 @@ public class LocalRepository implements DataRepository {
             }
         }
     }
+
+    public int getNumOfOrders() {
+        return orderList.size();
+    }
+
 
     public void clearOfferedBuilds() {
         buildList.clear();

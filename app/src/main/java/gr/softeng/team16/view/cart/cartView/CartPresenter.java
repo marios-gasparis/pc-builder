@@ -3,6 +3,7 @@ package gr.softeng.team16.view.cart.cartView;
 import java.util.List;
 
 import gr.softeng.team16.data.DataRepository;
+import gr.softeng.team16.data.FirebaseRepository;
 import gr.softeng.team16.data.LoadCallback;
 import gr.softeng.team16.domain.Address;
 import gr.softeng.team16.domain.Cart;
@@ -18,15 +19,20 @@ public class CartPresenter {
 
     private DataRepository repo;
 
-    CartPresenter() {
+    public CartPresenter(DataRepository repo) {
         this.cart = new Cart();
+        this.repo = repo;
     }
 
     public static CartPresenter getInstance() {
         if (instance == null) {
-            instance = new CartPresenter();
+            instance = new CartPresenter(FirebaseRepository.getInstance());
         }
         return instance;
+    }
+
+    public static void setInstance(CartPresenter presenter) {
+        instance = presenter;
     }
 
     public void setView(CartView view) {
@@ -49,7 +55,11 @@ public class CartPresenter {
 
             @Override
             public void onError(DatabaseError error) {
-                // Handle error
+                if (view != null) {
+
+                    String message = (error != null) ? error.getMessage() : "Unknown database error";
+                    view.showError(message);
+                }
             }
         });
     }
@@ -62,6 +72,7 @@ public class CartPresenter {
                 return true;
             }
         }
+        cart.addToCart(orderLine);
         repo.addProductToCart(orderLine);
         return true;
     }
@@ -121,7 +132,7 @@ public class CartPresenter {
 
     public void placeOrder(Address billingAddress) {
         if (billingAddress == null) return;
-        Order order = new Order(cart.getProductList(), null, billingAddress);
+        Order order = new Order(cart.getNumOfProducts(), cart.getTotalPrice());
         order.setLines(cart.getProductList());
         order.setAddress(billingAddress);
         order.setStatus("PENDING ORDER");

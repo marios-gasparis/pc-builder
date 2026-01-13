@@ -12,6 +12,15 @@ public interface CartView {
      */
     void showCart();
 
+    /**
+     * Shows a success message.
+     * @param message The error message to display.
+     */
+    void showSuccess(String message);
 
-    void showSuccess(String s);
+    /**
+     * Shows an error message.
+     * @param message The error message to display.
+     */
+    void showError(String message);
 }

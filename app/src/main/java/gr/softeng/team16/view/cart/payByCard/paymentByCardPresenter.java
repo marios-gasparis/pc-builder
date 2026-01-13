@@ -16,7 +16,8 @@ public class paymentByCardPresenter {
     private paymentByCardView view;
     private DataRepository repo;
 
-    public paymentByCardPresenter() {
+    public paymentByCardPresenter(DataRepository repo) {
+        this.repo = repo;
     }
 
     public void setView(paymentByCardView view) {

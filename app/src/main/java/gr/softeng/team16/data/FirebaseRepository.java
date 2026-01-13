@@ -317,7 +317,9 @@ public class FirebaseRepository implements DataRepository{
                 getOrderNextId(new LoadCallback<Integer>() {
                     @Override
                     public void onLoaded(Integer result) {
+
                         order.setOrderId(result);
+
                     }
                     @Override
                     public void onError(DatabaseError error) {
@@ -383,6 +385,45 @@ public class FirebaseRepository implements DataRepository{
         });
 
     }
+
+    /**
+     * @Override
+    public void getUserOrders(String userId, LoadCallback<List<Order>> callback) {
+        usersRef.child(userId).child("orders").addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                List<Order> orders = new ArrayList<>();
+                for (DataSnapshot ds : snapshot.getChildren()) {
+                    Order order = ds.getValue(Order.class);
+                    if (order != null) {
+                        order.setFirebaseKey(ds.getKey());
+                        orders.add(order);
+                    }
+                }
+                callback.onLoaded(orders);
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                callback.onError(error);
+            }
+        });
+    }
+
+    @Override
+    public void removeUserOrder(String userId, String orderKey, AuthCallback callback) {
+        usersRef.child(userId).child("orders").child(orderKey).removeValue()
+                .addOnCompleteListener(task -> {
+                    if (task.isSuccessful()) {
+                        callback.onSuccess("Order removed.");
+                    } else {
+                        callback.onFailure("Failed to remove order.");
+                    }
+                });
+    }
+    */
+    // getUserOrders(), removeUserOrder() didn't work the way we wanted unfortunately, so we commented them out.
+
 
 
     @Override

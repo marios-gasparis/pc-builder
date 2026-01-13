@@ -7,7 +7,7 @@ import gr.softeng.team16.domain.*;
 
 public interface DataRepository {
 
-    /**
+   /**
      * Callback interface for loading data asynchronously.
      * @param callback The type of data to be loaded.
      */
@@ -157,4 +157,8 @@ public interface DataRepository {
 
     void acceptOrder(Order order);
 
+    //void getUserOrders(String userId, LoadCallback<List<Order>> callback);
+    //void removeUserOrder(String userId,  String orderKey, AuthCallback callback);
+
+    // getUserOrders(), removeUserOrder() didn't work the way we wanted unfortunately, so we commented them out.
 }

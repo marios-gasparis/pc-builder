@@ -3,6 +3,7 @@ package gr.softeng.team16.view.cart.personalDetails;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DatabaseReference;
 
+import gr.softeng.team16.data.DataRepository;
 import gr.softeng.team16.domain.Address;
 
 public class fillPersonalDetailsPresenter {
@@ -10,7 +11,11 @@ public class fillPersonalDetailsPresenter {
     private DatabaseReference database;
     private FirebaseAuth auth;
 
-    public fillPersonalDetailsPresenter() {}
+    private final DataRepository repo;
+
+    public fillPersonalDetailsPresenter(DataRepository repo) {
+        this.repo = repo;
+    }
 
     public void initFirebase(DatabaseReference db, FirebaseAuth auth) {
         this.database = db;

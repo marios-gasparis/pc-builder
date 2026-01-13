@@ -38,7 +38,7 @@ public class userOrderPresenter {
 
     public void loadOrders() {
         if (repo == null) return;
-        
+
         String userId = repo.getUid();
         if (userId == null) {
             if (view != null) view.showNoOrders();
@@ -60,7 +60,7 @@ public class userOrderPresenter {
                         orders.add(order);
                     }
                 }
-                
+
                 if (view != null) {
                     if (orders.isEmpty()) {
                         view.showNoOrders();
@@ -104,3 +104,4 @@ public class userOrderPresenter {
         if (view != null) view.navigateBack();
     }
 }
+

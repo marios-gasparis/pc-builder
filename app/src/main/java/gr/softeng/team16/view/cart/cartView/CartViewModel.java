@@ -2,6 +2,7 @@ package gr.softeng.team16.view.cart.cartView;
 
 import androidx.lifecycle.ViewModel;
 
+import gr.softeng.team16.data.FirebaseRepository;
 import gr.softeng.team16.view.cart.payByCard.paymentByCardPresenter;
 
 public class CartViewModel extends ViewModel {
@@ -19,7 +20,7 @@ public class CartViewModel extends ViewModel {
      */
     public CartPresenter getPresenter(){
         if(presenter == null){
-            presenter = new CartPresenter(); //Initialize a new presenter if it doesn't exist.
+            presenter = new CartPresenter(FirebaseRepository.getInstance()); //Initialize a new presenter if it doesn't exist.
         }
         return presenter; // Return the existing presenter to maintain the state of the view.
     }

@@ -116,6 +116,13 @@ public class CartActivity extends AppCompatActivity implements CartView {
     }
 
     @Override
+    public void showError(String message) {
+        Toast.makeText(this, "Error: " + message, Toast.LENGTH_SHORT).show();
+
+
+    }
+
+    @Override
     public void updateTotalPrice() {
         if (totalPriceText != null && presenter.getCart() != null) {
             totalPriceText.setText(String.format(Locale.US, "%.2f€", presenter.getCart().getTotalPrice()));

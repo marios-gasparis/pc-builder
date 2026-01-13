@@ -2,6 +2,8 @@ package gr.softeng.team16.view.cart.personalDetails;
 
 import androidx.lifecycle.ViewModel;
 
+import gr.softeng.team16.data.FirebaseRepository;
+
 /**
  * ViewModel class for the fillPersonalDetails screen.
  * Keeps the fillPersonalDetailsPresenter alive even when the screen rotates.
@@ -18,7 +20,7 @@ public class fillPersonalDetailsViewModel extends ViewModel {
 
     public fillPersonalDetailsPresenter getPresenter() {
         if (presenter == null) {
-            presenter = new fillPersonalDetailsPresenter(); //Initialize a new presenter if it doesn't exist.
+            presenter = new fillPersonalDetailsPresenter(FirebaseRepository.getInstance()); //Initialize a new presenter if it doesn't exist.
         }
         return presenter; // Return the existing presenter to maintain the state of the view.
     }
