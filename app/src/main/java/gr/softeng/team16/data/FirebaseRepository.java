@@ -24,8 +24,15 @@ public class FirebaseRepository implements DataRepository{
 
     private final DatabaseReference regref;
 
-
-
+    private static int towerId = 15000;
+    private static int motherboardId = 25000;
+    private static int cpuId = 35000;
+    private static int gpuId = 4500;
+    private static int memoryId = 5500;
+    private static int coolerId = 6500;
+    private static int storageId = 7500;
+    private static int psuId = 8500;
+    private static int buildId = 90005;
 
 
     private FirebaseRepository() {
@@ -380,6 +387,8 @@ public class FirebaseRepository implements DataRepository{
 
     @Override
     public void saveBuild(Build build) {
+        build.setId(getNextId("build"));
+
         String uid = FirebaseAuth.getInstance().getUid();
         if (uid == null) return;
 
@@ -493,6 +502,7 @@ public class FirebaseRepository implements DataRepository{
 
     @Override
     public void addOfferedBuild(Admin_Build build) {
+        build.setId(getNextId("build"));
         offeredBuildsRef.child(String.valueOf(build.getId())).setValue(build);
     }
 
@@ -578,6 +588,31 @@ public class FirebaseRepository implements DataRepository{
         }
 
         return build;
+    }
+
+    private int getNextId(String type) {
+        switch (type) {
+            case "tower":
+                return towerId++;
+            case "motherboard":
+                return motherboardId++;
+            case "cpu":
+                return cpuId++;
+            case "gpu":
+                return gpuId++;
+            case "memory":
+                return memoryId++;
+            case "cooler":
+                return coolerId++;
+            case "storage":
+                return storageId++;
+            case "psu":
+                return psuId++;
+            case "build":
+                return buildId++;
+            default:
+                return -1; //"
+        }
     }
 
 

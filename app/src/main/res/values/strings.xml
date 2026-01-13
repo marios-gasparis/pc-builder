@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">team16</string>
+    <string name="app_name">PC Builder</string>
     <string name="gpu">GPU</string>
     <string name="cpu">CPU</string>
     <string name="motherboard">Motherboard</string>
