@@ -6,17 +6,27 @@
 
 ![Login Activity Class Diagram](./img/LoginDiagram.png)
 
+### Δραστηριότητα Register - Εγγραφή στην Εφαρμογή με στοιχεία χρήστη
+
+![Register Activity Class Diagram](./img/RegistrationDiagram.png)
+
 ### Δραστηριότα Build - Κατασκεή Η/Υ
 
 ![Build Activity Class Diagram](./img/BuildClassDiagram.png)
+
+### Δραστηριότα CartView - Όψη του καλαθιού
+
+![cartView Activity Class Diagram](./img/CartDiagram.png)
 
 ### Διάγραμμα Ακολουθίας για προσθήκη εξαρτήματος στην σύνθεση - Μέθοδος addComponentToBuild(component)
 
 ![AddComponentSequenceDiagram](./img/AddComponentSequenceDiagram.png)
 
-### Διάγραμμα Ακολουθία για προσθήκη της σύνθεσης στο καλάθι - Μέθοδος addToCart()
+### Διάγραμμα Ακολουθίας για προσθήκη της σύνθεσης στο καλάθι - Μέθοδος addToCart()
 
 ![AddToCartSequenceDiagram](./img/AddToCartSequenceDiagram.png)
+
+
 
 
 # JUnit Testing και Code Coverage
