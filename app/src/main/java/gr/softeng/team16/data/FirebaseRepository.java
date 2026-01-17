@@ -632,28 +632,11 @@ public class FirebaseRepository implements DataRepository{
     }
 
     private int getNextId(String type) {
-        switch (type) {
-            case "tower":
-                return towerId++;
-            case "motherboard":
-                return motherboardId++;
-            case "cpu":
-                return cpuId++;
-            case "gpu":
-                return gpuId++;
-            case "memory":
-                return memoryId++;
-            case "cooler":
-                return coolerId++;
-            case "storage":
-                return storageId++;
-            case "psu":
-                return psuId++;
-            case "build":
-                return buildId++;
-            default:
-                return -1; //"
-        }
+        DataSnapshot snapshot = regref.child("system").child(type+ "_id").get().getResult();
+        int id = snapshot.getValue(Integer.class);
+        regref.child("system").child(type+"_id").setValue(id+1);
+
+        return id;
     }
 
 

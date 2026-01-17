@@ -21,8 +21,14 @@ public class userOrderPresenter {
 
     private DataRepository repo;
 
+    public userOrderPresenter() {
+    }
+
     public void setView(userOrderView view) {
         this.view = view;
+    }
+    public void setRepo(DataRepository repo) {
+        this.repo = repo;
     }
 
     public static userOrderPresenter getInstance() {
@@ -30,10 +36,6 @@ public class userOrderPresenter {
             instance = new userOrderPresenter();
         }
         return instance;
-    }
-
-    public userOrderPresenter() {
-        this.repo = FirebaseRepository.getInstance();
     }
 
     public void loadOrders() {

@@ -24,9 +24,13 @@ public class CartPresenter {
         this.repo = repo;
     }
 
+    public CartPresenter() {
+        this.cart = new Cart();
+    }
+
     public static CartPresenter getInstance() {
         if (instance == null) {
-            instance = new CartPresenter(FirebaseRepository.getInstance());
+            instance = new CartPresenter();
         }
         return instance;
     }

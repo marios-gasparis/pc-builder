@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.List;
 
 import gr.softeng.team16.R;
+import gr.softeng.team16.data.FirebaseRepository;
 import gr.softeng.team16.domain.Order;
 import gr.softeng.team16.view.cart.cartView.CartViewModel;
 
@@ -43,6 +44,7 @@ public class userOrderActivity extends AppCompatActivity implements userOrderVie
         viewModel = new ViewModelProvider(this).get(userOrderViewModel.class);
         presenter = viewModel.getPresenter();
         presenter.setView(this);
+        presenter.setRepo(FirebaseRepository.getInstance());
 
         presenter.loadOrders();
 

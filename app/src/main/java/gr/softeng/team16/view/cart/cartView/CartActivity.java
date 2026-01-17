@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.Locale;
 
 import gr.softeng.team16.R;
+import gr.softeng.team16.data.FirebaseRepository;
 import gr.softeng.team16.domain.Address;
 import gr.softeng.team16.domain.Cart;
 import gr.softeng.team16.domain.Order;
@@ -53,6 +54,7 @@ public class CartActivity extends AppCompatActivity implements CartView {
         viewModel = new ViewModelProvider(this).get(CartViewModel.class);
         presenter = viewModel.getPresenter();
         presenter.setView(this);
+        presenter.setRepo(FirebaseRepository.getInstance());
 
         totalPriceText = findViewById(R.id.total_price_text);
         recyclerView = findViewById(R.id.cart_recycler_view);
