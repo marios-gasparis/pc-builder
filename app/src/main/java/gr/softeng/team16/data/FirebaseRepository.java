@@ -428,7 +428,7 @@ public class FirebaseRepository implements DataRepository{
 
     @Override
     public void saveBuild(Build build) {
-        build.setId(getNextId("build"));
+        getNextId("build", build);
 
         String uid = FirebaseAuth.getInstance().getUid();
         if (uid == null) return;
@@ -543,7 +543,7 @@ public class FirebaseRepository implements DataRepository{
 
     @Override
     public void addOfferedBuild(Admin_Build build) {
-        build.setId(getNextId("build"));
+        getNextId("build", build);
         offeredBuildsRef.child(String.valueOf(build.getId())).setValue(build);
     }
 
@@ -631,12 +631,22 @@ public class FirebaseRepository implements DataRepository{
         return build;
     }
 
-    private int getNextId(String type) {
-        DataSnapshot snapshot = regref.child("system").child(type+ "_id").get().getResult();
-        int id = snapshot.getValue(Integer.class);
-        regref.child("system").child(type+"_id").setValue(id+1);
+    private void getNextId(String type, Product product) {
+        regref.child("system").child(type + "_id").addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                Integer currentId = snapshot.getValue(Integer.class);
+                if (currentId != null) {
+                    regref.child("system").child(type + "_id").setValue(currentId + 1);
+                    product.setId(currentId);
+                }
+            }
 
-        return id;
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+
+            }
+        });
     }
 
 
