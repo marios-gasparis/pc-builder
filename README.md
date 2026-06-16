@@ -1,3 +1,64 @@
+# PC Builder — Custom PC Assembly & Purchase App
+
+> An Android application for building and purchasing custom PCs. Users can assemble systems from a full catalog of components (CPU, GPU, Motherboard, RAM, Storage, PSU, Cooler, etc.) with **real-time compatibility checking** through a port-matching system. Built with **Java**, **MVP architecture**, and **Firebase**.
+
+> [!NOTE]
+> This project was developed as part of a Software Engineering university course. The application is functional but still a work in progress — not all features are fully implemented yet.
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **Platform** | Android (minSdk 24, targetSdk 36) |
+| **Language** | Java 8 |
+| **Architecture** | MVP (Model-View-Presenter) |
+| **Backend / Database** | Firebase Realtime Database |
+| **Authentication** | Firebase Auth |
+| **Image Loading** | Glide |
+| **UI** | Material Design Components, RecyclerView, ConstraintLayout |
+| **Testing** | JUnit 4, Espresso |
+| **Build System** | Gradle (Kotlin DSL) |
+
+## Project Structure
+
+```
+app/src/main/java/gr/softeng/team16/
+├── domain/       # Domain model classes (Build, CPU, GPU, Cart, Order, Port, etc.)
+├── data/         # Repository pattern (DataRepository interface + FirebaseRepository)
+├── view/         # MVP view layer — 11 feature packages
+│   ├── Login/
+│   ├── registration/
+│   ├── home/ & adminHome/
+│   ├── build/
+│   ├── componentList/ & componentEditor/
+│   ├── cart/
+│   ├── orders/
+│   ├── SavedBuilds/ & offeredBuilds/
+│   └── ...
+└── MainActivity.java
+```
+
+## Getting Started
+
+### Prerequisites
+- **Android Studio** (Arctic Fox or later recommended)
+- **JDK 8** or higher
+- A **Firebase project** with Realtime Database and Authentication enabled
+
+### Setup
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/marios-gasparis/pc-builder.git
+   ```
+2. Open the project in **Android Studio**.
+3. Create a Firebase project at [console.firebase.google.com](https://console.firebase.google.com) and enable:
+   - **Authentication** (Email/Password)
+   - **Realtime Database**
+4. Download your `google-services.json` from Firebase and place it in the `app/` directory.
+5. Sync Gradle and run the app on an emulator or physical device.
+
+---
+
 # Εφαρμογή Σύνθεσης και Αγοράς Η/Υ
 
 Σκοπός του λογισμικού είναι η εξυπηρέτηση πελατών για αγορά Η/Υ παρέχοντας την δυνατότητα σύνθεσης ενός συστήματος μέσω μιας πλήρους γκάμας εξαρτημάτων (CPU, Motherboard, GPU).
@@ -31,9 +92,7 @@
   - Οι διαχειρηστές επίσης εκτελούν σύνδεση στο σύστημα με τα στοιχεία τους.
   - Αποδέχονται τις έγκυρες παραγγελίες Η/Υ όταν είναι έτοιμες για αποστολή.
 
-## Περιπτώσεις Χρήσης Λογισμικού:
-
-_[Ζητούμενο R2.1]_
+## Περιπτώσεις Χρήσης Λογισμικού
 
 Ο χρήστης (πελάτης και διαχειρηστής):
 
@@ -61,13 +120,9 @@ _[Ζητούμενο R2.1]_
 
 ## Μη Λειτουργικές Απαιτήσεις
 
-_[Ζητούμενο R2.2]_
-
 Οι μη λειουργικές απαιτήσεις του λογισμικού είναι [εδώ](/docs/Software_requirements/non_functional_requirements.md)
 
 ## Μοντέλο Πεδίου
-
-_[Ζητούμενο R2.3]_
 
 ![Domain Model](/docs/img/domain_model.png)
 
